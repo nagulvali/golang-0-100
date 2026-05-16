@@ -112,11 +112,3 @@ golang-0-100/
 ├── 33.distributed-systems/
 ├── 34.production-debugging/
 └── README.md
-
-docs/
-├── roadmap.md
-├── coding-standards.md
-├── golang-best-practices.md
-├── backend-engineering.md
-├── project-guidelines.md
-└── interview-preparation.md
