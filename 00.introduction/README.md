@@ -44,14 +44,13 @@ The Go toolchain is centered on the `go` command.
 
 1. Download Go from the official website: https://go.dev/dl/
 2. Install the appropriate package for your operating system.
-3. Verify the installation with:
+3. Verify the installation with
+4. Configure your workspace if needed. With modules, a single project can live anywhere on your filesystem.
 
 ```bash
 go version
 go env
 ```
-
-4. Configure your workspace if needed. With modules, a single project can live anywhere on your filesystem.
 
 ## Project structure and modules
 
