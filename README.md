@@ -13,6 +13,11 @@ This repository is a complete Golang learning roadmap from zero to professional 
 - `06.principles` – Software engineering principles and best practices.
 - `07.projects` – Hands-on project ideas and application examples.
 
+## Backend Engineering Resources
+
+- https://www.youtube.com/@gkcs/playlists
+- https://www.youtube.com/@sriniously/playlists
+
 ## Usage
 
 Each folder contains a README describing the topic scope and learning goals. Subfolders define the key concepts and provide a consistent roadmap for study.
