@@ -21,6 +21,17 @@ func main() {
 	fmt.Println(true, false)
 
 	// strings
+	/*
+		Characters
+			↓
+		Unicode Code Points (runes)
+			↓
+		UTF-8 Encoding
+			↓
+		Bytes
+			↓
+		Stored in Memory
+	*/ 
 	name := "my name $ 😀 😀"
 	fmt.Println(name)
 	fmt.Printf("%T\n", name)
