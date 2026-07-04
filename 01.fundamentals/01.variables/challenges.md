@@ -8,8 +8,8 @@
 
 ## Challenges
 
-- [ ] [Challenge 01: Declare three variables for name, age, and city, then print them in one sentence.](solutions/01/)
-- [ ] [Challenge 02: Create a program that stores a temperature value and prints it with a label.](solutions/02/)
+- [x] [Challenge 01: Declare three variables for name, age, and city, then print them in one sentence.](solutions/01/)
+- [x] [Challenge 02: Create a program that stores a temperature value and prints it with a label.](solutions/02/)
 - [ ] [Challenge 03: Write a program that swaps two values using multiple assignment.](solutions/03/)
 - [ ] [Challenge 04: Declare a variable and update it several times, then print the final value.](solutions/04/)
 - [ ] [Challenge 05: Create a program that stores the result of a calculation in a variable and prints it.](solutions/05/)
