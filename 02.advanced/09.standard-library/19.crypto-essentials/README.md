@@ -1,46 +1,42 @@
 # Crypto essentials
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~10 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [09.standard-library](../README.md)
+> Part of [02.advanced](../../README.md) › [09.standard-library](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Crypto essentials** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Standard library**: a guided tour of the packages you will use every day.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their verified output (Go 1.27), in the topic README: **[19. Crypto essentials](../README.md#19-crypto-essentials)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Secure randomness: `crypto/rand`
+- Hash functions: `crypto/sha256` and friends
+- Message authentication: HMAC
+- Storing passwords
+- Symmetric encryption: AES-GCM
+- Digital signatures: Ed25519
+- Post-quantum cryptography
+- Constant-time helpers: `crypto/subtle`
+- What to use
+- Common mistakes
 
 ## Prerequisites
 
 - [os/exec and signals](../18.os-exec-and-signals/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/09.standard-library/19.crypto-essentials/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
+Solve the questions in [19.11 Practice](../README.md#1911-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ## Further reading
 
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+- [Package documentation on pkg.go.dev](https://pkg.go.dev/std)
+- [Go release notes](https://go.dev/doc/devel/release)
 
 ---
 

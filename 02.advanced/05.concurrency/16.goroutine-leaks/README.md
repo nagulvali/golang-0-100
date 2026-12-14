@@ -1,46 +1,35 @@
 # Goroutine leaks
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [05.concurrency](../README.md)
+> Part of [02.advanced](../../README.md) › [05.concurrency](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Goroutine leaks** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Concurrency**: goroutines, channels, select, the sync package, atomics and context.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[16. Goroutine leaks](../README.md#16-goroutine-leaks)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- What a goroutine leak is
+- The usual causes
+- Demonstrating and fixing a leak
+- Detecting leaks
+- The goroutine leak profile (Go 1.27)
+- Catching leaks in tests
+- Design rules that prevent leaks
+- Common mistakes
 
 ## Prerequisites
 
 - [Deadlocks and races](../15.deadlocks-and-races/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/05.concurrency/16.goroutine-leaks/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [16.9 Practice](../README.md#169-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

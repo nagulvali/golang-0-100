@@ -1,46 +1,38 @@
 # Error handling patterns
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~10 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [03.advanced-errors](../README.md)
+> Part of [02.advanced](../../README.md) › [03.advanced-errors](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Error handling patterns** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Advanced errors**: errors.AsType, errors.Join, panics vs errors and error handling patterns.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[4. Error handling patterns](../README.md#4-error-handling-patterns)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Add context, once per layer
+- `%w` or `%v`?
+- Three ways to let callers inspect errors
+- Handle an error once
+- Structured error types like `os.PathError`
+- Annotate every error from a function with `defer`
+- Do not lose the error from `Close`
+- The sticky error pattern (`errWriter`)
+- Retrying temporary failures
+- The typed nil trap
+- Other rules of thumb
 
 ## Prerequisites
 
 - [Panic vs error](../03.panic-vs-error/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/03.advanced-errors/04.error-handling-patterns/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [4.12 Practice](../README.md#412-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

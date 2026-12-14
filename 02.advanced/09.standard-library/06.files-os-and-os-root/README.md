@@ -1,46 +1,43 @@
 # Files, os and os.Root
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~10 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [09.standard-library](../README.md)
+> Part of [02.advanced](../../README.md) › [09.standard-library](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Files, os and os.Root** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Standard library**: a guided tour of the packages you will use every day.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their verified output (Go 1.27), in the topic README: **[6. Files, os and os.Root](../README.md#6-files-os-and-osroot)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Whole-file helpers: `os.ReadFile` and `os.WriteFile`
+- Opening files: `Open`, `Create`, `OpenFile`
+- Working with an `*os.File`
+- File information: `Stat`, `Lstat` and `FileMode`
+- Checking whether a file exists
+- Directories
+- Writing a file atomically
+- `os.Root`: safe access inside one directory (Go 1.24+)
+- Environment variables
+- Process information and exiting
+- Common mistakes
 
 ## Prerequisites
 
 - [io fundamentals](../05.io-fundamentals/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/09.standard-library/06.files-os-and-os-root/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
+Solve the questions in [6.12 Practice](../README.md#612-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ## Further reading
 
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+- [Package documentation on pkg.go.dev](https://pkg.go.dev/std)
+- [Go release notes](https://go.dev/doc/devel/release)
 
 ---
 

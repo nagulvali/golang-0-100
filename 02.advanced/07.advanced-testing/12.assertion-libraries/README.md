@@ -1,46 +1,33 @@
 # Assertion libraries
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** written
 >
-> Part of [02.advanced](../../../README.md) › [07.advanced-testing](../README.md)
+> Part of [02.advanced](../../README.md) › [07.advanced-testing](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Assertion libraries** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Advanced testing**: mocks, HTTP tests, synctest, benchmarks, fuzzing and the race detector.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[12. Assertion libraries](../README.md#12-assertion-libraries)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Go's default: no assertions
+- Standard library only
+- `github.com/google/go-cmp/cmp`: readable diffs
+- `github.com/stretchr/testify`: assert and require
+- `github.com/matryer/is`: minimal
+- Choosing
 
 ## Prerequisites
 
 - [Integration tests](../11.integration-tests/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/07.advanced-testing/12.assertion-libraries/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the [practice questions](../README.md#16-practice-questions) for this topic, then check yourself against the topic's [summary](../README.md#15-summary).
 
 ---
 

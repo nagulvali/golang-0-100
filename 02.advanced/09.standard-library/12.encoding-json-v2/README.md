@@ -1,46 +1,40 @@
 # encoding/json/v2
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned · **Requires:** Go 1.27+
+> **Level:** Intermediate · **Reading time:** ~10 min · **Status:** ready · **Requires:** Go 1.27+
 >
-> Part of [02.advanced](../../../README.md) › [09.standard-library](../README.md)
+> Part of [02.advanced](../../README.md) › [09.standard-library](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **encoding/json/v2** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Standard library**: a guided tour of the packages you will use every day.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their verified output (Go 1.27), in the topic README: **[12. encoding/json/v2](../README.md#12-encodingjsonv2)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- The API at a glance
+- Defaults that changed from v1
+- Struct tags in v2
+- Custom encoding without methods: `WithMarshalers`
+- Methods in v2: `MarshalJSONTo` and `UnmarshalJSONFrom`
+- `jsontext`: tokens and raw values
+- Using v2 options from v1 code, and migrating
+- Common mistakes
 
 ## Prerequisites
 
 - [encoding/json](../11.encoding-json/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/09.standard-library/12.encoding-json-v2/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
+Solve the questions in [12.9 Practice](../README.md#129-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ## Further reading
 
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+- [Package documentation on pkg.go.dev](https://pkg.go.dev/std)
+- [Go release notes](https://go.dev/doc/devel/release)
 
 ---
 

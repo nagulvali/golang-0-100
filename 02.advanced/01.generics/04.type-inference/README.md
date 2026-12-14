@@ -1,46 +1,35 @@
 # Type inference
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~10 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [01.generics](../README.md)
+> Part of [02.advanced](../../README.md) › [01.generics](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Type inference** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Generics**: type parameters, constraints, inference, generic types and generic methods.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[4. Type inference](../README.md#4-type-inference)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- What it is
+- Inference from function arguments
+- Constraint type inference
+- Untyped constants
+- Inference from assignment (Go 1.21+)
+- Partial explicit type arguments
+- When inference fails
+- Common mistakes
 
 ## Prerequisites
 
 - [Constraints and tilde](../03.constraints-and-tilde/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/01.generics/04.type-inference/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [4.9 Practice](../README.md#49-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

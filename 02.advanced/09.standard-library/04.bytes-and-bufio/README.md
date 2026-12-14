@@ -1,46 +1,39 @@
 # Bytes and bufio
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~10 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [09.standard-library](../README.md)
+> Part of [02.advanced](../../README.md) › [09.standard-library](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Bytes and bufio** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Standard library**: a guided tour of the packages you will use every day.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their verified output (Go 1.27), in the topic README: **[4. Bytes and bufio](../README.md#4-bytes-and-bufio)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Package `bytes`: the strings API for `[]byte`
+- `bytes.Buffer`: a growable read/write buffer
+- Why `bufio` exists
+- `bufio.Writer` and the `Flush` you must not forget
+- `bufio.Reader`
+- `bufio.Scanner`: the easy way to read lines, words or records
+- Common mistakes
 
 ## Prerequisites
 
 - [Unicode and UTF-8](../03.unicode-and-utf8/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/09.standard-library/04.bytes-and-bufio/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
+Solve the questions in [4.8 Practice](../README.md#48-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ## Further reading
 
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+- [Package documentation on pkg.go.dev](https://pkg.go.dev/std)
+- [Go release notes](https://go.dev/doc/devel/release)
 
 ---
 

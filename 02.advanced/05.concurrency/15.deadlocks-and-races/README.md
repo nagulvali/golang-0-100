@@ -1,46 +1,38 @@
 # Deadlocks and races
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [05.concurrency](../README.md)
+> Part of [02.advanced](../../README.md) › [05.concurrency](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Deadlocks and races** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Concurrency**: goroutines, channels, select, the sync package, atomics and context.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[15. Deadlocks and races](../README.md#15-deadlocks-and-races)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Four kinds of concurrency bugs
+- Data race vs race condition
+- The Go memory model in one table
+- Races can corrupt values, not just lose updates
+- The race detector in practice
+- Deadlocks the runtime catches, and those it does not
+- The classic deadlock patterns
+- Finding a hang: dump all goroutines
+- Livelock and starvation
+- Testing concurrent code deterministically with `testing/synctest` (Go 1.25+)
+- Common mistakes
 
 ## Prerequisites
 
 - [errgroup](../14.errgroup/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/05.concurrency/15.deadlocks-and-races/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [15.12 Practice](../README.md#1512-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

@@ -1,46 +1,36 @@
 # errgroup
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [05.concurrency](../README.md)
+> Part of [02.advanced](../../README.md) › [05.concurrency](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **errgroup** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Concurrency**: goroutines, channels, select, the sync package, atomics and context.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[14. errgroup](../README.md#14-errgroup)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- What `errgroup` adds
+- First error wins
+- `WithContext`: cancel the rest on the first failure
+- Limiting concurrency: `SetLimit` and `TryGo`
+- Collecting results
+- A pipeline with errgroup
+- errgroup vs WaitGroup vs collecting all errors
+- Panics and reuse
+- Common mistakes
 
 ## Prerequisites
 
 - [Context](../13.context/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/05.concurrency/14.errgroup/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [14.10 Practice](../README.md#1410-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

@@ -1,46 +1,38 @@
 # Build constraints
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [08.modules-in-depth](../README.md)
+> Part of [02.advanced](../../README.md) › [08.modules-in-depth](../README.md)
 
 ## Goal
 
-By the end of this lesson you can explain **Build constraints** in your own words and use it confidently in Go code.
+By the end of this lesson you know how to include or exclude files per OS, architecture, Go version or custom tag.
 
-This lesson belongs to **Modules in depth**: versioning, MVS, workspaces, private modules, build constraints, embed and generate.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their real output, in the topic README: **[8. Build constraints](../README.md#8-build-constraints)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- What they are
+- Syntax
+- The tags that are set for you
+- File name suffixes: constraints without a comment
+- A complete example: per-OS code and a debug flag
+- `go1.N` constraints change the language version of a file
+- The old `// +build` syntax
+- Common patterns
+- Edge cases
+- Common mistakes
+- Practice
 
 ## Prerequisites
 
 - [Tool directive](../07.tool-directive/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/08.modules-in-depth/08.build-constraints/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [8.11 Practice](../README.md#811-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

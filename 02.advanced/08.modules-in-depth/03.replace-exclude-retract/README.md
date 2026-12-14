@@ -1,46 +1,38 @@
-# Replace exclude retract
+# Replace, exclude, retract
 
-> **Level:** Intermediate · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Intermediate · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [02.advanced](../../../README.md) › [08.modules-in-depth](../README.md)
+> Part of [02.advanced](../../README.md) › [08.modules-in-depth](../README.md)
 
 ## Goal
 
-By the end of this lesson you can explain **Replace exclude retract** in your own words and use it confidently in Go code.
+By the end of this lesson you know how to swap a dependency's code with replace, hide versions with exclude, and withdraw your own bad releases with retract.
 
-This lesson belongs to **Modules in depth**: versioning, MVS, workspaces, private modules, build constraints, embed and generate.
+> The hands-on parts use the [module lab](../README.md#the-module-lab-real-modules-on-your-disk): a fake module proxy on your disk. Set it up once.
 
-## What you will learn
+## Read the lesson
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+This lesson is written in full, with runnable examples and their real output, in the topic README: **[3. Replace, exclude, retract](../README.md#3-replace-exclude-retract)**.
+
+## What it covers
+
+- `replace`: use different code
+- The rules of `replace`
+- `exclude`: pretend a version does not exist
+- Deprecating a whole module
+- `retract`: withdrawing your own versions
+- `ignore`: folders the go command should skip (Go 1.25+)
+- `godebug` and `//go:debug`: keep old behaviour (Go 1.21+)
+- Common mistakes
+- Practice
 
 ## Prerequisites
 
 - [Minimal version selection](../02.minimal-version-selection/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./02.advanced/08.modules-in-depth/03.replace-exclude-retract/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [3.9 Practice](../README.md#39-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 
