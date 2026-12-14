@@ -1,46 +1,36 @@
 # govulncheck and supply-chain security
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~20 min · **Status:** written
 >
-> Part of [03.pro](../../../README.md) › [08.tooling](../README.md)
+> Part of [03.pro](../../README.md) › [08.tooling](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **govulncheck and supply-chain security** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Tooling**: formatting, linting, go fix, gopls, delve and supply-chain security.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[7. govulncheck and supply-chain security](../README.md#7-govulncheck-and-supply-chain-security)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- govulncheck: only the vulnerabilities you actually reach
+- Fixing it
+- Modes and flags
+- go.sum and the checksum database
+- The module proxy and private modules
+- Reading what is inside a binary
+- Reproducible and locked-down builds
+- Reviewing dependencies before you add them
+- A CI job for supply-chain checks
 
 ## Prerequisites
 
 - [Debugging with Delve](../06.debugging-with-delve/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/08.tooling/07.govulncheck-and-supply-chain/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [7.10 Practice](../README.md#710-practice), then the topic's [practice questions](../README.md#12-practice-questions), and check yourself against the [summary](../README.md#11-summary).
 
 ---
 

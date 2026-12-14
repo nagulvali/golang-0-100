@@ -1,46 +1,51 @@
 # Code review comments
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~15 min · **Status:** ready
 >
-> Part of [03.pro](../../../README.md) › [09.idiomatic-go](../README.md)
+> Part of [03.pro](../../README.md) › [09.idiomatic-go](../README.md)
 
 ## Goal
 
-By the end of this lesson you can explain **Code review comments** in your own words and use it confidently in Go code.
+By the end of this lesson you can apply the review rules experienced Go reviewers check for, from contexts and error strings to goroutine lifetimes and line of sight.
 
-This lesson belongs to **Idiomatic Go**: writing Go the way experienced Go developers do.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[3. Code review comments](../README.md#3-code-review-comments)**. Every example there was built and run with Go 1.27.5; features that need a newer Go than 1.18 are marked with the version that added them.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Let the tools review first
+- Comment sentences
+- Contexts
+- Copying values that must not be copied
+- Crypto rand
+- Declaring empty slices
+- Don't panic
+- Error strings
+- Examples
+- Goroutine lifetimes
+- Handle errors
+- Imports
+- In-band errors
+- Indent error flow (line of sight)
+- Interfaces belong to the consumer
+- Line length
+- Named result parameters
+- Package comments
+- Pass values
+- Receiver names and types
+- Synchronous functions
+- Useful test failures
+- Variable names
+- More items reviewers often raise
 
 ## Prerequisites
 
 - [Naming](../02.naming/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/09.idiomatic-go/03.code-review-comments/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [3.25 Practice](../README.md#325-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

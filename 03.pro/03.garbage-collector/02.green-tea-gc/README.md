@@ -1,46 +1,35 @@
 # The Green Tea GC
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned · **Requires:** Go 1.26+
+> **Level:** Advanced · **Reading time:** ~10 min · **Status:** ready · **Requires:** Go 1.26+
 >
-> Part of [03.pro](../../../README.md) › [03.garbage-collector](../README.md)
+> Part of [03.pro](../../README.md) › [03.garbage-collector](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **The Green Tea GC** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Garbage collector**: how the garbage collector works and how to tune it.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[2. The Green Tea GC](../README.md#2-the-green-tea-gc)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- The problem: marking is pointer chasing
+- The idea: scan pages, not objects
+- Why it is faster
+- What Green Tea applies to
+- Measuring it yourself
+- The opt-out, and its future
+- Edge cases
+- Common mistakes
 
 ## Prerequisites
 
 - [Mark and sweep](../01.mark-and-sweep/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/03.garbage-collector/02.green-tea-gc/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [2.9 Practice](../README.md#29-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

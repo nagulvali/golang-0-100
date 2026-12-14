@@ -1,40 +1,38 @@
 # Project: Interpreter for a tiny language
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~60 min (plus building it) · **Status:** ready · **Requires:** Go 1.24+
 >
 > Part of [03.pro](../../README.md) › [11.projects](../README.md)
 
 ## Goal
 
-A lexer, parser and evaluator for a small programming language.
+A lexer, Pratt parser and tree-walking evaluator for Tiny, a small language with closures, that is safe to run untrusted programs: no input can crash, hang or exhaust the host.
 
-## What you will practise
+## Read the full project
 
-Everything taught so far in **Pro**: projects that need runtime knowledge and performance work.
+The complete spec, design, step-by-step milestones, all the code with tests, sample runs, edge cases and stretch goals are in the topic README: **[Project 2: Interpreter for a tiny language](../README.md#project-2-interpreter-for-a-tiny-language)**. Every line of code there was built and tested with Go 1.27.5, including `go test -race` and short fuzzing runs.
+
+## What is in the walkthrough
+
+- Spec
+- What you will practise
+- Milestone 1: set up the module
+- Milestone 2: the lexer
+- Milestone 3: the syntax tree
+- Milestone 4: the parser
+- Milestone 5: values and scopes
+- Milestone 6: the evaluator
+- Milestone 7: test the language
+- Milestone 8: the command and the REPL
+- Milestone 9: try it
+- Milestone 10: measure it
+- Edge cases handled
+- Stretch goals
 
 ## Prerequisites
 
 - Finish the earlier topics in [03.pro](../../README.md).
-
-## Milestones
-
-1. **Milestone 1:** the smallest version that works end to end.
-2. **Milestone 2:** add tests and handle errors properly.
-3. **Milestone 3:** add the remaining features from the spec.
-4. **Milestone 4:** polish: documentation, linting, a README with usage.
-
-## Folder layout (to be added)
-
-```text
-02.interpreter-for-a-tiny-language/
-├── README.md        # this spec
-├── starter/         # skeleton code to start from
-└── reference/       # a finished implementation with tests
-```
-
-## Stretch goals
-
-- To be written.
+- Read [How to work through a project](../README.md#how-to-work-through-a-project) first.
 
 ---
 

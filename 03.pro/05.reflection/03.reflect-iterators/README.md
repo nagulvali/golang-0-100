@@ -1,46 +1,35 @@
 # Reflect iterators
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned · **Requires:** Go 1.26+
+> **Level:** Advanced · **Reading time:** ~10 min · **Status:** ready · **Requires:** Go 1.23+ (`Value.Seq`), Go 1.26+ (`Type.Fields`, `Value.Fields`)
 >
-> Part of [03.pro](../../../README.md) › [05.reflection](../README.md)
+> Part of [03.pro](../../README.md) › [05.reflection](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Reflect iterators** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Reflection**: the reflect package, the laws of reflection and when to use it.
+The iterator APIs in `reflect`: `Value.Seq`/`Seq2` (Go 1.23) for ranging over any value, and `Type.Fields`, `Methods`, `Ins`, `Outs`, `Value.Fields`, `Methods` (Go 1.26) that replace index loops.
 
-## What you will learn
+## Read the lesson
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+This lesson is written in full, with runnable examples and their verified output, in the topic README: **[3. Reflect iterators](../README.md#3-reflect-iterators)**.
+
+## What it covers
+
+- The classic loops versus the iterator loops
+- `Type.Fields`, `Type.Methods`, `Type.Ins`, `Type.Outs` (Go 1.26+)
+- `Value.Fields` and `Value.Methods` (Go 1.26+)
+- `Value.Seq` and `Value.Seq2` (Go 1.23+)
+- Rewriting a reflective walker with iterators
+- Edge cases and mistakes
 
 ## Prerequisites
 
 - [Laws of reflection](../02.laws-of-reflection/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/05.reflection/03.reflect-iterators/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [3.7 Practice](../README.md#37-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

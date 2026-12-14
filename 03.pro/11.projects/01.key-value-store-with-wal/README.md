@@ -1,40 +1,37 @@
 # Project: Key-value store with a WAL
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~60 min (plus building it) · **Status:** ready · **Requires:** Go 1.25+
 >
 > Part of [03.pro](../../README.md) › [11.projects](../README.md)
 
 ## Goal
 
-A TCP key-value store with a write-ahead log and snapshots.
+A TCP key-value server whose acknowledged writes survive `kill -9` and power cuts: a write-ahead log with CRC-32C checksums, torn-tail recovery, fsync policies and atomic snapshots.
 
-## What you will practise
+## Read the full project
 
-Everything taught so far in **Pro**: projects that need runtime knowledge and performance work.
+The complete spec, design, step-by-step milestones, all the code with tests, sample runs, edge cases and stretch goals are in the topic README: **[Project 1: Key-value store with a WAL](../README.md#project-1-key-value-store-with-a-wal)**. Every line of code there was built and tested with Go 1.27.5, including `go test -race` and short fuzzing runs.
+
+## What is in the walkthrough
+
+- Spec
+- What you will practise
+- Milestone 1: set up the module
+- Milestone 2: the write-ahead log
+- Milestone 3: test the log like a crash would
+- Milestone 4: the store
+- Milestone 5: test the store's crash behaviour
+- Milestone 6: the TCP server
+- Milestone 7: test the server over real TCP
+- Milestone 8: the command
+- Milestone 9: try it, and crash it
+- Edge cases handled
+- Stretch goals
 
 ## Prerequisites
 
 - Finish the earlier topics in [03.pro](../../README.md).
-
-## Milestones
-
-1. **Milestone 1:** the smallest version that works end to end.
-2. **Milestone 2:** add tests and handle errors properly.
-3. **Milestone 3:** add the remaining features from the spec.
-4. **Milestone 4:** polish: documentation, linting, a README with usage.
-
-## Folder layout (to be added)
-
-```text
-01.key-value-store-with-wal/
-├── README.md        # this spec
-├── starter/         # skeleton code to start from
-└── reference/       # a finished implementation with tests
-```
-
-## Stretch goals
-
-- To be written.
+- Read [How to work through a project](../README.md#how-to-work-through-a-project) first.
 
 ---
 

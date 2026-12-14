@@ -1,46 +1,37 @@
 # GOGC and GOMEMLIMIT
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~10 min · **Status:** ready
 >
-> Part of [03.pro](../../../README.md) › [03.garbage-collector](../README.md)
+> Part of [03.pro](../../README.md) › [03.garbage-collector](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **GOGC and GOMEMLIMIT** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Garbage collector**: how the garbage collector works and how to tune it.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[3. GOGC and GOMEMLIMIT](../README.md#3-gogc-and-gomemlimit)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- When does the GC run?
+- GOGC: the time/space trade-off
+- Setting GOGC
+- GOMEMLIMIT: a soft memory limit (Go 1.19+)
+- Sizing for containers
+- Why the limit is soft: the GC CPU limiter
+- Recipes
+- Returning memory to the OS
+- Edge cases
+- Common mistakes
 
 ## Prerequisites
 
 - [The Green Tea GC](../02.green-tea-gc/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/03.garbage-collector/03.gogc-and-gomemlimit/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [3.11 Practice](../README.md#311-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

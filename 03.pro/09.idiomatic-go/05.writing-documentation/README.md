@@ -1,46 +1,38 @@
 # Writing documentation
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~15 min · **Status:** ready · **Requires:** Go 1.19+ doc comment syntax
 >
-> Part of [03.pro](../../../README.md) › [09.idiomatic-go](../README.md)
+> Part of [03.pro](../../README.md) › [09.idiomatic-go](../README.md)
 
 ## Goal
 
-By the end of this lesson you can explain **Writing documentation** in your own words and use it confidently in Go code.
+By the end of this lesson you can write doc comments, package docs, deprecation notices and testable examples that read well in `go doc` and on pkg.go.dev.
 
-This lesson belongs to **Idiomatic Go**: writing Go the way experienced Go developers do.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[5. Writing documentation](../README.md#5-writing-documentation)**. Every example there was built and run with Go 1.27.5; features that need a newer Go than 1.18 are marked with the version that added them.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- What gets documented
+- The first sentence
+- What to write
+- Doc comment syntax (Go 1.19+)
+- Package comments and `doc.go`
+- Deprecation
+- Reading docs: `go doc`
+- Testable examples
+- READMEs, `go doc` and pkg.go.dev
+- Comments inside code
+- Common mistakes
 
 ## Prerequisites
 
 - [Project layout](../04.project-layout/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/09.idiomatic-go/05.writing-documentation/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [5.12 Practice](../README.md#512-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

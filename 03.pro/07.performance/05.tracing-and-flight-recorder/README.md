@@ -1,46 +1,35 @@
 # Execution tracing and the flight recorder
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned · **Requires:** Go 1.25+
+> **Level:** Advanced · **Reading time:** ~25 min · **Status:** written · **Requires:** Go 1.25+
 >
-> Part of [03.pro](../../../README.md) › [07.performance](../README.md)
+> Part of [03.pro](../../README.md) › [07.performance](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Execution tracing and the flight recorder** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Performance**: profiling, tracing and optimising Go programs.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[5. Execution tracing and the flight recorder](../README.md#5-execution-tracing-and-the-flight-recorder)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Profiles vs traces
+- Getting a trace
+- A traced program with tasks, regions and logs
+- What `go tool trace` shows
+- What to look for in a trace
+- The flight recorder (Go 1.25+)
+- Reading traces programmatically
+- Tracing edge cases
 
 ## Prerequisites
 
 - [Block and mutex profiles](../04.block-and-mutex-profiles/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/07.performance/05.tracing-and-flight-recorder/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [5.9 Practice](../README.md#59-practice), then the topic's [practice questions](../README.md#15-practice-questions), and check yourself against the [summary](../README.md#14-summary).
 
 ---
 

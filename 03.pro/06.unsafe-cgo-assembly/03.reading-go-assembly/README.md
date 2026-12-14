@@ -1,46 +1,38 @@
 # Reading Go assembly
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~15 min · **Status:** ready
 >
-> Part of [03.pro](../../../README.md) › [06.unsafe-cgo-assembly](../README.md)
+> Part of [03.pro](../../README.md) › [06.unsafe-cgo-assembly](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Reading Go assembly** in your own words and use it confidently in Go code.
 
-This lesson belongs to **unsafe, cgo and assembly**: unsafe, cgo, Go assembly and compiler directives.
+How to read the compiler's output: the tools, Plan 9 syntax, the register ABI, bounds checks, stack checks, heap allocations, `objdump`, and a small hand-written assembly function.
 
-## What you will learn
+## Read the lesson
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+This lesson is written in full, with runnable examples and their verified output, in the topic README: **[3. Reading Go assembly](../README.md#3-reading-go-assembly)**.
+
+## What it covers
+
+- Why read assembly at all?
+- The tools
+- The Plan 9 assembler syntax, in one table
+- Walkthrough 1: a tiny function
+- Walkthrough 2: a loop
+- What to look for
+- `go tool objdump`: the final binary
+- Writing assembly (briefly)
+- Common mistakes
 
 ## Prerequisites
 
 - [cgo](../02.cgo/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/06.unsafe-cgo-assembly/03.reading-go-assembly/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [3.10 Practice](../README.md#310-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

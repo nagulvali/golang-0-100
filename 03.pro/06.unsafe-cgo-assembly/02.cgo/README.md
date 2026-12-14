@@ -1,46 +1,39 @@
 # cgo
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~20 min · **Status:** ready · **Requires:** a C compiler (gcc or clang)
 >
-> Part of [03.pro](../../../README.md) › [06.unsafe-cgo-assembly](../README.md)
+> Part of [03.pro](../../README.md) › [06.unsafe-cgo-assembly](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **cgo** in your own words and use it confidently in Go code.
 
-This lesson belongs to **unsafe, cgo and assembly**: unsafe, cgo, Go assembly and compiler directives.
+Calling C from Go and Go from C: the preamble, type mapping, `#cgo` flags, `//export`, `cgo.Handle`, the pointer passing rules, `runtime.Pinner`, performance and building.
 
-## What you will learn
+## Read the lesson
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+This lesson is written in full, with runnable examples and their verified output, in the topic README: **[2. cgo](../README.md#2-cgo)**.
+
+## What it covers
+
+- What cgo is, and what it costs
+- Hello, C
+- Type mapping
+- `#cgo` directives: compiler and linker flags
+- Calling Go from C: `//export`
+- `runtime/cgo.Handle`: passing Go values through C
+- The pointer passing rules
+- Threads, blocking and performance
+- Building: `CGO_ENABLED`, cross-compiling, static binaries
+- Common mistakes
 
 ## Prerequisites
 
 - [unsafe.Pointer rules](../01.unsafe-pointer-rules/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/06.unsafe-cgo-assembly/02.cgo/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [2.11 Practice](../README.md#211-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

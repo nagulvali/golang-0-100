@@ -1,46 +1,41 @@
 # reflect.Type and reflect.Value
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [03.pro](../../../README.md) › [05.reflection](../README.md)
+> Part of [03.pro](../../README.md) › [05.reflection](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **reflect.Type and reflect.Value** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Reflection**: the reflect package, the laws of reflection and when to use it.
+How to inspect any value at run time: `reflect.TypeOf`, `reflect.ValueOf`, `TypeFor`, kinds, struct fields and tags, methods, calling functions, creating values and deep comparison.
 
-## What you will learn
+## Read the lesson
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+This lesson is written in full, with runnable examples and their verified output, in the topic README: **[1. reflect.Type and reflect.Value](../README.md#1-reflecttype-and-reflectvalue)**.
+
+## What it covers
+
+- What reflection is and why Go has it
+- The entry points: `TypeOf`, `ValueOf`, `TypeFor`
+- Kind versus Type
+- Inspecting a `Type`
+- Reading values out of a `Value`
+- Struct fields and struct tags
+- Methods
+- Calling functions: `Call`, `CallSlice`, `MakeFunc`
+- Creating values
+- Comparing values: `DeepEqual`, `Value.Equal`, `Comparable`
+- The zero `Value` and `IsValid`
+- Common mistakes
 
 ## Prerequisites
 
 - [GOMAXPROCS in containers](../../04.scheduler/04.gomaxprocs-in-containers/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./03.pro/05.reflection/01.reflect-type-and-value/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [1.13 Practice](../README.md#113-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

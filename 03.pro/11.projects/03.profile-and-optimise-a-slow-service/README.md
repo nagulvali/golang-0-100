@@ -1,40 +1,38 @@
 # Project: Profile and optimise a slow service
 
-> **Level:** Advanced · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Advanced · **Reading time:** ~45 min (plus building it) · **Status:** ready · **Requires:** Go 1.26+
 >
 > Part of [03.pro](../../README.md) › [11.projects](../README.md)
 
 ## Goal
 
-Find and fix real bottlenecks in a slow service with pprof and traces.
+Take a correct but slow HTTP log-analysis service and make it 42x faster (96x under load) without changing a single result, proving every step with benchmarks, benchstat and pprof.
 
-## What you will practise
+## Read the full project
 
-Everything taught so far in **Pro**: projects that need runtime knowledge and performance work.
+The complete spec, design, step-by-step milestones, all the code with tests, sample runs, edge cases and stretch goals are in the topic README: **[Project 3: Profile and optimise a slow service](../README.md#project-3-profile-and-optimise-a-slow-service)**. Every line of code there was built and tested with Go 1.27.5, including `go test -race` and short fuzzing runs.
+
+## What is in the walkthrough
+
+- Spec
+- What you will practise
+- Milestone 1: module and the shared types
+- Milestone 2: the naive service, and tests that pin its behaviour
+- Milestone 3: a benchmark that represents real work
+- Milestone 4: CPU profile, step 1: compile the regular expressions once
+- Milestone 5: memory profile, step 2: stop allocating per line
+- Milestone 6: step 3: stream the input
+- Milestone 7: parallel benchmark and the mutex profile, step 4: remove the global lock
+- Milestone 8: allocations per line, step 5: map keys from bytes
+- Milestone 9: the service, live profiling and a load test
+- Milestone 10: profile-guided optimisation (PGO), measured honestly
+- Edge cases handled
+- Stretch goals
 
 ## Prerequisites
 
 - Finish the earlier topics in [03.pro](../../README.md).
-
-## Milestones
-
-1. **Milestone 1:** the smallest version that works end to end.
-2. **Milestone 2:** add tests and handle errors properly.
-3. **Milestone 3:** add the remaining features from the spec.
-4. **Milestone 4:** polish: documentation, linting, a README with usage.
-
-## Folder layout (to be added)
-
-```text
-03.profile-and-optimise-a-slow-service/
-├── README.md        # this spec
-├── starter/         # skeleton code to start from
-└── reference/       # a finished implementation with tests
-```
-
-## Stretch goals
-
-- To be written.
+- Read [How to work through a project](../README.md#how-to-work-through-a-project) first.
 
 ---
 
