@@ -31,7 +31,7 @@ This lesson belongs to **Observability**: logs, metrics, traces and health check
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/14.observability/02.metrics-prometheus/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/14.observability/02.metrics-prometheus/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

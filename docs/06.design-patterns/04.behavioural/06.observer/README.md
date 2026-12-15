@@ -31,7 +31,7 @@ This lesson belongs to **Behavioural**: behavioural patterns in Go.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./06.design-patterns/04.behavioural/06.observer/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/06.design-patterns/04.behavioural/06.observer/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

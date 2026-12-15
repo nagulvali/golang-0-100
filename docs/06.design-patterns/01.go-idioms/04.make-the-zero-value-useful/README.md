@@ -31,7 +31,7 @@ This lesson belongs to **Go idioms**: the idioms that make Go code feel like Go.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./06.design-patterns/01.go-idioms/04.make-the-zero-value-useful/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/06.design-patterns/01.go-idioms/04.make-the-zero-value-useful/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

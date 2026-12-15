@@ -31,7 +31,7 @@ This lesson belongs to **Case studies**: classic system design problems, each wi
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./07.system-design/06.case-studies/02.rate-limiter/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/07.system-design/06.case-studies/02.rate-limiter/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

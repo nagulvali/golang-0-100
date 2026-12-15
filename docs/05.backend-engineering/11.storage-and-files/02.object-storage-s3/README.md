@@ -31,7 +31,7 @@ This lesson belongs to **Storage and files**: file uploads and object storage.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/11.storage-and-files/02.object-storage-s3/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/11.storage-and-files/02.object-storage-s3/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

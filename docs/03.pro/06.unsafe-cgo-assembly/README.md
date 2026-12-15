@@ -1425,7 +1425,7 @@ Rules for real projects:
 
 ---
 
-## 4. Compiler directives and go:linkname
+## 4. Compiler directives and go:linkname <!-- #4-compiler-directives-and-golinkname -->
 
 ### 4.1 What a directive is
 

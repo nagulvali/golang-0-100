@@ -31,7 +31,7 @@ This lesson belongs to **Distributed systems**: clocks, consensus, leader electi
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./07.system-design/03.distributed-systems/04.distributed-locks/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/07.system-design/03.distributed-systems/04.distributed-locks/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

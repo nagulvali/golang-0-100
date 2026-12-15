@@ -38,7 +38,7 @@ Also see the topic's [Common mistakes](../README.md#common-mistakes), [Edge case
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./01.basics/09.maps/01.maps/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/01.basics/09.maps/01.maps/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

@@ -31,7 +31,7 @@ This lesson belongs to **Fundamentals**: how to approach system design, estimate
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./07.system-design/01.fundamentals/01.how-to-approach-system-design/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/07.system-design/01.fundamentals/01.how-to-approach-system-design/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

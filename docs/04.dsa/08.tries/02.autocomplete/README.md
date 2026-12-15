@@ -31,7 +31,7 @@ This lesson belongs to **Tries**: tries and autocomplete.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./04.dsa/08.tries/02.autocomplete/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/04.dsa/08.tries/02.autocomplete/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

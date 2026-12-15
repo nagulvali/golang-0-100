@@ -31,7 +31,7 @@ This lesson belongs to **Web frameworks**: popular routers and frameworks compar
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/12.web-frameworks/03.html-templates-and-htmx/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/12.web-frameworks/03.html-templates-and-htmx/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

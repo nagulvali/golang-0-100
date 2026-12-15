@@ -31,7 +31,7 @@ This lesson belongs to **Realtime**: server-sent events and websockets.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/06.realtime/01.server-sent-events/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/06.realtime/01.server-sent-events/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

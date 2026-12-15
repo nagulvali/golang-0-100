@@ -31,7 +31,7 @@ This lesson belongs to **Caching and NoSQL**: redis, caching strategies and Mong
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/09.caching-and-nosql/02.caching-strategies/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/09.caching-and-nosql/02.caching-strategies/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

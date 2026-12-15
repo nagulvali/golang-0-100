@@ -31,7 +31,7 @@ When you finish it, check the topic's [quick reference](../README.md#7-quick-ref
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./01.basics/08.arrays-and-slices/05.slices-package/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/01.basics/08.arrays-and-slices/05.slices-package/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

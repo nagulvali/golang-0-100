@@ -31,7 +31,7 @@ This lesson belongs to **Reliability**: timeouts, retries, circuit breakers, rat
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./07.system-design/04.reliability/06.slos-and-incident-response/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/07.system-design/04.reliability/06.slos-and-incident-response/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

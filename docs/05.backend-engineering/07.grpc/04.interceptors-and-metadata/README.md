@@ -31,7 +31,7 @@ This lesson belongs to **gRPC**: protocol Buffers and gRPC services.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/07.grpc/04.interceptors-and-metadata/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/07.grpc/04.interceptors-and-metadata/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

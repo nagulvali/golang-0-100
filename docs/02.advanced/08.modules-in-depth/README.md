@@ -2588,7 +2588,7 @@ package sqlite // only when cgo is available; a !cgo file can return an error
 
 ---
 
-## 9. go:embed
+## 9. go:embed <!-- #9-goembed -->
 
 ### 9.1 What it is
 

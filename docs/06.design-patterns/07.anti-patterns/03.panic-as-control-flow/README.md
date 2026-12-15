@@ -31,7 +31,7 @@ This lesson belongs to **Anti-patterns**: common mistakes in Go design and how t
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./06.design-patterns/07.anti-patterns/03.panic-as-control-flow/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/06.design-patterns/07.anti-patterns/03.panic-as-control-flow/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)

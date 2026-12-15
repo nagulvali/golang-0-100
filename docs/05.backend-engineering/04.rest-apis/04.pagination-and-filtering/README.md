@@ -31,7 +31,7 @@ This lesson belongs to **REST APIs**: designing and building JSON REST APIs.
 
 ## Practice
 
-- `examples/`: runnable programs, `go run ./05.backend-engineering/04.rest-apis/04.pagination-and-filtering/examples/<name>` (to be added)
+- `examples/`: runnable programs, `go run ./docs/05.backend-engineering/04.rest-apis/04.pagination-and-filtering/examples/<name>` (to be added)
 - `exercises/`: tasks with failing tests, solved with `go test` (to be added)
 - `solutions/`: worked solutions (to be added)
 - `quiz.md`: self-check questions (to be added)
