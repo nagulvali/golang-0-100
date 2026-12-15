@@ -2,6 +2,8 @@
 
 A road map for learning Go from zero to production. The lessons live in [docs/](docs/README.md) and are served as a [Docusaurus](https://docusaurus.io) site.
 
+Read it online at https://nagulvali.github.io/golang-0-100/.
+
 ## Run the site locally
 
 Needs Node.js 20 or newer.
@@ -11,7 +13,7 @@ npm install
 npm start
 ```
 
-The site opens at http://localhost:3000 and reloads as you edit.
+The site opens at http://localhost:3000/golang-0-100/ and reloads as you edit.
 
 Search only works in a production build:
 

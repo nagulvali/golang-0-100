@@ -4,16 +4,21 @@ import type * as Preset from '@docusaurus/preset-classic';
 import remarkStripHtmlComments from './src/remarkStripHtmlComments';
 import sidebarItemsGenerator from './src/sidebarItemsGenerator';
 
-const repoUrl = 'https://github.com/nagulvali/golang-0-100';
+const organizationName = 'nagulvali';
+const projectName = 'golang-0-100';
+const repoUrl = `https://github.com/${organizationName}/${projectName}`;
 
 const config: Config = {
   title: 'Golang 0 → 100',
   tagline: 'Learn Go from your first program to production systems',
   favicon: 'img/logo.svg',
 
-  // Change these two when you deploy the site.
-  url: 'https://nagulvali.github.io',
-  baseUrl: '/',
+  // GitHub Pages serves the site at https://<organizationName>.github.io/<projectName>/
+  url: `https://${organizationName}.github.io`,
+  baseUrl: `/${projectName}/`,
+  organizationName,
+  projectName,
+  trailingSlash: true,
 
   onBrokenLinks: 'throw',
   onBrokenAnchors: 'throw',
