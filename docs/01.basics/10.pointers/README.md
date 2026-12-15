@@ -8,14 +8,6 @@
 
 Pointers, new vs make, and when to use pointers. After this topic you can read and write pointer code without fear, know exactly what can and cannot have its address taken, pick between `new`, `make` and `&T{}`, and decide when a pointer is the right tool and when a plain value is better.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.pointers](01.pointers/README.md) | Pointers | 09.maps | done |
-| [02.new-and-make](02.new-and-make/README.md) | new and make | 01.pointers | done |
-| [03.when-to-use-pointers](03.when-to-use-pointers/README.md) | When to use pointers | 02.new-and-make | done |
-
 ## Contents
 
 - [1. Pointers](#1-pointers)
@@ -45,6 +37,7 @@ Pointers, new vs make, and when to use pointers. After this topic you can read a
 - [Edge cases and gotchas](#edge-cases-and-gotchas)
 - [Summary](#summary)
 - [Practice questions](#practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 

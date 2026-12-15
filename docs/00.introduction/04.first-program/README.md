@@ -8,13 +8,49 @@
 
 Write your first Go program and understand every single line of it. Know exactly what `go run` and `go build` do, how to pass arguments, set exit codes, build for other operating systems and stamp a version into a binary. Use the Go Playground to try and share code without installing anything, and know its limits.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.hello-world](01.hello-world/README.md) | Hello world | [1. Hello world](#1-hello-world) | ready |
-| [02.go-run-vs-go-build](02.go-run-vs-go-build/README.md) | go run vs go build | [2. go run vs go build](#2-go-run-vs-go-build) | ready |
-| [03.go-playground](03.go-playground/README.md) | Go Playground | [3. Go Playground](#3-go-playground) | ready |
+- [Quick reference](#quick-reference)
+- [1. Hello world](#1-hello-world)
+  - [1.1 Create the project](#11-create-the-project)
+  - [1.2 Line by line](#12-line-by-line)
+  - [1.3 Why `Println` starts with a capital letter](#13-why-println-starts-with-a-capital-letter)
+  - [1.4 Three ways to print](#14-three-ways-to-print)
+  - [1.5 Semicolons and the brace rule](#15-semicolons-and-the-brace-rule)
+  - [1.6 Comments](#16-comments)
+  - [1.7 Code runs before `main`: package variables and `init`](#17-code-runs-before-main-package-variables-and-init)
+  - [1.8 How a program ends: exit codes](#18-how-a-program-ends-exit-codes)
+  - [1.9 Reading command-line arguments and input](#19-reading-command-line-arguments-and-input)
+  - [1.10 A program with more than one file](#110-a-program-with-more-than-one-file)
+  - [1.11 File names that change what is compiled](#111-file-names-that-change-what-is-compiled)
+  - [1.12 The beginner error catalogue](#112-the-beginner-error-catalogue)
+  - [1.13 Formatting: let `gofmt` do it](#113-formatting-let-gofmt-do-it)
+  - [1.14 Common mistakes](#114-common-mistakes)
+  - [1.15 Practice](#115-practice)
+- [2. go run vs go build](#2-go-run-vs-go-build)
+  - [2.1 Go is compiled](#21-go-is-compiled)
+  - [2.2 The difference](#22-the-difference)
+  - [2.3 What you can pass to `go run` and `go build`](#23-what-you-can-pass-to-go-run-and-go-build)
+  - [2.4 Build for any operating system (cross-compiling)](#24-build-for-any-operating-system-cross-compiling)
+  - [2.5 Static binaries and `CGO_ENABLED`](#25-static-binaries-and-cgo_enabled)
+  - [2.6 Binary size and other build flags](#26-binary-size-and-other-build-flags)
+  - [2.7 Stamping a version into the binary](#27-stamping-a-version-into-the-binary)
+  - [2.8 When to use which](#28-when-to-use-which)
+  - [2.9 Common mistakes](#29-common-mistakes)
+  - [2.10 Practice](#210-practice)
+- [3. Go Playground](#3-go-playground)
+  - [3.1 What it is](#31-what-it-is)
+  - [3.2 The buttons](#32-the-buttons)
+  - [3.3 Things that work differently in the Playground](#33-things-that-work-differently-in-the-playground)
+  - [3.4 More than one file, and `go.mod`](#34-more-than-one-file-and-gomod)
+  - [3.5 Tests and examples run too](#35-tests-and-examples-run-too)
+  - [3.6 Sharing code well](#36-sharing-code-well)
+  - [3.7 Edge cases and gotchas](#37-edge-cases-and-gotchas)
+  - [3.8 Alternatives](#38-alternatives)
+  - [3.9 Common mistakes](#39-common-mistakes)
+  - [3.10 Practice](#310-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

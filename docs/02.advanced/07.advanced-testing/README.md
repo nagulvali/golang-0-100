@@ -10,41 +10,88 @@ Mocks, HTTP tests, synctest, benchmarks, fuzzing and the race detector.
 
 > All examples target **Go 1.27** (the current stable release) and were run to confirm the output shown. Timings (`0.003s`, `ns/op`) and memory addresses differ on every machine and run. Features that need a Go newer than 1.21 are marked with their version; the big ones are `b.Loop` (Go 1.24), `testing/synctest` (Go 1.25), `T.ArtifactDir` (Go 1.26), and `synctest.Sleep` and `httptest.NewTestServer` (Go 1.27).
 
-## Lessons
-
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.parallel-tests](01.parallel-tests/README.md) | Parallel tests |  | [1. Parallel tests](#1-parallel-tests) | written |
-| [02.testdata-and-golden-files](02.testdata-and-golden-files/README.md) | Testdata and golden files |  | [2. Testdata and golden files](#2-testdata-and-golden-files) | written |
-| [03.black-box-tests](03.black-box-tests/README.md) | Black-box tests |  | [3. Black-box tests](#3-black-box-tests) | written |
-| [04.fakes-stubs-mocks](04.fakes-stubs-mocks/README.md) | Fakes, stubs and mocks |  | [4. Fakes, stubs and mocks](#4-fakes-stubs-and-mocks) | written |
-| [05.testing-http](05.testing-http/README.md) | Testing HTTP |  | [5. Testing HTTP](#5-testing-http) | written |
-| [06.synctest](06.synctest/README.md) | testing/synctest | Go 1.25+ | [6. testing/synctest](#6-testingsynctest) | written |
-| [07.benchmarks-and-b-loop](07.benchmarks-and-b-loop/README.md) | Benchmarks and b.Loop | Go 1.24+ | [7. Benchmarks and b.Loop](#7-benchmarks-and-bloop) | written |
-| [08.fuzzing](08.fuzzing/README.md) | Fuzzing |  | [8. Fuzzing](#8-fuzzing) | written |
-| [09.examples-as-tests](09.examples-as-tests/README.md) | Examples as tests |  | [9. Examples as tests](#9-examples-as-tests) | written |
-| [10.race-detector](10.race-detector/README.md) | Race detector |  | [10. Race detector](#10-race-detector) | written |
-| [11.integration-tests](11.integration-tests/README.md) | Integration tests |  | [11. Integration tests](#11-integration-tests) | written |
-| [12.assertion-libraries](12.assertion-libraries/README.md) | Assertion libraries |  | [12. Assertion libraries](#12-assertion-libraries) | written |
-
 ## Contents
 
-1. [Parallel tests](#1-parallel-tests)
-2. [Testdata and golden files](#2-testdata-and-golden-files)
-3. [Black-box tests](#3-black-box-tests)
-4. [Fakes, stubs and mocks](#4-fakes-stubs-and-mocks)
-5. [Testing HTTP](#5-testing-http)
-6. [testing/synctest](#6-testingsynctest)
-7. [Benchmarks and b.Loop](#7-benchmarks-and-bloop)
-8. [Fuzzing](#8-fuzzing)
-9. [Examples as tests](#9-examples-as-tests)
-10. [Race detector](#10-race-detector)
-11. [Integration tests](#11-integration-tests)
-12. [Assertion libraries](#12-assertion-libraries)
-13. [Quick reference](#13-quick-reference)
-14. [Common mistakes and gotchas](#14-common-mistakes-and-gotchas)
-15. [Summary](#15-summary)
-16. [Practice questions](#16-practice-questions)
+- [1. Parallel tests](#1-parallel-tests)
+  - [1.1 What `t.Parallel()` does](#11-what-tparallel-does)
+  - [1.2 Parallel subtests, `t.Cleanup` and the "group" trick](#12-parallel-subtests-tcleanup-and-the-group-trick)
+  - [1.3 What cannot be parallel](#13-what-cannot-be-parallel)
+  - [1.4 When to use parallel tests](#14-when-to-use-parallel-tests)
+- [2. Testdata and golden files](#2-testdata-and-golden-files)
+  - [2.1 The `testdata` directory](#21-the-testdata-directory)
+  - [2.2 Golden files](#22-golden-files)
+  - [2.3 Temporary files, in-memory file systems and artifacts](#23-temporary-files-in-memory-file-systems-and-artifacts)
+- [3. Black-box tests](#3-black-box-tests)
+  - [3.1 Two kinds of test package](#31-two-kinds-of-test-package)
+  - [3.2 An example package with both](#32-an-example-package-with-both)
+  - [3.3 `export_test.go`: a back door for black-box tests](#33-export_testgo-a-back-door-for-black-box-tests)
+  - [3.4 Breaking import cycles](#34-breaking-import-cycles)
+  - [3.5 Which one should you use?](#35-which-one-should-you-use)
+- [4. Fakes, stubs and mocks](#4-fakes-stubs-and-mocks)
+  - [4.1 Test doubles](#41-test-doubles)
+  - [4.2 The code under test](#42-the-code-under-test)
+  - [4.3 Hand-written stubs, spies and fakes](#43-hand-written-stubs-spies-and-fakes)
+  - [4.4 A hand-written mock](#44-a-hand-written-mock)
+  - [4.5 Generated mocks with `go.uber.org/mock` (gomock)](#45-generated-mocks-with-gouberorgmock-gomock)
+  - [4.6 Which double should you use?](#46-which-double-should-you-use)
+- [5. Testing HTTP](#5-testing-http)
+  - [5.1 The server under test](#51-the-server-under-test)
+  - [5.2 Testing handlers with `ResponseRecorder`](#52-testing-handlers-with-responserecorder)
+  - [5.3 Testing an HTTP client with a fake server](#53-testing-an-http-client-with-a-fake-server)
+  - [5.4 `httptest.NewTestServer` (Go 1.27+)](#54-httptestnewtestserver-go-127)
+  - [5.5 HTTP testing edge cases](#55-http-testing-edge-cases)
+- [6. testing/synctest](#6-testingsynctest) (Go 1.25+)
+  - [6.1 The problem: time and goroutines make tests slow and flaky](#61-the-problem-time-and-goroutines-make-tests-slow-and-flaky)
+  - [6.2 The API](#62-the-api)
+  - [6.3 Example: a TTL cache with a background goroutine](#63-example-a-ttl-cache-with-a-background-goroutine)
+  - [6.4 Example: a debouncer](#64-example-a-debouncer)
+  - [6.5 HTTP inside a bubble](#65-http-inside-a-bubble)
+  - [6.6 Deadlocks and leaks are reported, not hung](#66-deadlocks-and-leaks-are-reported-not-hung)
+  - [6.7 Rules and edge cases](#67-rules-and-edge-cases)
+- [7. Benchmarks and b.Loop](#7-benchmarks-and-bloop) (Go 1.24+)
+  - [7.1 Writing a benchmark](#71-writing-a-benchmark)
+  - [7.2 Why `b.Loop` replaced `for i := 0; i < b.N; i++`](#72-why-bloop-replaced-for-i--0-i--bn-i)
+  - [7.3 The `testing.B` toolbox](#73-the-testingb-toolbox)
+  - [7.4 Comparing results with benchstat](#74-comparing-results-with-benchstat)
+  - [7.5 Benchmark edge cases and good practice](#75-benchmark-edge-cases-and-good-practice)
+- [8. Fuzzing](#8-fuzzing)
+  - [8.1 What fuzzing is](#81-what-fuzzing-is)
+  - [8.2 A run-length encoder with a hidden bug](#82-a-run-length-encoder-with-a-hidden-bug)
+  - [8.3 Anatomy of a fuzz test](#83-anatomy-of-a-fuzz-test)
+  - [8.4 Running it](#84-running-it)
+  - [8.5 Fixing the bug](#85-fixing-the-bug)
+  - [8.6 What properties to fuzz](#86-what-properties-to-fuzz)
+  - [8.7 Fuzzing reference and edge cases](#87-fuzzing-reference-and-edge-cases)
+- [9. Examples as tests](#9-examples-as-tests)
+  - [9.1 Documentation that is tested](#91-documentation-that-is-tested)
+  - [9.2 A package and its examples](#92-a-package-and-its-examples)
+  - [9.3 Naming rules](#93-naming-rules)
+  - [9.4 Output comments](#94-output-comments)
+- [10. Race detector](#10-race-detector)
+  - [10.1 What a data race is](#101-what-a-data-race-is)
+  - [10.2 Finding races with `-race`](#102-finding-races-with--race)
+  - [10.3 How it works and what it costs](#103-how-it-works-and-what-it-costs)
+  - [10.4 Options (`GORACE`)](#104-options-gorace)
+  - [10.5 Race detector edge cases](#105-race-detector-edge-cases)
+- [11. Integration tests](#11-integration-tests)
+  - [11.1 Unit vs integration tests](#111-unit-vs-integration-tests)
+  - [11.2 Three ways to separate integration tests](#112-three-ways-to-separate-integration-tests)
+  - [11.3 A build-tagged integration test with `TestMain`](#113-a-build-tagged-integration-test-with-testmain)
+  - [11.4 Real dependencies in containers](#114-real-dependencies-in-containers)
+  - [11.5 Coverage from integration tests (Go 1.20+)](#115-coverage-from-integration-tests-go-120)
+  - [11.6 Testing a `main` package without a subprocess](#116-testing-a-main-package-without-a-subprocess)
+- [12. Assertion libraries](#12-assertion-libraries)
+  - [12.1 Go's default: no assertions](#121-gos-default-no-assertions)
+  - [12.2 Standard library only](#122-standard-library-only)
+  - [12.3 `github.com/google/go-cmp/cmp`: readable diffs](#123-githubcomgooglego-cmpcmp-readable-diffs)
+  - [12.4 `github.com/stretchr/testify`: assert and require](#124-githubcomstretchrtestify-assert-and-require)
+  - [12.5 `github.com/matryer/is`: minimal](#125-githubcommatryeris-minimal)
+  - [12.6 Choosing](#126-choosing)
+- [13. Quick reference](#13-quick-reference)
+- [14. Common mistakes and gotchas](#14-common-mistakes-and-gotchas)
+- [15. Summary](#15-summary)
+- [16. Practice questions](#16-practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 All examples live in one module. Each folder is one package; the commands are run from the module root.
 

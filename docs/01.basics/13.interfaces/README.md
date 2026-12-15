@@ -8,15 +8,69 @@
 
 Interfaces, type assertions, type switches and the common standard library interfaces.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.interfaces](01.interfaces/README.md) | Interfaces | [1. Interfaces](#1-interfaces) | ready |
-| [02.any-and-type-assertions](02.any-and-type-assertions/README.md) | Any and type assertions | [2. any and type assertions](#2-any-and-type-assertions) | ready |
-| [03.type-switches](03.type-switches/README.md) | Type switches | [3. Type switches](#3-type-switches) | ready |
-| [04.interface-embedding](04.interface-embedding/README.md) | Interface embedding | [4. Interface embedding](#4-interface-embedding) | ready |
-| [05.common-stdlib-interfaces](05.common-stdlib-interfaces/README.md) | Common standard library interfaces | [5. Common standard library interfaces](#5-common-standard-library-interfaces) | ready |
+- [Quick reference](#quick-reference)
+- [1. Interfaces](#1-interfaces)
+  - [1.1 What an interface is](#11-what-an-interface-is)
+  - [1.2 Your first interface](#12-your-first-interface)
+  - [1.3 Why interfaces matter](#13-why-interfaces-matter)
+  - [1.4 Interface values: a (type, value) pair](#14-interface-values-a-type-value-pair)
+  - [1.5 Assignment copies the value](#15-assignment-copies-the-value)
+  - [1.6 Method sets: value receivers vs pointer receivers](#16-method-sets-value-receivers-vs-pointer-receivers)
+  - [1.7 Compile-time satisfaction checks](#17-compile-time-satisfaction-checks)
+  - [1.8 The nil interface trap (most important gotcha)](#18-the-nil-interface-trap-most-important-gotcha)
+  - [1.9 Calling methods on nil](#19-calling-methods-on-nil)
+  - [1.10 Comparing interface values](#110-comparing-interface-values)
+  - [1.11 Satisfying an interface through embedding](#111-satisfying-an-interface-through-embedding)
+  - [1.12 Designing good interfaces](#112-designing-good-interfaces)
+  - [1.13 Interfaces with unexported methods](#113-interfaces-with-unexported-methods)
+  - [1.14 Generic constraint interfaces cannot be used as values](#114-generic-constraint-interfaces-cannot-be-used-as-values)
+  - [1.15 Common mistakes](#115-common-mistakes)
+  - [1.16 Practice](#116-practice)
+- [2. any and type assertions](#2-any-and-type-assertions)
+  - [2.1 The empty interface and `any`](#21-the-empty-interface-and-any)
+  - [2.2 Type assertion: `x.(T)`](#22-type-assertion-xt)
+  - [2.3 The asserted type must match exactly](#23-the-asserted-type-must-match-exactly)
+  - [2.4 Asserting to an interface type](#24-asserting-to-an-interface-type)
+  - [2.5 Assertions on nil interfaces](#25-assertions-on-nil-interfaces)
+  - [2.6 You can only assert on interface values](#26-you-can-only-assert-on-interface-values)
+  - [2.7 Working with `any` safely: a JSON example](#27-working-with-any-safely-a-json-example)
+  - [2.8 When to use `any`, and when not to](#28-when-to-use-any-and-when-not-to)
+  - [2.9 Gotcha: `[]T` is not `[]any`](#29-gotcha-t-is-not-any)
+  - [2.10 Common mistakes](#210-common-mistakes)
+  - [2.11 Practice](#211-practice)
+- [3. Type switches](#3-type-switches)
+  - [3.1 Syntax](#31-syntax)
+  - [3.2 The type of `v` in each case](#32-the-type-of-v-in-each-case)
+  - [3.3 Order matters for interface cases](#33-order-matters-for-interface-cases)
+  - [3.4 The `nil` case and typed nils](#34-the-nil-case-and-typed-nils)
+  - [3.5 Without a variable, and other rules](#35-without-a-variable-and-other-rules)
+  - [3.6 Type switch vs a chain of assertions](#36-type-switch-vs-a-chain-of-assertions)
+  - [3.7 A realistic example: a tiny expression evaluator](#37-a-realistic-example-a-tiny-expression-evaluator)
+  - [3.8 Common mistakes](#38-common-mistakes)
+  - [3.9 Practice](#39-practice)
+- [4. Interface embedding](#4-interface-embedding)
+  - [4.1 Building bigger interfaces from smaller ones](#41-building-bigger-interfaces-from-smaller-ones)
+  - [4.2 Assignability between interfaces](#42-assignability-between-interfaces)
+  - [4.3 Overlapping methods (Go 1.14+)](#43-overlapping-methods-go-114)
+  - [4.4 Embedding an interface in a struct](#44-embedding-an-interface-in-a-struct)
+  - [4.5 Embedding standard interfaces in your own](#45-embedding-standard-interfaces-in-your-own)
+  - [4.6 Common mistakes](#46-common-mistakes)
+  - [4.7 Practice](#47-practice)
+- [5. Common standard library interfaces](#5-common-standard-library-interfaces)
+  - [5.1 `fmt.Stringer`](#51-fmtstringer)
+  - [5.2 `error`](#52-error)
+  - [5.3 `io.Reader`](#53-ioreader)
+  - [5.4 `io.Writer`](#54-iowriter)
+  - [5.5 `io.Closer` and resource cleanup](#55-iocloser-and-resource-cleanup)
+  - [5.6 `sort.Interface`](#56-sortinterface)
+  - [5.7 `json.Marshaler` and `encoding.TextMarshaler`](#57-jsonmarshaler-and-encodingtextmarshaler)
+  - [5.8 Optional interfaces: how the standard library upgrades behaviour](#58-optional-interfaces-how-the-standard-library-upgrades-behaviour)
+  - [5.9 Common mistakes](#59-common-mistakes)
+  - [5.10 Practice](#510-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

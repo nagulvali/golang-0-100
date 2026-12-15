@@ -8,13 +8,42 @@
 
 Small programs that combine everything in Basics.
 
-## Lessons
+## Contents
 
-| Folder | Project | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.todo-cli](01.todo-cli/README.md) | Todo CLI | [Project 1: Todo CLI](#project-1-todo-cli) | ready |
-| [02.number-guessing-game](02.number-guessing-game/README.md) | Number guessing game | [Project 2: Number guessing game](#project-2-number-guessing-game) | ready |
-| [03.word-counter](03.word-counter/README.md) | Word counter | [Project 3: Word counter](#project-3-word-counter) | ready |
+- [How to work through a project](#how-to-work-through-a-project)
+- [Project 1: Todo CLI](#project-1-todo-cli)
+  - [Spec](#spec)
+  - [What you will practise](#what-you-will-practise)
+  - [Milestone 1: set up the module](#milestone-1-set-up-the-module)
+  - [Milestone 2: the data model](#milestone-2-the-data-model)
+  - [Milestone 3: saving and loading JSON](#milestone-3-saving-and-loading-json)
+  - [Milestone 4: the command line](#milestone-4-the-command-line)
+  - [Milestone 5: try it](#milestone-5-try-it)
+  - [Milestone 6: tests](#milestone-6-tests)
+  - [Edge cases handled](#edge-cases-handled)
+  - [Stretch goals](#stretch-goals)
+- [Project 2: Number guessing game](#project-2-number-guessing-game)
+  - [Spec](#spec-1)
+  - [What you will practise](#what-you-will-practise-1)
+  - [Milestone 1: set up](#milestone-1-set-up)
+  - [Milestone 2: the rules, with no input or output](#milestone-2-the-rules-with-no-input-or-output)
+  - [Milestone 3: the terminal interface](#milestone-3-the-terminal-interface)
+  - [Milestone 4: play](#milestone-4-play)
+  - [Milestone 5: tests](#milestone-5-tests)
+  - [Edge cases handled](#edge-cases-handled-1)
+  - [Stretch goals](#stretch-goals-1)
+- [Project 3: Word counter](#project-3-word-counter)
+  - [Spec](#spec-2)
+  - [What you will practise](#what-you-will-practise-2)
+  - [Milestone 1: set up](#milestone-1-set-up-1)
+  - [Milestone 2: counting](#milestone-2-counting)
+  - [Milestone 3: the command](#milestone-3-the-command)
+  - [Milestone 4: try it](#milestone-4-try-it)
+  - [Milestone 5: tests](#milestone-5-tests-1)
+  - [Edge cases handled](#edge-cases-handled-2)
+  - [Stretch goals](#stretch-goals-2)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## How to work through a project
 

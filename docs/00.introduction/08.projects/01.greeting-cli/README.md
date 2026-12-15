@@ -237,4 +237,4 @@ greeting (devel)
 
 ---
 
-[← The spec and Effective Go](../../07.reading-the-docs/README.md#2-the-spec-and-effective-go) | [↑ Projects](../README.md) | [Packages and imports →](../../../01.basics/01.program-structure/01.packages-and-imports/README.md)
+[← The spec and Effective Go](../../07.reading-the-docs/README.md#2-the-spec-and-effective-go) | [↑ Projects](../README.md) | [Packages and imports →](../../../01.basics/01.program-structure/README.md#1-packages-and-imports)

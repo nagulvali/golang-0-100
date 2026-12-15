@@ -8,16 +8,69 @@
 
 Range-over-func iterators, iter.Seq and the standard library iterators. Go 1.23+.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.range-over-func](01.range-over-func/README.md) | Range over func | Go 1.23+ | [1. Range over func](#1-range-over-func) | ready |
-| [02.iter-seq-and-seq2](02.iter-seq-and-seq2/README.md) | iter.Seq and iter.Seq2 | Go 1.23+ | [2. iter.Seq and iter.Seq2](#2-iterseq-and-iterseq2) | ready |
-| [03.pull-iterators](03.pull-iterators/README.md) | Pull iterators | Go 1.23+ | [3. Pull iterators](#3-pull-iterators) | ready |
-| [04.stdlib-iterators](04.stdlib-iterators/README.md) | Standard library iterators | Go 1.23+ | [4. Standard library iterators](#4-standard-library-iterators) | ready |
-| [05.iterator-adapters](05.iterator-adapters/README.md) | Iterator adapters | Go 1.23+ | [5. Iterator adapters](#5-iterator-adapters) | ready |
-| [06.iterators-vs-channels](06.iterators-vs-channels/README.md) | Iterators vs channels | Go 1.23+ | [6. Iterators vs channels](#6-iterators-vs-channels) | ready |
+- [Quick reference](#quick-reference)
+- [1. Range over func](#1-range-over-func) (Go 1.23+)
+  - [1.1 The idea](#11-the-idea)
+  - [1.2 Your first iterator](#12-your-first-iterator)
+  - [1.3 What the compiler does with it](#13-what-the-compiler-does-with-it)
+  - [1.4 The three shapes](#14-the-three-shapes)
+  - [1.5 Control flow in the loop body](#15-control-flow-in-the-loop-body)
+  - [1.6 Rule 1: never call `yield` after it returned `false`](#16-rule-1-never-call-yield-after-it-returned-false)
+  - [1.7 Rule 2: `defer` in the loop body belongs to the outer function](#17-rule-2-defer-in-the-loop-body-belongs-to-the-outer-function)
+  - [1.8 Panics and cleanup](#18-panics-and-cleanup)
+  - [1.9 Other edge cases](#19-other-edge-cases)
+  - [1.10 Common mistakes](#110-common-mistakes)
+  - [1.11 Practice](#111-practice)
+- [2. iter.Seq and iter.Seq2](#2-iterseq-and-iterseq2) (Go 1.23+)
+  - [2.1 Named types for iterators](#21-named-types-for-iterators)
+  - [2.2 Naming conventions](#22-naming-conventions)
+  - [2.3 Infinite and lazy sequences](#23-infinite-and-lazy-sequences)
+  - [2.4 Single-use vs reusable iterators](#24-single-use-vs-reusable-iterators)
+  - [2.5 Recursive iterators: walking a tree](#25-recursive-iterators-walking-a-tree)
+  - [2.6 Errors during iteration](#26-errors-during-iteration)
+  - [2.7 Converting between Seq and Seq2](#27-converting-between-seq-and-seq2)
+  - [2.8 Common mistakes](#28-common-mistakes)
+  - [2.9 Practice](#29-practice)
+- [3. Pull iterators](#3-pull-iterators) (Go 1.23+)
+  - [3.1 Push vs pull](#31-push-vs-pull)
+  - [3.2 First example](#32-first-example)
+  - [3.3 Zip: two sequences in step](#33-zip-two-sequences-in-step)
+  - [3.4 Merging two sorted sequences](#34-merging-two-sorted-sequences)
+  - [3.5 Why `stop` matters](#35-why-stop-matters)
+  - [3.6 Rules and edge cases](#36-rules-and-edge-cases)
+  - [3.7 Pull2](#37-pull2)
+  - [3.8 Practice](#38-practice)
+- [4. Standard library iterators](#4-standard-library-iterators) (Go 1.23+)
+  - [4.1 Overview](#41-overview)
+  - [4.2 `slices`: All, Values, Backward](#42-slices-all-values-backward)
+  - [4.3 `slices`: Collect, AppendSeq, Sorted](#43-slices-collect-appendseq-sorted)
+  - [4.4 `slices.Chunk`](#44-sliceschunk)
+  - [4.5 `maps`: All, Keys, Values, Collect, Insert](#45-maps-all-keys-values-collect-insert)
+  - [4.6 `strings` and `bytes` (Go 1.24+)](#46-strings-and-bytes-go-124)
+  - [4.7 `reflect` iterators](#47-reflect-iterators)
+  - [4.8 Edge cases of the standard iterators](#48-edge-cases-of-the-standard-iterators)
+  - [4.9 Practice](#49-practice)
+- [5. Iterator adapters](#5-iterator-adapters) (Go 1.23+)
+  - [5.1 What an adapter is](#51-what-an-adapter-is)
+  - [5.2 Filter, Map, Take](#52-filter-map-take)
+  - [5.3 Laziness, shown](#53-laziness-shown)
+  - [5.4 A toolbox of adapters](#54-a-toolbox-of-adapters)
+  - [5.5 Adapters for Seq2](#55-adapters-for-seq2)
+  - [5.6 Method chaining with generic methods (Go 1.27+)](#56-method-chaining-with-generic-methods-go-127)
+  - [5.7 Rules for writing adapters](#57-rules-for-writing-adapters)
+  - [5.8 Practice](#58-practice)
+- [6. Iterators vs channels](#6-iterators-vs-channels) (Go 1.23+)
+  - [6.1 Two ways to produce a stream](#61-two-ways-to-produce-a-stream)
+  - [6.2 The leak problem with channel generators](#62-the-leak-problem-with-channel-generators)
+  - [6.3 Comparison](#63-comparison)
+  - [6.4 When to use which](#64-when-to-use-which)
+  - [6.5 Bridging the two](#65-bridging-the-two)
+  - [6.6 Common mistakes](#66-common-mistakes)
+  - [6.7 Practice](#67-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

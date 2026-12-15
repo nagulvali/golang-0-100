@@ -8,12 +8,32 @@
 
 Understand how this repository is organised, how to read and practise each lesson, and which learning path fits your background and your goal. By the end of this topic you have a practice folder ready and a study plan you can stick to.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.how-to-use-this-repo](01.how-to-use-this-repo/README.md) | How to use this repo | [1. How to use this repo](#1-how-to-use-this-repo) | ready |
-| [02.learning-paths](02.learning-paths/README.md) | Learning paths | [2. Learning paths](#2-learning-paths) | ready |
+- [Quick reference](#quick-reference)
+- [1. How to use this repo](#1-how-to-use-this-repo)
+  - [1.1 What this repository is](#11-what-this-repository-is)
+  - [1.2 The map: eight parts](#12-the-map-eight-parts)
+  - [1.3 How a part is laid out](#13-how-a-part-is-laid-out)
+  - [1.4 How every section is written](#14-how-every-section-is-written)
+  - [1.5 Conventions used in code blocks](#15-conventions-used-in-code-blocks)
+  - [1.6 Make a practice module (do this now)](#16-make-a-practice-module-do-this-now)
+  - [1.7 How to study a lesson (the loop that works)](#17-how-to-study-a-lesson-the-loop-that-works)
+  - [1.8 When you are stuck](#18-when-you-are-stuck)
+  - [1.9 Tracking your progress](#19-tracking-your-progress)
+  - [1.10 Common mistakes](#110-common-mistakes)
+  - [1.11 Practice](#111-practice)
+- [2. Learning paths](#2-learning-paths)
+  - [2.1 There is one road, with different speeds](#21-there-is-one-road-with-different-speeds)
+  - [2.2 Pick a path by background](#22-pick-a-path-by-background)
+  - [2.3 Pick a path by goal](#23-pick-a-path-by-goal)
+  - [2.4 Pick a pace](#24-pick-a-pace)
+  - [2.5 Habits that make any path faster](#25-habits-that-make-any-path-faster)
+  - [2.6 Milestones: how to know you are on track](#26-milestones-how-to-know-you-are-on-track)
+  - [2.7 Common mistakes](#27-common-mistakes)
+  - [2.8 Practice](#28-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 
@@ -54,24 +74,19 @@ Each part ends with a **projects** topic that makes you combine everything in th
 
 ### 1.3 How a part is laid out
 
-Every folder follows the same three levels:
+Every part follows the same layout:
 
 ```text
 00.introduction/                  ← a PART
 ├── README.md                     ← list of topics in this part
 ├── 03.setup/                     ← a TOPIC
-│   ├── README.md                 ← THE FULL LESSON TEXT for every lesson in this topic
-│   ├── 01.install-go/            ← a LESSON
-│   │   └── README.md             ← short page: what it covers + link to its section
-│   ├── 02.multiple-versions-and-toolchains/
-│   │   └── README.md
-│   └── ...
+│   └── README.md                 ← a contents list, then THE FULL TEXT of every lesson
 └── 08.projects/                  ← every part ends with projects
     └── 01.greeting-cli/
         └── README.md             ← a project spec with milestones
 ```
 
-The important rule: **the topic README is where you read.** It contains every lesson of the topic as a numbered section (`## 1. ...`, `## 2. ...`), with all examples and their real output. A lesson folder's README is a short index card: what the lesson covers, what it requires, and a link straight to its section. Lesson folders are also where runnable `examples/`, `exercises/` and `solutions/` live as they are added.
+The important rule: **the topic README is where you read.** It contains every lesson of the topic as a numbered section (`## 1. ...`, `## 2. ...`), with all examples and their real output. The **Contents** list near the top links to every section, so you can jump straight to a lesson. In the parts that are still planned (`04.dsa` to `07.system-design`), each lesson has its own folder with an outline until its text is written.
 
 Why one long file per topic? Because the lessons of one topic build on each other, and reading them in one place, with one search box (`Ctrl+F` / `Cmd+F`), is faster than clicking through many small files.
 
@@ -233,7 +248,7 @@ Keep a short **error diary**: each time an error message confuses you, write the
 ### 1.11 Practice
 
 1. Name the eight parts of this repository and, in one sentence each, what you can do after finishing them.
-2. Where do you read the full text of a lesson: in the lesson folder's README, or in the topic README?
+2. Where do you read the full text of a lesson: in the part README, or in the topic README?
 3. Create the practice module from section 1.6 and run it.
 4. Predict the output of the program in section 1.7 before running it. Then change `7.0 / 2` to `float64(7) / 2` and predict again.
 5. Start your error diary with one entry: delete the `import "fmt"` line from your practice program, run it, and record the error.
@@ -332,7 +347,7 @@ A sample **fast track**:
 ## Summary
 
 - The repository has **eight parts** (`00`–`07`). Each part has **topics**; each topic has **lessons**.
-- **Read in the topic README.** Lesson folders are short index cards that link to their section.
+- **Read in the topic README.** Its Contents list links to every lesson.
 - Every section has the same shape: concept, examples with real output, under the hood, edge cases, common mistakes, practice.
 - Keep a **practice module** outside the repo. **Predict, type, run, break, explain.**
 - Everyone does `00` → `01` → most of `02`. After that, follow the **path for your goal** at a **pace** you can keep.

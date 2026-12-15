@@ -10,13 +10,58 @@ Projects that need runtime knowledge and performance work.
 
 The projects in [02.advanced › 10.projects](../../02.advanced/10.projects/README.md) practised concurrency, generics and the standard library. These three go further: you will make data **survive crashes** (durability, fsync, checksums, atomic renames), **implement a language** (lexing, parsing, evaluation, closures, resource limits), and **measure before you optimise** (benchmarks, pprof, allocation analysis, lock contention, PGO). Each one uses what you learned in this part: memory and escape analysis, the garbage collector, the scheduler, performance, idiomatic design and security.
 
-## Lessons
+## Contents
 
-| Folder | Project | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.key-value-store-with-wal](01.key-value-store-with-wal/README.md) | Key-value store with a WAL | [Project 1: Key-value store with a WAL](#project-1-key-value-store-with-a-wal) | ready |
-| [02.interpreter-for-a-tiny-language](02.interpreter-for-a-tiny-language/README.md) | Interpreter for a tiny language | [Project 2: Interpreter for a tiny language](#project-2-interpreter-for-a-tiny-language) | ready |
-| [03.profile-and-optimise-a-slow-service](03.profile-and-optimise-a-slow-service/README.md) | Profile and optimise a slow service | [Project 3: Profile and optimise a slow service](#project-3-profile-and-optimise-a-slow-service) | ready |
+- [How to work through a project](#how-to-work-through-a-project)
+- [Project 1: Key-value store with a WAL](#project-1-key-value-store-with-a-wal)
+  - [Spec](#spec)
+  - [Design](#design)
+  - [What you will practise](#what-you-will-practise)
+  - [Milestone 1: set up the module](#milestone-1-set-up-the-module)
+  - [Milestone 2: the write-ahead log](#milestone-2-the-write-ahead-log)
+  - [Milestone 3: test the log like a crash would](#milestone-3-test-the-log-like-a-crash-would)
+  - [Milestone 4: the store](#milestone-4-the-store)
+  - [Milestone 5: test the store's crash behaviour](#milestone-5-test-the-stores-crash-behaviour)
+  - [Milestone 6: the TCP server](#milestone-6-the-tcp-server)
+  - [Milestone 7: test the server over real TCP](#milestone-7-test-the-server-over-real-tcp)
+  - [Milestone 8: the command](#milestone-8-the-command)
+  - [Milestone 9: try it, and crash it](#milestone-9-try-it-and-crash-it)
+  - [Edge cases handled](#edge-cases-handled)
+  - [Stretch goals](#stretch-goals)
+- [Project 2: Interpreter for a tiny language](#project-2-interpreter-for-a-tiny-language)
+  - [Spec](#spec-1)
+  - [Design](#design-1)
+  - [What you will practise](#what-you-will-practise-1)
+  - [Milestone 1: set up the module](#milestone-1-set-up-the-module-1)
+  - [Milestone 2: the lexer](#milestone-2-the-lexer)
+  - [Milestone 3: the syntax tree](#milestone-3-the-syntax-tree)
+  - [Milestone 4: the parser](#milestone-4-the-parser)
+  - [Milestone 5: values and scopes](#milestone-5-values-and-scopes)
+  - [Milestone 6: the evaluator](#milestone-6-the-evaluator)
+  - [Milestone 7: test the language](#milestone-7-test-the-language)
+  - [Milestone 8: the command and the REPL](#milestone-8-the-command-and-the-repl)
+  - [Milestone 9: try it](#milestone-9-try-it)
+  - [Milestone 10: measure it](#milestone-10-measure-it)
+  - [Edge cases handled](#edge-cases-handled-1)
+  - [Stretch goals](#stretch-goals-1)
+- [Project 3: Profile and optimise a slow service](#project-3-profile-and-optimise-a-slow-service)
+  - [Spec](#spec-2)
+  - [Design](#design-2)
+  - [What you will practise](#what-you-will-practise-2)
+  - [Milestone 1: module and the shared types](#milestone-1-module-and-the-shared-types)
+  - [Milestone 2: the naive service, and tests that pin its behaviour](#milestone-2-the-naive-service-and-tests-that-pin-its-behaviour)
+  - [Milestone 3: a benchmark that represents real work](#milestone-3-a-benchmark-that-represents-real-work)
+  - [Milestone 4: CPU profile, step 1: compile the regular expressions once](#milestone-4-cpu-profile-step-1-compile-the-regular-expressions-once)
+  - [Milestone 5: memory profile, step 2: stop allocating per line](#milestone-5-memory-profile-step-2-stop-allocating-per-line)
+  - [Milestone 6: step 3: stream the input](#milestone-6-step-3-stream-the-input)
+  - [Milestone 7: parallel benchmark and the mutex profile, step 4: remove the global lock](#milestone-7-parallel-benchmark-and-the-mutex-profile-step-4-remove-the-global-lock)
+  - [Milestone 8: allocations per line, step 5: map keys from bytes](#milestone-8-allocations-per-line-step-5-map-keys-from-bytes)
+  - [Milestone 9: the service, live profiling and a load test](#milestone-9-the-service-live-profiling-and-a-load-test)
+  - [Milestone 10: profile-guided optimisation (PGO), measured honestly](#milestone-10-profile-guided-optimisation-pgo-measured-honestly)
+  - [Edge cases handled](#edge-cases-handled-2)
+  - [Stretch goals](#stretch-goals-2)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## How to work through a project
 

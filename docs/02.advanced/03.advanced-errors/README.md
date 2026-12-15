@@ -8,15 +8,65 @@
 
 errors.AsType, errors.Join, panics vs errors and error handling patterns.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.errors-astype](01.errors-astype/README.md) | errors.AsType | Go 1.26+ | [1. errors.AsType](#1-errorsastype) | ready |
-| [02.errors-join](02.errors-join/README.md) | errors.Join | Go 1.20+ | [2. errors.Join](#2-errorsjoin) | ready |
-| [03.panic-vs-error](03.panic-vs-error/README.md) | Panic vs error | | [3. Panic vs error](#3-panic-vs-error) | ready |
-| [04.error-handling-patterns](04.error-handling-patterns/README.md) | Error handling patterns | | [4. Error handling patterns](#4-error-handling-patterns) | ready |
-| [05.errors-across-boundaries](05.errors-across-boundaries/README.md) | Errors across boundaries | | [5. Errors across boundaries](#5-errors-across-boundaries) | ready |
+- [Quick reference](#quick-reference)
+- [1. errors.AsType](#1-errorsastype) (Go 1.26+)
+  - [1.1 Recap: `errors.As`](#11-recap-errorsas)
+  - [1.2 `errors.AsType`](#12-errorsastype)
+  - [1.3 Your own error types: value vs pointer receivers](#13-your-own-error-types-value-vs-pointer-receivers)
+  - [1.4 Asking for an interface type](#14-asking-for-an-interface-type)
+  - [1.5 Joined errors and the search order](#15-joined-errors-and-the-search-order)
+  - [1.6 Custom matching with an `As` method](#16-custom-matching-with-an-as-method)
+  - [1.7 Edge cases: `As` vs `AsType`](#17-edge-cases-as-vs-astype)
+  - [1.8 Migrating](#18-migrating)
+  - [1.9 Common mistakes](#19-common-mistakes)
+  - [1.10 Practice](#110-practice)
+- [2. errors.Join](#2-errorsjoin) (Go 1.20+)
+  - [2.1 Why](#21-why)
+  - [2.2 Basic use](#22-basic-use)
+  - [2.3 How it works: `Unwrap() []error`](#23-how-it-works-unwrap-error)
+  - [2.4 `fmt.Errorf` with several `%w`](#24-fmterrorf-with-several-w)
+  - [2.5 Walking the whole tree](#25-walking-the-whole-tree)
+  - [2.6 Accumulating in a loop](#26-accumulating-in-a-loop)
+  - [2.7 Edge cases](#27-edge-cases)
+  - [2.8 Practice](#28-practice)
+- [3. Panic vs error](#3-panic-vs-error)
+  - [3.1 Two failure mechanisms](#31-two-failure-mechanisms)
+  - [3.2 When a panic is right](#32-when-a-panic-is-right)
+  - [3.3 What happens during a panic](#33-what-happens-during-a-panic)
+  - [3.4 `recover`](#34-recover)
+  - [3.5 What is inside a recovered value](#35-what-is-inside-a-recovered-value)
+  - [3.6 Re-panicking](#36-re-panicking)
+  - [3.7 Panics and goroutines](#37-panics-and-goroutines)
+  - [3.8 Things that cannot be recovered](#38-things-that-cannot-be-recovered)
+  - [3.9 Panics as API: when a library may panic](#39-panics-as-api-when-a-library-may-panic)
+  - [3.10 Common mistakes](#310-common-mistakes)
+  - [3.11 Practice](#311-practice)
+- [4. Error handling patterns](#4-error-handling-patterns)
+  - [4.1 Add context, once per layer](#41-add-context-once-per-layer)
+  - [4.2 `%w` or `%v`?](#42-w-or-v)
+  - [4.3 Three ways to let callers inspect errors](#43-three-ways-to-let-callers-inspect-errors)
+  - [4.4 Handle an error once](#44-handle-an-error-once)
+  - [4.5 Structured error types like `os.PathError`](#45-structured-error-types-like-ospatherror)
+  - [4.6 Annotate every error from a function with `defer`](#46-annotate-every-error-from-a-function-with-defer)
+  - [4.7 Do not lose the error from `Close`](#47-do-not-lose-the-error-from-close)
+  - [4.8 The sticky error pattern (`errWriter`)](#48-the-sticky-error-pattern-errwriter)
+  - [4.9 Retrying temporary failures](#49-retrying-temporary-failures)
+  - [4.10 The typed nil trap](#410-the-typed-nil-trap)
+  - [4.11 Other rules of thumb](#411-other-rules-of-thumb)
+  - [4.12 Practice](#412-practice)
+- [5. Errors across boundaries](#5-errors-across-boundaries)
+  - [5.1 Package boundary: errors are API](#51-package-boundary-errors-are-api)
+  - [5.2 Layer boundary: translate at the edges](#52-layer-boundary-translate-at-the-edges)
+  - [5.3 Goroutine boundary](#53-goroutine-boundary)
+  - [5.4 Context boundary: cancellation and its cause](#54-context-boundary-cancellation-and-its-cause)
+  - [5.5 Process boundary: exit codes](#55-process-boundary-exit-codes)
+  - [5.6 Network boundary: errors do not travel as types](#56-network-boundary-errors-do-not-travel-as-types)
+  - [5.7 Checklist for each boundary](#57-checklist-for-each-boundary)
+  - [5.8 Practice](#58-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

@@ -10,50 +10,42 @@ Declaring variables and constants, zero values, iota and shadowing.
 
 After this topic you can declare values in every form Go allows, know what an unassigned value holds, build enums with `iota`, understand how untyped constants behave, and spot shadowing bugs before they bite.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.variables](01.variables/README.md) | Variables |  | ready |
-| [02.zero-values](02.zero-values/README.md) | Zero values |  | ready |
-| [03.constants-and-iota](03.constants-and-iota/README.md) | Constants and iota |  | ready |
-| [04.shadowing](04.shadowing/README.md) | Shadowing |  | ready |
-
 ## Contents
 
-1. [Variables](#1-variables)
-   - [Four ways to declare a variable](#11-four-ways-to-declare-a-variable)
-   - [Type inference: what type do I get?](#12-type-inference-what-type-do-i-get)
-   - [Short declaration `:=` in depth](#13-short-declaration--in-depth)
-   - [Assignment, multiple assignment and swapping](#14-assignment-multiple-assignment-and-swapping)
-   - [The blank identifier `_`](#15-the-blank-identifier-_)
-   - [Unused variables](#16-unused-variables)
-   - [Package-level variables](#17-package-level-variables)
-   - [Pointers to variables and `new`](#18-pointers-to-variables-and-new)
-   - [Naming variables](#19-naming-variables)
-2. [Zero values](#2-zero-values)
-   - [The zero value of every type](#21-the-zero-value-of-every-type)
-   - [Which nil values are safe to use](#22-which-nil-values-are-safe-to-use)
-   - [Making the zero value useful](#23-making-the-zero-value-useful)
-   - [Zero value or "not set"?](#24-zero-value-or-not-set)
-3. [Constants and iota](#3-constants-and-iota)
-   - [Declaring constants](#31-declaring-constants)
-   - [What can be a constant](#32-what-can-be-a-constant)
-   - [Typed and untyped constants](#33-typed-and-untyped-constants)
-   - [Constants are exact and huge](#34-constants-are-exact-and-huge)
-   - [iota: Go's enum counter](#35-iota-gos-enum-counter)
-   - [iota patterns](#36-iota-patterns)
-   - [Enums with a String method](#37-enums-with-a-string-method)
-4. [Shadowing](#4-shadowing)
-   - [What shadowing is](#41-what-shadowing-is)
-   - [The classic `err` bug](#42-the-classic-err-bug)
-   - [Shadowing package-level variables](#43-shadowing-package-level-variables)
-   - [Shadowing in loops and closures](#44-shadowing-in-loops-and-closures)
-   - [Named results and shadowing](#45-named-results-and-shadowing)
-   - [Finding shadowing with tools](#46-finding-shadowing-with-tools)
-5. [Common mistakes](#5-common-mistakes)
-6. [Summary](#6-summary)
-7. [Practice](#7-practice)
+- [1. Variables](#1-variables)
+  - [1.1 Four ways to declare a variable](#11-four-ways-to-declare-a-variable)
+  - [1.2 Type inference: what type do I get?](#12-type-inference-what-type-do-i-get)
+  - [1.3 Short declaration `:=` in depth](#13-short-declaration--in-depth)
+  - [1.4 Assignment, multiple assignment and swapping](#14-assignment-multiple-assignment-and-swapping)
+  - [1.5 The blank identifier `_`](#15-the-blank-identifier-_)
+  - [1.6 Unused variables](#16-unused-variables)
+  - [1.7 Package-level variables](#17-package-level-variables)
+  - [1.8 Pointers to variables and `new`](#18-pointers-to-variables-and-new)
+  - [1.9 Naming variables](#19-naming-variables)
+- [2. Zero values](#2-zero-values)
+  - [2.1 The zero value of every type](#21-the-zero-value-of-every-type)
+  - [2.2 Which nil values are safe to use](#22-which-nil-values-are-safe-to-use)
+  - [2.3 Making the zero value useful](#23-making-the-zero-value-useful)
+  - [2.4 Zero value or "not set"?](#24-zero-value-or-not-set)
+- [3. Constants and iota](#3-constants-and-iota)
+  - [3.1 Declaring constants](#31-declaring-constants)
+  - [3.2 What can be a constant](#32-what-can-be-a-constant)
+  - [3.3 Typed and untyped constants](#33-typed-and-untyped-constants)
+  - [3.4 Constants are exact and huge](#34-constants-are-exact-and-huge)
+  - [3.5 iota: Go's enum counter](#35-iota-gos-enum-counter)
+  - [3.6 iota patterns](#36-iota-patterns)
+  - [3.7 Enums with a String method](#37-enums-with-a-string-method)
+- [4. Shadowing](#4-shadowing)
+  - [4.1 What shadowing is](#41-what-shadowing-is)
+  - [4.2 The classic `err` bug](#42-the-classic-err-bug)
+  - [4.3 Shadowing package-level variables](#43-shadowing-package-level-variables)
+  - [4.4 Shadowing in loops and closures](#44-shadowing-in-loops-and-closures)
+  - [4.5 Named results and shadowing](#45-named-results-and-shadowing)
+  - [4.6 Finding shadowing with tools](#46-finding-shadowing-with-tools)
+- [5. Common mistakes](#5-common-mistakes)
+- [6. Summary](#6-summary)
+- [7. Practice](#7-practice)
+- [Further reading](#further-reading)
 
 > Every complete program in this file was compiled and run with Go 1.27 on a 64-bit machine. Where you see **Output**, that is exactly what the program prints.
 
@@ -1402,6 +1394,18 @@ When shadowing is fine: short, obvious scopes such as `if err := f(); err != nil
    ```
 7. Write a struct type whose zero value is ready to use (no constructor), with a lazily created map inside.
 8. Explain the difference between `var m map[string]int` and `m := map[string]int{}`. Which one can you write to?
+
+## Further reading
+
+- [Go spec: Variable declarations](https://go.dev/ref/spec#Variable_declarations)
+- [Go spec: Short variable declarations](https://go.dev/ref/spec#Short_variable_declarations)
+- [Go spec: The zero value](https://go.dev/ref/spec#The_zero_value)
+- [Effective Go: Allocation with new](https://go.dev/doc/effective_go#allocation_new)
+- [Go spec: Constants](https://go.dev/ref/spec#Constants)
+- [Go spec: Iota](https://go.dev/ref/spec#Iota)
+- [The Go Blog: Constants](https://go.dev/blog/constants)
+- [Go spec: Declarations and scope](https://go.dev/ref/spec#Declarations_and_scope)
+- [Fixing for loops in Go 1.22](https://go.dev/blog/loopvar-preview)
 
 ---
 

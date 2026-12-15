@@ -8,14 +8,66 @@
 
 Know where your values live (stack or heap) and why, what every built-in type looks like in memory, how struct fields are laid out, and what the Go memory model guarantees when several goroutines touch the same memory. After this topic you can read `-gcflags=-m` output, predict allocations, shrink structs, and explain why a program with a data race is wrong even when it "works".
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.stack-vs-heap-escape-analysis](01.stack-vs-heap-escape-analysis/README.md) | Stack vs heap escape analysis | [1. Stack vs heap and escape analysis](#1-stack-vs-heap-and-escape-analysis) | ready |
-| [02.memory-layout-of-builtins](02.memory-layout-of-builtins/README.md) | Memory layout of builtins | [2. Memory layout of builtins](#2-memory-layout-of-builtins) | ready |
-| [03.struct-padding-and-alignment](03.struct-padding-and-alignment/README.md) | Struct padding and alignment | [3. Struct padding and alignment](#3-struct-padding-and-alignment) | ready |
-| [04.the-memory-model](04.the-memory-model/README.md) | The memory model | [4. The memory model](#4-the-memory-model) | ready |
+- [Quick reference](#quick-reference)
+  - [Go version notes for this topic](#go-version-notes-for-this-topic)
+- [1. Stack vs heap and escape analysis](#1-stack-vs-heap-and-escape-analysis)
+  - [1.1 Two places a value can live](#11-two-places-a-value-can-live)
+  - [1.2 What escape analysis is](#12-what-escape-analysis-is)
+  - [1.3 Reading `-gcflags=-m`](#13-reading--gcflags-m)
+  - [1.4 The rules of thumb: what makes a value escape](#14-the-rules-of-thumb-what-makes-a-value-escape)
+  - [1.5 Size limits for the stack](#15-size-limits-for-the-stack)
+  - [1.6 Inlining changes escape results](#16-inlining-changes-escape-results)
+  - [1.7 Proving it with allocation counts](#17-proving-it-with-allocation-counts)
+  - [1.8 Where heap memory comes from: the allocator in one page](#18-where-heap-memory-comes-from-the-allocator-in-one-page)
+  - [1.9 Why the heap costs more than the allocation](#19-why-the-heap-costs-more-than-the-allocation)
+  - [1.10 Techniques to avoid escapes (when profiling says it matters)](#110-techniques-to-avoid-escapes-when-profiling-says-it-matters)
+  - [1.11 Edge cases](#111-edge-cases)
+  - [1.12 Common mistakes](#112-common-mistakes)
+  - [1.13 Practice](#113-practice)
+- [2. Memory layout of builtins](#2-memory-layout-of-builtins)
+  - [2.1 Sizes and alignments of every built-in type](#21-sizes-and-alignments-of-every-built-in-type)
+  - [2.2 Strings: a pointer and a length](#22-strings-a-pointer-and-a-length)
+  - [2.3 Slices: pointer, length, capacity](#23-slices-pointer-length-capacity)
+  - [2.4 Arrays: values, not references](#24-arrays-values-not-references)
+  - [2.5 Maps: a pointer to a runtime structure](#25-maps-a-pointer-to-a-runtime-structure)
+  - [2.6 Channels: a pointer to `hchan`](#26-channels-a-pointer-to-hchan)
+  - [2.7 Interfaces: two words, type and data](#27-interfaces-two-words-type-and-data)
+  - [2.8 Functions and closures](#28-functions-and-closures)
+  - [2.9 Pointers, `uintptr` and `unsafe.Pointer`](#29-pointers-uintptr-and-unsafepointer)
+  - [2.10 Zero-size values](#210-zero-size-values)
+  - [2.11 Summary table](#211-summary-table)
+  - [2.12 Common mistakes](#212-common-mistakes)
+  - [2.13 Practice](#213-practice)
+- [3. Struct padding and alignment](#3-struct-padding-and-alignment)
+  - [3.1 Why alignment exists](#31-why-alignment-exists)
+  - [3.2 Seeing the padding](#32-seeing-the-padding)
+  - [3.3 The simple rule: sort by alignment, largest first](#33-the-simple-rule-sort-by-alignment-largest-first)
+  - [3.4 Tools that find padding](#34-tools-that-find-padding)
+  - [3.5 Zero-size fields: free, except at the end](#35-zero-size-fields-free-except-at-the-end)
+  - [3.6 Embedded fields, arrays and nested structs](#36-embedded-fields-arrays-and-nested-structs)
+  - [3.7 64-bit atomics and alignment on 32-bit platforms](#37-64-bit-atomics-and-alignment-on-32-bit-platforms)
+  - [3.8 False sharing and cache lines](#38-false-sharing-and-cache-lines)
+  - [3.9 `structs.HostLayout` (Go 1.23+)](#39-structshostlayout-go-123)
+  - [3.10 Edge cases](#310-edge-cases)
+  - [3.11 Common mistakes](#311-common-mistakes)
+  - [3.12 Practice](#312-practice)
+- [4. The memory model](#4-the-memory-model)
+  - [4.1 What a memory model is for](#41-what-a-memory-model-is-for)
+  - [4.2 Data races](#42-data-races)
+  - [4.3 Happens-before](#43-happens-before)
+  - [4.4 The synchronisation rules](#44-the-synchronisation-rules)
+  - [4.5 Correct patterns](#45-correct-patterns)
+  - [4.6 Broken patterns](#46-broken-patterns)
+  - [4.7 Atomics are sequentially consistent](#47-atomics-are-sequentially-consistent)
+  - [4.8 What the compiler may and may not do](#48-what-the-compiler-may-and-may-not-do)
+  - [4.9 The race detector](#49-the-race-detector)
+  - [4.10 Edge cases](#410-edge-cases)
+  - [4.11 Common mistakes](#411-common-mistakes)
+  - [4.12 Practice](#412-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

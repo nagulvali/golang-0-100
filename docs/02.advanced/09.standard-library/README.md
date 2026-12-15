@@ -10,81 +10,14 @@ A guided tour of the packages you will use every day: formatting and text, bytes
 
 ## How to use this README
 
-- It is long on purpose: **every lesson is written in full here**, and each lesson folder links to its section.
-- Read it in order the first time. Later, jump to a section from the [table of contents](#table-of-contents) or the [quick reference](#quick-reference).
+- It is long on purpose: **every lesson is written in full here** as a numbered section.
+- Read it in order the first time. Later, jump to a section from the [table of contents](#contents) or the [quick reference](#quick-reference).
 - Every program that starts with `package main` is complete: copy it into a `main.go` and `go run .` it. The `Output:` block under it is the real output from Go 1.27. Where output depends on time, randomness or your machine, the block is labelled *Example output*.
 - Each section ends with a **Common mistakes** table and **Practice** questions.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Requires | Status |
-| --- | --- | --- | --- | --- |
-| [01.fmt-in-depth](01.fmt-in-depth/README.md) | fmt in depth | [1. fmt in depth](#1-fmt-in-depth) |  | ready |
-| [02.strings-builder-cut-cutlast](02.strings-builder-cut-cutlast/README.md) | strings: Builder, Cut and CutLast | [2. strings: Builder, Cut and CutLast](#2-strings-builder-cut-and-cutlast) | CutLast: Go 1.27+ | ready |
-| [03.unicode-and-utf8](03.unicode-and-utf8/README.md) | Unicode and UTF-8 | [3. Unicode and UTF-8](#3-unicode-and-utf-8) |  | ready |
-| [04.bytes-and-bufio](04.bytes-and-bufio/README.md) | Bytes and bufio | [4. Bytes and bufio](#4-bytes-and-bufio) |  | ready |
-| [05.io-fundamentals](05.io-fundamentals/README.md) | io fundamentals | [5. io fundamentals](#5-io-fundamentals) |  | ready |
-| [06.files-os-and-os-root](06.files-os-and-os-root/README.md) | Files, os and os.Root | [6. Files, os and os.Root](#6-files-os-and-osroot) | os.Root: Go 1.24+ | ready |
-| [07.paths-and-io-fs](07.paths-and-io-fs/README.md) | Paths and io/fs | [7. Paths and io/fs](#7-paths-and-iofs) |  | ready |
-| [08.time](08.time/README.md) | Time | [8. Time](#8-time) |  | ready |
-| [09.math-big-and-rand-v2](09.math-big-and-rand-v2/README.md) | math, math/big and math/rand/v2 | [9. math, math/big and math/rand/v2](#9-math-mathbig-and-mathrandv2) | rand/v2: Go 1.22+ | ready |
-| [10.sorting-and-cmp](10.sorting-and-cmp/README.md) | Sorting and cmp | [10. Sorting and cmp](#10-sorting-and-cmp) | Go 1.21+ | ready |
-| [11.encoding-json](11.encoding-json/README.md) | encoding/json | [11. encoding/json](#11-encodingjson) |  | ready |
-| [12.encoding-json-v2](12.encoding-json-v2/README.md) | encoding/json/v2 | [12. encoding/json/v2](#12-encodingjsonv2) | Go 1.27+ | ready |
-| [13.csv-xml-gob-base64-binary](13.csv-xml-gob-base64-binary/README.md) | CSV, XML, gob, base64 and binary | [13. CSV, XML, gob, base64 and binary](#13-csv-xml-gob-base64-and-binary) |  | ready |
-| [14.regexp](14.regexp/README.md) | regexp | [14. regexp](#14-regexp) |  | ready |
-| [15.text-and-html-templates](15.text-and-html-templates/README.md) | text/template and html/template | [15. text/template and html/template](#15-texttemplate-and-htmltemplate) |  | ready |
-| [16.log-slog](16.log-slog/README.md) | log/slog | [16. log/slog](#16-logslog) | Go 1.21+ | ready |
-| [17.flag](17.flag/README.md) | flag | [17. flag](#17-flag) |  | ready |
-| [18.os-exec-and-signals](18.os-exec-and-signals/README.md) | os/exec and signals | [18. os/exec and signals](#18-osexec-and-signals) |  | ready |
-| [19.crypto-essentials](19.crypto-essentials/README.md) | Crypto essentials | [19. Crypto essentials](#19-crypto-essentials) |  | ready |
-| [20.compression-and-archives](20.compression-and-archives/README.md) | Compression and archives | [20. Compression and archives](#20-compression-and-archives) |  | ready |
-| [21.container-heap-list-ring](21.container-heap-list-ring/README.md) | container/heap, list and ring | [21. container/heap, list and ring](#21-containerheap-list-and-ring) |  | ready |
-| [22.uuid](22.uuid/README.md) | The uuid package | [22. The uuid package](#22-the-uuid-package) | Go 1.27+ | ready |
-| [23.hashing-and-maphash](23.hashing-and-maphash/README.md) | Hashing and hash/maphash | [23. Hashing and hash/maphash](#23-hashing-and-hashmaphash) |  | ready |
-| [24.unique-and-weak](24.unique-and-weak/README.md) | unique and weak | [24. unique and weak](#24-unique-and-weak) | Go 1.24+ | ready |
-
-## Quick reference
-
-| You want to... | Use | Section |
-| --- | --- | --- |
-| Format a value for humans / for Go code | `fmt.Sprintf("%v", x)` / `"%#v"` | [1](#1-fmt-in-depth) |
-| Build a string in a loop | `var b strings.Builder; b.WriteString(...)` | [2](#2-strings-builder-cut-and-cutlast) |
-| Split `key=value` | `k, v, ok := strings.Cut(s, "=")` | [2](#2-strings-builder-cut-and-cutlast) |
-| Split at the last separator (Go 1.27+) | `strings.CutLast(s, "/")` | [2](#2-strings-builder-cut-and-cutlast) |
-| Count characters, not bytes | `utf8.RuneCountInString(s)` | [3](#3-unicode-and-utf-8) |
-| Read a file line by line | `sc := bufio.NewScanner(f); for sc.Scan() { sc.Text() }` | [4](#4-bytes-and-bufio) |
-| Write many small pieces to a file | `w := bufio.NewWriter(f)` + `w.Flush()` | [4](#4-bytes-and-bufio) |
-| Copy a stream | `io.Copy(dst, src)` | [5](#5-io-fundamentals) |
-| Read a whole (small) file | `os.ReadFile(path)` | [6](#6-files-os-and-osroot) |
-| Open user-supplied paths safely (Go 1.24+) | `root, _ := os.OpenRoot(dir); root.Open(name)` | [6](#6-files-os-and-osroot) |
-| Join OS paths / URL paths | `filepath.Join` / `path.Join` | [7](#7-paths-and-iofs) |
-| Walk a directory tree | `filepath.WalkDir(root, fn)` | [7](#7-paths-and-iofs) |
-| Format a date | `t.Format(time.RFC3339)`, `t.Format("2006-01-02")` | [8](#8-time) |
-| Measure elapsed time | `start := time.Now(); ...; time.Since(start)` | [8](#8-time) |
-| Big integers / exact fractions | `math/big.Int`, `big.Rat` | [9](#9-math-mathbig-and-mathrandv2) |
-| A random number (not for secrets) | `rand.IntN(n)` from `math/rand/v2` | [9](#9-math-mathbig-and-mathrandv2) |
-| Sort by several keys | `slices.SortFunc(s, func(a, b T) int { return cmp.Or(...) })` | [10](#10-sorting-and-cmp) |
-| Struct to JSON and back | `json.Marshal(v)`, `json.Unmarshal(b, &v)` | [11](#11-encodingjson) |
-| Strict JSON with modern defaults (Go 1.27+) | `encoding/json/v2` | [12](#12-encodingjsonv2) |
-| Read/write CSV | `csv.NewReader(r)`, `csv.NewWriter(w)` | [13](#13-csv-xml-gob-base64-and-binary) |
-| Base64 for URLs and tokens | `base64.RawURLEncoding.EncodeToString(b)` | [13](#13-csv-xml-gob-base64-and-binary) |
-| Match a pattern | `` var re = regexp.MustCompile(`...`) `` at package level | [14](#14-regexp) |
-| Render HTML safely | `html/template` | [15](#15-texttemplate-and-htmltemplate) |
-| Structured logs | `slog.New(slog.NewJSONHandler(os.Stdout, nil))` | [16](#16-logslog) |
-| Command-line options | `flag.Int("port", 8080, "usage")` + `flag.Parse()` | [17](#17-flag) |
-| Run another program with a timeout | `exec.CommandContext(ctx, "git", "status")` | [18](#18-osexec-and-signals) |
-| Shut down on Ctrl+C / SIGTERM | `ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)` | [18](#18-osexec-and-signals) |
-| A secure random token | `crypto/rand.Text()` | [19](#19-crypto-essentials) |
-| Encrypt data | AES-GCM with `cipher.NewGCMWithRandomNonce` | [19](#19-crypto-essentials) |
-| gzip a stream | `zw := gzip.NewWriter(w); ...; zw.Close()` | [20](#20-compression-and-archives) |
-| A priority queue | `container/heap` | [21](#21-containerheap-list-and-ring) |
-| A UUID (Go 1.27+) | `uuid.NewV7()` for keys, `uuid.New()` otherwise | [22](#22-the-uuid-package) |
-| A checksum | `crc32.ChecksumIEEE(b)` | [23](#23-hashing-and-hashmaphash) |
-| Deduplicate repeated strings in memory | `unique.Make(s)` | [24](#24-unique-and-weak) |
-
-## Table of contents
-
+- [Quick reference](#quick-reference)
 - [1. fmt in depth](#1-fmt-in-depth)
   - [1.1 The three families of functions](#11-the-three-families-of-functions)
   - [1.2 The general verbs: `%v`, `%+v`, `%#v`, `%T`, `%%`](#12-the-general-verbs-v-v-v-t-)
@@ -100,7 +33,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [1.12 Performance notes](#112-performance-notes)
   - [1.13 Common mistakes](#113-common-mistakes)
   - [1.14 Practice](#114-practice)
-- [2. strings: Builder, Cut and CutLast](#2-strings-builder-cut-and-cutlast)
+- [2. strings: Builder, Cut and CutLast](#2-strings-builder-cut-and-cutlast) (CutLast: Go 1.27+)
   - [2.1 Why string concatenation in a loop is slow](#21-why-string-concatenation-in-a-loop-is-slow)
   - [2.2 `strings.Builder`](#22-stringsbuilder)
   - [2.3 `Cut`, `CutPrefix`, `CutSuffix` and `CutLast`](#23-cut-cutprefix-cutsuffix-and-cutlast)
@@ -144,7 +77,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [5.9 Common errors in package `io`](#59-common-errors-in-package-io)
   - [5.10 Common mistakes](#510-common-mistakes)
   - [5.11 Practice](#511-practice)
-- [6. Files, os and os.Root](#6-files-os-and-osroot)
+- [6. Files, os and os.Root](#6-files-os-and-osroot) (os.Root: Go 1.24+)
   - [6.1 Whole-file helpers: `os.ReadFile` and `os.WriteFile`](#61-whole-file-helpers-osreadfile-and-oswritefile)
   - [6.2 Opening files: `Open`, `Create`, `OpenFile`](#62-opening-files-open-create-openfile)
   - [6.3 Working with an `*os.File`](#63-working-with-an-osfile)
@@ -179,7 +112,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [8.10 Time and JSON, databases and tests](#810-time-and-json-databases-and-tests)
   - [8.11 Common mistakes](#811-common-mistakes)
   - [8.12 Practice](#812-practice)
-- [9. math, math/big and math/rand/v2](#9-math-mathbig-and-mathrandv2)
+- [9. math, math/big and math/rand/v2](#9-math-mathbig-and-mathrandv2) (rand/v2: Go 1.22+)
   - [9.1 Package `math`: constants and limits](#91-package-math-constants-and-limits)
   - [9.2 Everyday functions](#92-everyday-functions)
   - [9.3 Floating-point edge cases: NaN, infinities and -0](#93-floating-point-edge-cases-nan-infinities-and--0)
@@ -188,7 +121,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [9.6 `math/rand/v2`: pseudo-random numbers (Go 1.22+)](#96-mathrandv2-pseudo-random-numbers-go-122)
   - [9.7 Common mistakes](#97-common-mistakes)
   - [9.8 Practice](#98-practice)
-- [10. Sorting and cmp](#10-sorting-and-cmp)
+- [10. Sorting and cmp](#10-sorting-and-cmp) (Go 1.21+)
   - [10.1 Sorting ordered values: `slices.Sort`](#101-sorting-ordered-values-slicessort)
   - [10.2 The `cmp` package](#102-the-cmp-package)
   - [10.3 Sorting by a key: `slices.SortFunc`](#103-sorting-by-a-key-slicessortfunc)
@@ -213,7 +146,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [11.10 Other edge cases](#1110-other-edge-cases)
   - [11.11 Common mistakes](#1111-common-mistakes)
   - [11.12 Practice](#1112-practice)
-- [12. encoding/json/v2](#12-encodingjsonv2)
+- [12. encoding/json/v2](#12-encodingjsonv2) (Go 1.27+)
   - [12.1 The API at a glance](#121-the-api-at-a-glance)
   - [12.2 Defaults that changed from v1](#122-defaults-that-changed-from-v1)
   - [12.3 Struct tags in v2](#123-struct-tags-in-v2)
@@ -257,7 +190,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [15.8 `html/template`: contextual auto-escaping](#158-htmltemplate-contextual-auto-escaping)
   - [15.9 Common mistakes](#159-common-mistakes)
   - [15.10 Practice](#1510-practice)
-- [16. log/slog](#16-logslog)
+- [16. log/slog](#16-logslog) (Go 1.21+)
   - [16.1 The classic `log` package in two minutes](#161-the-classic-log-package-in-two-minutes)
   - [16.2 slog basics](#162-slog-basics)
   - [16.3 JSON output, levels and the default logger](#163-json-output-levels-and-the-default-logger)
@@ -322,7 +255,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [21.5 `container/ring`](#215-containerring)
   - [21.6 Common mistakes](#216-common-mistakes)
   - [21.7 Practice](#217-practice)
-- [22. The uuid package](#22-the-uuid-package)
+- [22. The uuid package](#22-the-uuid-package) (Go 1.27+)
   - [22.1 The API](#221-the-api)
   - [22.2 Parsing and validation](#222-parsing-and-validation)
   - [22.3 v4 or v7?](#223-v4-or-v7)
@@ -339,7 +272,7 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [23.6 Choosing a hash](#236-choosing-a-hash)
   - [23.7 Common mistakes](#237-common-mistakes)
   - [23.8 Practice](#238-practice)
-- [24. unique and weak](#24-unique-and-weak)
+- [24. unique and weak](#24-unique-and-weak) (Go 1.24+)
   - [24.1 `unique`: interning values](#241-unique-interning-values)
   - [24.2 A realistic interning example](#242-a-realistic-interning-example)
   - [24.3 `weak`: pointers that do not keep objects alive](#243-weak-pointers-that-do-not-keep-objects-alive)
@@ -349,6 +282,45 @@ A guided tour of the packages you will use every day: formatting and text, bytes
   - [24.7 Practice](#247-practice)
 - [Summary](#summary)
 - [You are ready to move on when](#you-are-ready-to-move-on-when)
+
+## Quick reference
+
+| You want to... | Use | Section |
+| --- | --- | --- |
+| Format a value for humans / for Go code | `fmt.Sprintf("%v", x)` / `"%#v"` | [1](#1-fmt-in-depth) |
+| Build a string in a loop | `var b strings.Builder; b.WriteString(...)` | [2](#2-strings-builder-cut-and-cutlast) |
+| Split `key=value` | `k, v, ok := strings.Cut(s, "=")` | [2](#2-strings-builder-cut-and-cutlast) |
+| Split at the last separator (Go 1.27+) | `strings.CutLast(s, "/")` | [2](#2-strings-builder-cut-and-cutlast) |
+| Count characters, not bytes | `utf8.RuneCountInString(s)` | [3](#3-unicode-and-utf-8) |
+| Read a file line by line | `sc := bufio.NewScanner(f); for sc.Scan() { sc.Text() }` | [4](#4-bytes-and-bufio) |
+| Write many small pieces to a file | `w := bufio.NewWriter(f)` + `w.Flush()` | [4](#4-bytes-and-bufio) |
+| Copy a stream | `io.Copy(dst, src)` | [5](#5-io-fundamentals) |
+| Read a whole (small) file | `os.ReadFile(path)` | [6](#6-files-os-and-osroot) |
+| Open user-supplied paths safely (Go 1.24+) | `root, _ := os.OpenRoot(dir); root.Open(name)` | [6](#6-files-os-and-osroot) |
+| Join OS paths / URL paths | `filepath.Join` / `path.Join` | [7](#7-paths-and-iofs) |
+| Walk a directory tree | `filepath.WalkDir(root, fn)` | [7](#7-paths-and-iofs) |
+| Format a date | `t.Format(time.RFC3339)`, `t.Format("2006-01-02")` | [8](#8-time) |
+| Measure elapsed time | `start := time.Now(); ...; time.Since(start)` | [8](#8-time) |
+| Big integers / exact fractions | `math/big.Int`, `big.Rat` | [9](#9-math-mathbig-and-mathrandv2) |
+| A random number (not for secrets) | `rand.IntN(n)` from `math/rand/v2` | [9](#9-math-mathbig-and-mathrandv2) |
+| Sort by several keys | `slices.SortFunc(s, func(a, b T) int { return cmp.Or(...) })` | [10](#10-sorting-and-cmp) |
+| Struct to JSON and back | `json.Marshal(v)`, `json.Unmarshal(b, &v)` | [11](#11-encodingjson) |
+| Strict JSON with modern defaults (Go 1.27+) | `encoding/json/v2` | [12](#12-encodingjsonv2) |
+| Read/write CSV | `csv.NewReader(r)`, `csv.NewWriter(w)` | [13](#13-csv-xml-gob-base64-and-binary) |
+| Base64 for URLs and tokens | `base64.RawURLEncoding.EncodeToString(b)` | [13](#13-csv-xml-gob-base64-and-binary) |
+| Match a pattern | `` var re = regexp.MustCompile(`...`) `` at package level | [14](#14-regexp) |
+| Render HTML safely | `html/template` | [15](#15-texttemplate-and-htmltemplate) |
+| Structured logs | `slog.New(slog.NewJSONHandler(os.Stdout, nil))` | [16](#16-logslog) |
+| Command-line options | `flag.Int("port", 8080, "usage")` + `flag.Parse()` | [17](#17-flag) |
+| Run another program with a timeout | `exec.CommandContext(ctx, "git", "status")` | [18](#18-osexec-and-signals) |
+| Shut down on Ctrl+C / SIGTERM | `ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM)` | [18](#18-osexec-and-signals) |
+| A secure random token | `crypto/rand.Text()` | [19](#19-crypto-essentials) |
+| Encrypt data | AES-GCM with `cipher.NewGCMWithRandomNonce` | [19](#19-crypto-essentials) |
+| gzip a stream | `zw := gzip.NewWriter(w); ...; zw.Close()` | [20](#20-compression-and-archives) |
+| A priority queue | `container/heap` | [21](#21-containerheap-list-and-ring) |
+| A UUID (Go 1.27+) | `uuid.NewV7()` for keys, `uuid.New()` otherwise | [22](#22-the-uuid-package) |
+| A checksum | `crc32.ChecksumIEEE(b)` | [23](#23-hashing-and-hashmaphash) |
+| Deduplicate repeated strings in memory | `unique.Make(s)` | [24](#24-unique-and-weak) |
 
 ---
 

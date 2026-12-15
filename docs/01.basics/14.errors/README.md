@@ -8,14 +8,57 @@
 
 Errors as values, sentinel errors, custom error types and wrapping.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.errors-are-values](01.errors-are-values/README.md) | Errors are values | [1. Errors are values](#1-errors-are-values) | ready |
-| [02.sentinel-errors](02.sentinel-errors/README.md) | Sentinel errors | [2. Sentinel errors](#2-sentinel-errors) | ready |
-| [03.custom-error-types](03.custom-error-types/README.md) | Custom error types | [3. Custom error types](#3-custom-error-types) | ready |
-| [04.wrapping-is-and-as](04.wrapping-is-and-as/README.md) | Wrapping, errors.Is and errors.As | [4. Wrapping, errors.Is and errors.As](#4-wrapping-errorsis-and-errorsas) | ready |
+- [Quick reference](#quick-reference)
+- [1. Errors are values](#1-errors-are-values)
+  - [1.1 The `error` interface](#11-the-error-interface)
+  - [1.2 Creating errors: `errors.New` and `fmt.Errorf`](#12-creating-errors-errorsnew-and-fmterrorf)
+  - [1.3 The `if err != nil` pattern](#13-the-if-err--nil-pattern)
+  - [1.4 Conventions](#14-conventions)
+  - [1.5 What can you do with an error?](#15-what-can-you-do-with-an-error)
+  - [1.6 Errors vs panics](#16-errors-vs-panics)
+  - [1.7 Exiting from `main` with an error](#17-exiting-from-main-with-an-error)
+  - [1.8 Errors from deferred `Close`](#18-errors-from-deferred-close)
+  - [1.9 Gotcha: the typed nil error](#19-gotcha-the-typed-nil-error)
+  - [1.10 Gotcha: shadowing `err`](#110-gotcha-shadowing-err)
+  - [1.11 Gotcha: ignoring errors silently](#111-gotcha-ignoring-errors-silently)
+  - [1.12 Combining errors with `errors.Join` (Go 1.20+)](#112-combining-errors-with-errorsjoin-go-120)
+  - [1.13 Practice](#113-practice)
+- [2. Sentinel errors](#2-sentinel-errors)
+  - [2.1 What a sentinel error is](#21-what-a-sentinel-error-is)
+  - [2.2 Sentinels in the standard library](#22-sentinels-in-the-standard-library)
+  - [2.3 `==` vs `errors.Is`](#23--vs-errorsis)
+  - [2.4 Gotcha: every `errors.New` call is a new, different error](#24-gotcha-every-errorsnew-call-is-a-new-different-error)
+  - [2.5 Constant sentinels (optional trick)](#25-constant-sentinels-optional-trick)
+  - [2.6 When to use sentinels, and when not to](#26-when-to-use-sentinels-and-when-not-to)
+  - [2.7 Common mistakes](#27-common-mistakes)
+  - [2.8 Practice](#28-practice)
+- [3. Custom error types](#3-custom-error-types)
+  - [3.1 Why a custom type](#31-why-a-custom-type)
+  - [3.2 Pointer or value receiver?](#32-pointer-or-value-receiver)
+  - [3.3 Real example from the standard library: `*fs.PathError`](#33-real-example-from-the-standard-library-fspatherror)
+  - [3.4 Letting custom errors wrap a cause: `Unwrap`](#34-letting-custom-errors-wrap-a-cause-unwrap)
+  - [3.5 Custom matching: an `Is` method](#35-custom-matching-an-is-method)
+  - [3.6 Behaviour instead of types](#36-behaviour-instead-of-types)
+  - [3.7 Sentinel or custom type? A decision table](#37-sentinel-or-custom-type-a-decision-table)
+  - [3.8 Common mistakes](#38-common-mistakes)
+  - [3.9 Practice](#39-practice)
+- [4. Wrapping, errors.Is and errors.As](#4-wrapping-errorsis-and-errorsas)
+  - [4.1 Why wrap](#41-why-wrap)
+  - [4.2 `fmt.Errorf` with `%w` (Go 1.13+)](#42-fmterrorf-with-w-go-113)
+  - [4.3 `%w` vs `%v`](#43-w-vs-v)
+  - [4.4 How `errors.Is` walks the chain](#44-how-errorsis-walks-the-chain)
+  - [4.5 `errors.As`: get a typed error out of the chain](#45-errorsas-get-a-typed-error-out-of-the-chain)
+  - [4.6 `errors.AsType` (Go 1.26+)](#46-errorsastype-go-126)
+  - [4.7 Wrapping several errors: multiple `%w` and `errors.Join` (Go 1.20+)](#47-wrapping-several-errors-multiple-w-and-errorsjoin-go-120)
+  - [4.8 Edge cases you should know](#48-edge-cases-you-should-know)
+  - [4.9 Writing good wrap messages](#49-writing-good-wrap-messages)
+  - [4.10 Putting it all together](#410-putting-it-all-together)
+  - [4.11 Common mistakes](#411-common-mistakes)
+  - [4.12 Practice](#412-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

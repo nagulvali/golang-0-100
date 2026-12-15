@@ -12,32 +12,70 @@ Every pattern is shown with a complete program you can run, the output it printe
 
 > All examples target **Go 1.27** (the current stable release) and were run to confirm the output shown. Lines that depend on timing say so; the numbers on your machine can differ slightly. Features that need a Go newer than 1.21 are marked with their version. Two examples use the official extension modules `golang.org/x/sync` (errgroup, semaphore) and `golang.org/x/time` (rate). Add them with `go get golang.org/x/sync golang.org/x/time`.
 
-## Lessons
-
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.pipelines](01.pipelines/README.md) | Pipelines | [1. Pipelines](#1-pipelines) | written |
-| [02.fan-out-fan-in](02.fan-out-fan-in/README.md) | Fan-out and fan-in | [2. Fan-out and fan-in](#2-fan-out-and-fan-in) | written |
-| [03.worker-pools](03.worker-pools/README.md) | Worker pools | [3. Worker pools](#3-worker-pools) | written |
-| [04.semaphores](04.semaphores/README.md) | Semaphores | [4. Semaphores](#4-semaphores) | written |
-| [05.rate-limiting](05.rate-limiting/README.md) | Rate limiting | [5. Rate limiting](#5-rate-limiting) | written |
-| [06.pub-sub](06.pub-sub/README.md) | Pub/sub | [6. Pub/sub](#6-pubsub) | written |
-| [07.graceful-shutdown](07.graceful-shutdown/README.md) | Graceful shutdown | [7. Graceful shutdown](#7-graceful-shutdown) | written |
-
 ## Contents
 
-1. [Pipelines](#1-pipelines)
-2. [Fan-out and fan-in](#2-fan-out-and-fan-in)
-3. [Worker pools](#3-worker-pools)
-4. [Semaphores](#4-semaphores)
-5. [Rate limiting](#5-rate-limiting)
-6. [Pub/sub](#6-pubsub)
-7. [Graceful shutdown](#7-graceful-shutdown)
-8. [Choosing the right pattern](#8-choosing-the-right-pattern)
-9. [Quick reference](#9-quick-reference)
-10. [Common mistakes and gotchas](#10-common-mistakes-and-gotchas)
-11. [Summary](#11-summary)
-12. [Practice questions](#12-practice-questions)
+- [Three rules that every pattern below follows](#three-rules-that-every-pattern-below-follows)
+- [1. Pipelines](#1-pipelines)
+  - [1.1 What a pipeline is](#11-what-a-pipeline-is)
+  - [1.2 The basic pipeline](#12-the-basic-pipeline)
+  - [1.3 The leak: when the consumer stops early](#13-the-leak-when-the-consumer-stops-early)
+  - [1.4 Stopping a pipeline early with `context`](#14-stopping-a-pipeline-early-with-context)
+  - [1.5 Generic, reusable stages](#15-generic-reusable-stages)
+  - [1.6 Errors inside a pipeline: carry them with the value](#16-errors-inside-a-pipeline-carry-them-with-the-value)
+  - [1.7 Errors inside a pipeline: stop everything on the first error](#17-errors-inside-a-pipeline-stop-everything-on-the-first-error)
+  - [1.8 Pipelines vs iterators](#18-pipelines-vs-iterators)
+  - [1.9 Pipeline edge cases](#19-pipeline-edge-cases)
+- [2. Fan-out and fan-in](#2-fan-out-and-fan-in)
+  - [2.1 The idea](#21-the-idea)
+  - [2.2 Fan-out and merge](#22-fan-out-and-merge)
+  - [2.3 A generic, cancellable merge](#23-a-generic-cancellable-merge)
+  - [2.4 Keeping the input order](#24-keeping-the-input-order)
+  - [2.5 Fan-out with errors: `errgroup`](#25-fan-out-with-errors-errgroup)
+  - [2.6 "First response wins"](#26-first-response-wins)
+  - [2.7 Fan-out/fan-in edge cases](#27-fan-outfan-in-edge-cases)
+- [3. Worker pools](#3-worker-pools)
+  - [3.1 The idea](#31-the-idea)
+  - [3.2 The classic pool](#32-the-classic-pool)
+  - [3.3 `errgroup.SetLimit`: a pool in two lines](#33-errgroupsetlimit-a-pool-in-two-lines)
+  - [3.4 A reusable, ordered, generic parallel map](#34-a-reusable-ordered-generic-parallel-map)
+  - [3.5 Choosing the number of workers](#35-choosing-the-number-of-workers)
+  - [3.6 Panics in workers](#36-panics-in-workers)
+  - [3.7 Worker pool edge cases](#37-worker-pool-edge-cases)
+- [4. Semaphores](#4-semaphores)
+  - [4.1 The idea](#41-the-idea)
+  - [4.2 A buffered channel is a semaphore](#42-a-buffered-channel-is-a-semaphore)
+  - [4.3 A semaphore type with timeouts and `TryAcquire`](#43-a-semaphore-type-with-timeouts-and-tryacquire)
+  - [4.4 Weighted semaphores: `golang.org/x/sync/semaphore`](#44-weighted-semaphores-golangorgxsyncsemaphore)
+  - [4.5 Other ways to limit concurrency](#45-other-ways-to-limit-concurrency)
+  - [4.6 Semaphore edge cases](#46-semaphore-edge-cases)
+- [5. Rate limiting](#5-rate-limiting)
+  - [5.1 Rate vs concurrency](#51-rate-vs-concurrency)
+  - [5.2 The simplest limiter: a ticker](#52-the-simplest-limiter-a-ticker)
+  - [5.3 Allowing bursts: a hand-made token bucket](#53-allowing-bursts-a-hand-made-token-bucket)
+  - [5.4 The real thing: `golang.org/x/time/rate`](#54-the-real-thing-golangorgxtimerate)
+  - [5.5 Per-client limits and HTTP middleware](#55-per-client-limits-and-http-middleware)
+  - [5.6 Rate limiting algorithms](#56-rate-limiting-algorithms)
+  - [5.7 Rate limiting edge cases](#57-rate-limiting-edge-cases)
+- [6. Pub/sub](#6-pubsub)
+  - [6.1 The idea](#61-the-idea)
+  - [6.2 A generic broker](#62-a-generic-broker)
+  - [6.3 Slow subscribers: pick a policy](#63-slow-subscribers-pick-a-policy)
+  - [6.4 Topics](#64-topics)
+  - [6.5 The same broker without locks: one owner goroutine](#65-the-same-broker-without-locks-one-owner-goroutine)
+  - [6.6 Pub/sub edge cases](#66-pubsub-edge-cases)
+- [7. Graceful shutdown](#7-graceful-shutdown)
+  - [7.1 The idea](#71-the-idea)
+  - [7.2 `signal.NotifyContext`: a signal becomes a canceled context](#72-signalnotifycontext-a-signal-becomes-a-canceled-context)
+  - [7.3 Shutting down an HTTP server](#73-shutting-down-an-http-server)
+  - [7.4 Draining a worker pool](#74-draining-a-worker-pool)
+  - [7.5 Putting it together: the shutdown order](#75-putting-it-together-the-shutdown-order)
+  - [7.6 Graceful shutdown edge cases](#76-graceful-shutdown-edge-cases)
+- [8. Choosing the right pattern](#8-choosing-the-right-pattern)
+- [9. Quick reference](#9-quick-reference)
+- [10. Common mistakes and gotchas](#10-common-mistakes-and-gotchas)
+- [11. Summary](#11-summary)
+- [12. Practice questions](#12-practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ### Three rules that every pattern below follows
 

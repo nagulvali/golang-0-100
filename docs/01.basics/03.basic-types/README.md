@@ -10,57 +10,48 @@ Numbers, booleans, operators and explicit type conversion.
 
 After this topic you can pick the right numeric type, predict exactly what happens on overflow, division and rounding, compare floats safely, read any expression thanks to the precedence table, and convert between types without losing data by accident.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.integers-and-overflow](01.integers-and-overflow/README.md) | Integers and overflow |  | ready |
-| [02.floats-and-complex](02.floats-and-complex/README.md) | Floats and complex |  | ready |
-| [03.booleans](03.booleans/README.md) | Booleans |  | ready |
-| [04.operators-and-precedence](04.operators-and-precedence/README.md) | Operators and precedence |  | ready |
-| [05.type-conversion](05.type-conversion/README.md) | Type conversion |  | ready |
-
 ## Contents
 
-0. [The basic types at a glance](#0-the-basic-types-at-a-glance)
-1. [Integers and overflow](#1-integers-and-overflow)
-   - [Integer types and ranges](#11-integer-types-and-ranges)
-   - [Integer literals](#12-integer-literals)
-   - [Which integer type should I use?](#13-which-integer-type-should-i-use)
-   - [Overflow wraps around](#14-overflow-wraps-around)
-   - [Division and remainder](#15-division-and-remainder)
-   - [Unsigned pitfalls](#16-unsigned-pitfalls)
-   - [Detecting and avoiding overflow](#17-detecting-and-avoiding-overflow)
-2. [Floats and complex numbers](#2-floats-and-complex-numbers)
-   - [float32 and float64](#21-float32-and-float64)
-   - [Float literals](#22-float-literals)
-   - [Precision: why 0.1 + 0.2 != 0.3](#23-precision-why-01--02--03)
-   - [Infinity, NaN and negative zero](#24-infinity-nan-and-negative-zero)
-   - [Rounding and the math package](#25-rounding-and-the-math-package)
-   - [Printing floats](#26-printing-floats)
-   - [Money and exact decimals](#27-money-and-exact-decimals)
-   - [Complex numbers](#28-complex-numbers)
-3. [Booleans](#3-booleans)
-4. [Operators and precedence](#4-operators-and-precedence)
-   - [Arithmetic operators](#41-arithmetic-operators)
-   - [Comparison operators](#42-comparison-operators)
-   - [Logical operators](#43-logical-operators)
-   - [Bitwise operators and shifts](#44-bitwise-operators-and-shifts)
-   - [Assignment operators, ++ and --](#45-assignment-operators--and---)
-   - [Precedence table](#46-precedence-table)
-   - [Order of evaluation](#47-order-of-evaluation)
-   - [Things Go does not have](#48-things-go-does-not-have)
-5. [Type conversion](#5-type-conversion)
-   - [Conversions are always explicit](#51-conversions-are-always-explicit)
-   - [Integer to integer](#52-integer-to-integer)
-   - [Float to integer and back](#53-float-to-integer-and-back)
-   - [Numbers and strings](#54-numbers-and-strings)
-   - [Named types and conversion](#55-named-types-and-conversion)
-   - [Constants and conversion](#56-constants-and-conversion)
-   - [Conversion quick reference](#57-conversion-quick-reference)
-6. [Common mistakes](#6-common-mistakes)
-7. [Summary](#7-summary)
-8. [Practice](#8-practice)
+- [0. The basic types at a glance](#0-the-basic-types-at-a-glance)
+- [1. Integers and overflow](#1-integers-and-overflow)
+  - [1.1 Integer types and ranges](#11-integer-types-and-ranges)
+  - [1.2 Integer literals](#12-integer-literals)
+  - [1.3 Which integer type should I use?](#13-which-integer-type-should-i-use)
+  - [1.4 Overflow wraps around](#14-overflow-wraps-around)
+  - [1.5 Division and remainder](#15-division-and-remainder)
+  - [1.6 Unsigned pitfalls](#16-unsigned-pitfalls)
+  - [1.7 Detecting and avoiding overflow](#17-detecting-and-avoiding-overflow)
+- [2. Floats and complex numbers](#2-floats-and-complex-numbers)
+  - [2.1 float32 and float64](#21-float32-and-float64)
+  - [2.2 Float literals](#22-float-literals)
+  - [2.3 Precision: why 0.1 + 0.2 != 0.3](#23-precision-why-01--02--03)
+  - [2.4 Infinity, NaN and negative zero](#24-infinity-nan-and-negative-zero)
+  - [2.5 Rounding and the math package](#25-rounding-and-the-math-package)
+  - [2.6 Printing floats](#26-printing-floats)
+  - [2.7 Money and exact decimals](#27-money-and-exact-decimals)
+  - [2.8 Complex numbers](#28-complex-numbers)
+- [3. Booleans](#3-booleans)
+- [4. Operators and precedence](#4-operators-and-precedence)
+  - [4.1 Arithmetic operators](#41-arithmetic-operators)
+  - [4.2 Comparison operators](#42-comparison-operators)
+  - [4.3 Logical operators](#43-logical-operators)
+  - [4.4 Bitwise operators and shifts](#44-bitwise-operators-and-shifts)
+  - [4.5 Assignment operators, ++ and --](#45-assignment-operators--and---)
+  - [4.6 Precedence table](#46-precedence-table)
+  - [4.7 Order of evaluation](#47-order-of-evaluation)
+  - [4.8 Things Go does not have](#48-things-go-does-not-have)
+- [5. Type conversion](#5-type-conversion)
+  - [5.1 Conversions are always explicit](#51-conversions-are-always-explicit)
+  - [5.2 Integer to integer](#52-integer-to-integer)
+  - [5.3 Float to integer and back](#53-float-to-integer-and-back)
+  - [5.4 Numbers and strings](#54-numbers-and-strings)
+  - [5.5 Named types and conversion](#55-named-types-and-conversion)
+  - [5.6 Constants and conversion](#56-constants-and-conversion)
+  - [5.7 Conversion quick reference](#57-conversion-quick-reference)
+- [6. Common mistakes](#6-common-mistakes)
+- [7. Summary](#7-summary)
+- [8. Practice](#8-practice)
+- [Further reading](#further-reading)
 
 > Every complete program in this file was compiled and run with Go 1.27 on a 64-bit machine (amd64). Where you see **Output**, that is exactly what the program prints.
 
@@ -1468,6 +1459,20 @@ recovered: runtime error: cannot convert slice with length 5 to array or pointer
 7. Define `type Meters float64` and `type Feet float64` with conversion functions. Show that the compiler stops you from adding meters to feet.
 8. Explain why `string(rune(9731))` prints a snowman and `strconv.Itoa(9731)` prints `9731`.
 9. Use bit flags and `&^` to turn off one permission in a `uint8` permission set. Print it with `%08b` before and after.
+
+## Further reading
+
+- [Go spec: Numeric types](https://go.dev/ref/spec#Numeric_types)
+- [Go spec: Integer overflow](https://go.dev/ref/spec#Integer_overflow)
+- [package math/bits](https://pkg.go.dev/math/bits)
+- [package math](https://pkg.go.dev/math)
+- [What Every Computer Scientist Should Know About Floating-Point](https://docs.oracle.com/cd/E19957-01/806-3568/ncg_goldberg.html)
+- [Go spec: Boolean types](https://go.dev/ref/spec#Boolean_types)
+- [Go spec: Logical operators](https://go.dev/ref/spec#Logical_operators)
+- [Go spec: Operators](https://go.dev/ref/spec#Operators)
+- [Go spec: Order of evaluation](https://go.dev/ref/spec#Order_of_evaluation)
+- [Go spec: Conversions](https://go.dev/ref/spec#Conversions)
+- [package strconv](https://pkg.go.dev/strconv)
 
 ---
 

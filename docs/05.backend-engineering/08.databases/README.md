@@ -6,6 +6,11 @@
 
 SQL databases from database/sql to pgx, sqlc, migrations and testing.
 
+## Contents
+
+- [Lessons](#lessons)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
+
 ## Lessons
 
 | Folder | Lesson | Requires | Status |

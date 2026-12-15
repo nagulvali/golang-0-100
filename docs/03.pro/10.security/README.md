@@ -10,14 +10,75 @@ Secure coding, input validation, secrets and dependency security.
 
 Go gives you a strong starting point: memory safety, bounds checks, a standard library written with security in mind (`html/template` escapes by context, `crypto/tls` has safe defaults, `regexp` cannot be made to run forever), and a module system with a checksum database. None of that stops **logic** mistakes: trusting input, building SQL from strings, logging a password, leaving a server without timeouts, or depending on a compromised package. This topic teaches the habits and the standard-library tools that close those holes.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.secure-coding](01.secure-coding/README.md) | Secure coding | | [1. Secure coding](#1-secure-coding) | ready |
-| [02.input-validation-and-injection](02.input-validation-and-injection/README.md) | Input validation and injection | | [2. Input validation and injection](#2-input-validation-and-injection) | ready |
-| [03.secrets-handling](03.secrets-handling/README.md) | Secrets handling | | [3. Secrets handling](#3-secrets-handling) | ready |
-| [04.dependency-security](04.dependency-security/README.md) | Dependency security | | [4. Dependency security](#4-dependency-security) | ready |
+- [Quick reference](#quick-reference)
+- [1. Secure coding](#1-secure-coding)
+  - [1.1 Think like an attacker first](#11-think-like-an-attacker-first)
+  - [1.2 What Go protects you from, and what it does not](#12-what-go-protects-you-from-and-what-it-does-not)
+  - [1.3 Data races are security bugs](#13-data-races-are-security-bugs)
+  - [1.4 Integer overflow and conversions](#14-integer-overflow-and-conversions)
+  - [1.5 Randomness](#15-randomness)
+  - [1.6 Compare secrets in constant time](#16-compare-secrets-in-constant-time)
+  - [1.7 Passwords: hash slowly, with a salt](#17-passwords-hash-slowly-with-a-salt)
+  - [1.8 Cryptography: use the high-level tools](#18-cryptography-use-the-high-level-tools)
+  - [1.9 TLS](#19-tls)
+  - [1.10 Harden the HTTP server](#110-harden-the-http-server)
+  - [1.11 CSRF: cross-site request forgery](#111-csrf-cross-site-request-forgery)
+  - [1.12 Cookies and sessions](#112-cookies-and-sessions)
+  - [1.13 Errors and logs must not leak](#113-errors-and-logs-must-not-leak)
+  - [1.14 Denial of service: every resource needs a limit](#114-denial-of-service-every-resource-needs-a-limit)
+  - [1.15 Files and the operating system](#115-files-and-the-operating-system)
+  - [1.16 `unsafe`, cgo and reflection](#116-unsafe-cgo-and-reflection)
+  - [1.17 Security tooling for your code](#117-security-tooling-for-your-code)
+  - [1.18 Common mistakes](#118-common-mistakes)
+  - [1.19 Practice](#119-practice)
+- [2. Input validation and injection](#2-input-validation-and-injection)
+  - [2.1 Validate at the boundary, with allowlists](#21-validate-at-the-boundary-with-allowlists)
+  - [2.2 Parse, don't validate](#22-parse-dont-validate)
+  - [2.3 Numbers](#23-numbers)
+  - [2.4 Text: size, encoding, invisible characters](#24-text-size-encoding-invisible-characters)
+  - [2.5 JSON: strict decoding](#25-json-strict-decoding)
+  - [2.6 SQL injection](#26-sql-injection)
+  - [2.7 Command injection](#27-command-injection)
+  - [2.8 Path traversal](#28-path-traversal)
+  - [2.9 Cross-site scripting (XSS): use `html/template`](#29-cross-site-scripting-xss-use-htmltemplate)
+  - [2.10 Header, log and CRLF injection](#210-header-log-and-crlf-injection)
+  - [2.11 URLs, redirects and SSRF](#211-urls-redirects-and-ssrf)
+  - [2.12 Other formats](#212-other-formats)
+  - [2.13 Fuzz your validators and parsers](#213-fuzz-your-validators-and-parsers)
+  - [2.14 Common mistakes](#214-common-mistakes)
+  - [2.15 Practice](#215-practice)
+- [3. Secrets handling](#3-secrets-handling)
+  - [3.1 Where secrets should come from](#31-where-secrets-should-come-from)
+  - [3.2 A `Secret` type that cannot leak by accident](#32-a-secret-type-that-cannot-leak-by-accident)
+  - [3.3 URLs, DSNs and errors that carry credentials](#33-urls-dsns-and-errors-that-carry-credentials)
+  - [3.4 Logging and tracing](#34-logging-and-tracing)
+  - [3.5 Panics and crash output](#35-panics-and-crash-output)
+  - [3.6 Secrets in memory](#36-secrets-in-memory)
+  - [3.7 Leaks through child processes and the environment](#37-leaks-through-child-processes-and-the-environment)
+  - [3.8 Secrets in the binary and in the build](#38-secrets-in-the-binary-and-in-the-build)
+  - [3.9 Keeping secrets out of git](#39-keeping-secrets-out-of-git)
+  - [3.10 Storing and comparing secrets you issue](#310-storing-and-comparing-secrets-you-issue)
+  - [3.11 Signing keys and rotation](#311-signing-keys-and-rotation)
+  - [3.12 Secrets in tests and CI](#312-secrets-in-tests-and-ci)
+  - [3.13 Common mistakes](#313-common-mistakes)
+  - [3.14 Practice](#314-practice)
+- [4. Dependency security](#4-dependency-security)
+  - [4.1 The threats](#41-the-threats)
+  - [4.2 `go.mod`, `go.sum` and the checksum database](#42-gomod-gosum-and-the-checksum-database)
+  - [4.3 Know what you depend on](#43-know-what-you-depend-on)
+  - [4.4 `govulncheck`: known vulnerabilities that you actually call](#44-govulncheck-known-vulnerabilities-that-you-actually-call)
+  - [4.5 Updating dependencies safely](#45-updating-dependencies-safely)
+  - [4.6 Choosing dependencies](#46-choosing-dependencies)
+  - [4.7 Pinning, vendoring and reproducible builds](#47-pinning-vendoring-and-reproducible-builds)
+  - [4.8 The toolchain is a dependency too](#48-the-toolchain-is-a-dependency-too)
+  - [4.9 A CI pipeline for dependency security](#49-a-ci-pipeline-for-dependency-security)
+  - [4.10 When a vulnerability is announced](#410-when-a-vulnerability-is-announced)
+  - [4.11 Common mistakes](#411-common-mistakes)
+  - [4.12 Practice](#412-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

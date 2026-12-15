@@ -19,7 +19,7 @@ This lesson belongs to **Foundations**: big-O, benchmarking algorithms and recur
 
 ## Prerequisites
 
-- [Profile and optimise a slow service](../../../03.pro/11.projects/03.profile-and-optimise-a-slow-service/README.md)
+- [Profile and optimise a slow service](../../../03.pro/11.projects/README.md#project-3-profile-and-optimise-a-slow-service)
 
 ## Lesson outline
 
@@ -44,4 +44,4 @@ This lesson belongs to **Foundations**: big-O, benchmarking algorithms and recur
 
 ---
 
-[← Profile and optimise a slow service](../../../03.pro/11.projects/03.profile-and-optimise-a-slow-service/README.md) | [↑ Foundations](../README.md) | [Benchmarking algorithms →](../02.benchmarking-algorithms/README.md)
+[← Profile and optimise a slow service](../../../03.pro/11.projects/README.md#project-3-profile-and-optimise-a-slow-service) | [↑ Foundations](../README.md) | [Benchmarking algorithms →](../02.benchmarking-algorithms/README.md)

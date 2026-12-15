@@ -12,14 +12,57 @@ This topic is about the **escape hatches** of Go: the places where you step outs
 
 > **Rule zero.** Everything in this topic trades safety, portability and the Go 1 compatibility promise for speed or access. Reach for it only after you have measured (see [07.performance](../07.performance/README.md)) or when there is no other way (calling a C library).
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.unsafe-pointer-rules](01.unsafe-pointer-rules/README.md) | unsafe.Pointer rules | `unsafe.Add`, `unsafe.Slice`: Go 1.17+; `unsafe.String`, `StringData`, `SliceData`: Go 1.20+ | [1. unsafe.Pointer rules](#1-unsafepointer-rules) | ready |
-| [02.cgo](02.cgo/README.md) | cgo | a C compiler; `runtime.Pinner`: Go 1.21+; `#cgo noescape/nocallback`: Go 1.24+ | [2. cgo](#2-cgo) | ready |
-| [03.reading-go-assembly](03.reading-go-assembly/README.md) | Reading Go assembly | | [3. Reading Go assembly](#3-reading-go-assembly) | ready |
-| [04.compiler-directives-and-linkname](04.compiler-directives-and-linkname/README.md) | Compiler directives and go:linkname | linkname restrictions: Go 1.23+; `//go:wasmexport`: Go 1.24+ | [4. Compiler directives and go:linkname](#4-compiler-directives-and-golinkname) | ready |
+- [Quick reference](#quick-reference)
+- [1. unsafe.Pointer rules](#1-unsafepointer-rules) (`unsafe.Add`, `unsafe.Slice`: Go 1.17+; `unsafe.String`, `StringData`, `SliceData`: Go 1.20+)
+  - [1.1 What package `unsafe` is](#11-what-package-unsafe-is)
+  - [1.2 `Sizeof`, `Alignof`, `Offsetof` and struct padding](#12-sizeof-alignof-offsetof-and-struct-padding)
+  - [1.3 `unsafe.Pointer` versus `uintptr`](#13-unsafepointer-versus-uintptr)
+  - [1.4 The six valid patterns](#14-the-six-valid-patterns)
+  - [1.5 `unsafe.Slice`, `unsafe.String` and zero-copy conversions](#15-unsafeslice-unsafestring-and-zero-copy-conversions)
+  - [1.6 The garbage collector and `unsafe`](#16-the-garbage-collector-and-unsafe)
+  - [1.7 Finding bugs: `go vet` and `checkptr`](#17-finding-bugs-go-vet-and-checkptr)
+  - [1.8 When `unsafe` is (and is not) the answer](#18-when-unsafe-is-and-is-not-the-answer)
+  - [1.9 Common mistakes](#19-common-mistakes)
+  - [1.10 Practice](#110-practice)
+- [2. cgo](#2-cgo) (a C compiler; `runtime.Pinner`: Go 1.21+; `#cgo noescape/nocallback`: Go 1.24+)
+  - [2.1 What cgo is, and what it costs](#21-what-cgo-is-and-what-it-costs)
+  - [2.2 Hello, C](#22-hello-c)
+  - [2.3 Type mapping](#23-type-mapping)
+  - [2.4 `#cgo` directives: compiler and linker flags](#24-cgo-directives-compiler-and-linker-flags)
+  - [2.5 Calling Go from C: `//export`](#25-calling-go-from-c-export)
+  - [2.6 `runtime/cgo.Handle`: passing Go values through C](#26-runtimecgohandle-passing-go-values-through-c)
+  - [2.7 The pointer passing rules](#27-the-pointer-passing-rules)
+  - [2.8 Threads, blocking and performance](#28-threads-blocking-and-performance)
+  - [2.9 Building: `CGO_ENABLED`, cross-compiling, static binaries](#29-building-cgo_enabled-cross-compiling-static-binaries)
+  - [2.10 Common mistakes](#210-common-mistakes)
+  - [2.11 Practice](#211-practice)
+- [3. Reading Go assembly](#3-reading-go-assembly)
+  - [3.1 Why read assembly at all?](#31-why-read-assembly-at-all)
+  - [3.2 The tools](#32-the-tools)
+  - [3.3 The Plan 9 assembler syntax, in one table](#33-the-plan-9-assembler-syntax-in-one-table)
+  - [3.4 Walkthrough 1: a tiny function](#34-walkthrough-1-a-tiny-function)
+  - [3.5 Walkthrough 2: a loop](#35-walkthrough-2-a-loop)
+  - [3.6 What to look for](#36-what-to-look-for)
+  - [3.7 `go tool objdump`: the final binary](#37-go-tool-objdump-the-final-binary)
+  - [3.8 Writing assembly (briefly)](#38-writing-assembly-briefly)
+  - [3.9 Common mistakes](#39-common-mistakes)
+  - [3.10 Practice](#310-practice)
+- [4. Compiler directives and go:linkname](#4-compiler-directives-and-golinkname) (linkname restrictions: Go 1.23+; `//go:wasmexport`: Go 1.24+)
+  - [4.1 What a directive is](#41-what-a-directive-is)
+  - [4.2 All the directives you will meet](#42-all-the-directives-you-will-meet)
+  - [4.3 `//go:noinline`](#43-gonoinline)
+  - [4.4 `//go:nosplit`](#44-gonosplit)
+  - [4.5 `//go:noescape`](#45-gonoescape)
+  - [4.6 `//go:linkname`](#46-golinkname)
+  - [4.7 `//go:debug`](#47-godebug)
+  - [4.8 `//line`](#48-line)
+  - [4.9 `//go:fix inline` (Go 1.26+)](#49-gofix-inline-go-126)
+  - [4.10 Common mistakes](#410-common-mistakes)
+  - [4.11 Practice](#411-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

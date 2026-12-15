@@ -8,14 +8,60 @@
 
 Understand how the Go runtime runs millions of goroutines on a handful of OS threads: the G-M-P model, how goroutines are preempted and how idle processors steal work, how goroutine stacks start tiny and grow, and how `GOMAXPROCS` is chosen, especially in containers. After this topic you can read `schedtrace` output, explain thread counts and CPU throttling, and avoid the classic scheduler pitfalls.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.gmp-model](01.gmp-model/README.md) | G-M-P model | [1. The G-M-P model](#1-the-g-m-p-model) | ready |
-| [02.preemption-and-work-stealing](02.preemption-and-work-stealing/README.md) | Preemption and work stealing | [2. Preemption and work stealing](#2-preemption-and-work-stealing) | ready |
-| [03.goroutine-stacks](03.goroutine-stacks/README.md) | Goroutine stacks | [3. Goroutine stacks](#3-goroutine-stacks) | ready |
-| [04.gomaxprocs-in-containers](04.gomaxprocs-in-containers/README.md) | GOMAXPROCS in containers | [4. GOMAXPROCS in containers](#4-gomaxprocs-in-containers) | ready |
+- [Quick reference](#quick-reference)
+  - [Go version notes for this topic](#go-version-notes-for-this-topic)
+- [1. The G-M-P model](#1-the-g-m-p-model)
+  - [1.1 Why Go needs its own scheduler](#11-why-go-needs-its-own-scheduler)
+  - [1.2 The three letters](#12-the-three-letters)
+  - [1.3 Goroutine states](#13-goroutine-states)
+  - [1.4 The scheduling loop](#14-the-scheduling-loop)
+  - [1.5 `runnext`: why the last goroutine created often runs first](#15-runnext-why-the-last-goroutine-created-often-runs-first)
+  - [1.6 Blocking system calls: hand-off](#16-blocking-system-calls-hand-off)
+  - [1.7 `sysmon`: the watchdog](#17-sysmon-the-watchdog)
+  - [1.8 g0, m0 and system stacks](#18-g0-m0-and-system-stacks)
+  - [1.9 `runtime.LockOSThread`](#19-runtimelockosthread)
+  - [1.10 Goroutines have no IDs, and no priorities](#110-goroutines-have-no-ids-and-no-priorities)
+  - [1.11 Timers and the netpoller](#111-timers-and-the-netpoller)
+  - [1.12 Watching the scheduler: `runtime/metrics`](#112-watching-the-scheduler-runtimemetrics)
+  - [1.13 Watching the scheduler: `schedtrace`](#113-watching-the-scheduler-schedtrace)
+  - [1.14 Edge cases](#114-edge-cases)
+  - [1.15 Common mistakes](#115-common-mistakes)
+  - [1.16 Practice](#116-practice)
+- [2. Preemption and work stealing](#2-preemption-and-work-stealing)
+  - [2.1 Why preemption is needed](#21-why-preemption-is-needed)
+  - [2.2 Cooperative preemption: the stack-check trick](#22-cooperative-preemption-the-stack-check-trick)
+  - [2.3 Asynchronous preemption (Go 1.14+)](#23-asynchronous-preemption-go-114)
+  - [2.4 Explicit yielding: `runtime.Gosched`](#24-explicit-yielding-runtimegosched)
+  - [2.5 Work stealing](#25-work-stealing)
+  - [2.6 Spinning threads](#26-spinning-threads)
+  - [2.7 Fairness rules in one place](#27-fairness-rules-in-one-place)
+  - [2.8 Edge cases](#28-edge-cases)
+  - [2.9 Common mistakes](#29-common-mistakes)
+  - [2.10 Practice](#210-practice)
+- [3. Goroutine stacks](#3-goroutine-stacks)
+  - [3.1 Small stacks that grow](#31-small-stacks-that-grow)
+  - [3.2 How a stack grows: copy to a bigger one](#32-how-a-stack-grows-copy-to-a-bigger-one)
+  - [3.3 Why copying and not segments](#33-why-copying-and-not-segments)
+  - [3.4 How a stack shrinks](#34-how-a-stack-shrinks)
+  - [3.5 Maximum stack size and stack overflow](#35-maximum-stack-size-and-stack-overflow)
+  - [3.6 Costs and practical advice](#36-costs-and-practical-advice)
+  - [3.7 Edge cases](#37-edge-cases)
+  - [3.8 Common mistakes](#38-common-mistakes)
+  - [3.9 Practice](#39-practice)
+- [4. GOMAXPROCS in containers](#4-gomaxprocs-in-containers)
+  - [4.1 What GOMAXPROCS controls, and what it does not](#41-what-gomaxprocs-controls-and-what-it-does-not)
+  - [4.2 The default value](#42-the-default-value)
+  - [4.3 The container problem](#43-the-container-problem)
+  - [4.4 How Go 1.25+ computes the default](#44-how-go-125-computes-the-default)
+  - [4.5 When the automatic behaviour is off](#45-when-the-automatic-behaviour-is-off)
+  - [4.6 What to do in practice](#46-what-to-do-in-practice)
+  - [4.7 Edge cases](#47-edge-cases)
+  - [4.8 Common mistakes](#48-common-mistakes)
+  - [4.9 Practice](#49-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

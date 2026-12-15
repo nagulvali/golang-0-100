@@ -8,13 +8,53 @@
 
 Know what really happens between `go build` and a running program: how the compiler, linker and runtime fit together, why old Go code keeps compiling with new toolchains, and how `GODEBUG` and `GOEXPERIMENT` let you switch behaviour on and off. This is the foundation for every other 03.pro topic: memory, the garbage collector, the scheduler and performance work all build on it.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.how-go-compiles](01.how-go-compiles/README.md) | How Go compiles | [1. How Go compiles](#1-how-go-compiles) | ready |
-| [02.go-1-compatibility-promise](02.go-1-compatibility-promise/README.md) | The Go 1 compatibility promise | [2. The Go 1 compatibility promise](#2-the-go-1-compatibility-promise) | ready |
-| [03.godebug-and-goexperiment](03.godebug-and-goexperiment/README.md) | GODEBUG and GOEXPERIMENT | [3. GODEBUG and GOEXPERIMENT](#3-godebug-and-goexperiment) | ready |
+- [Quick reference](#quick-reference)
+  - [Go version notes for this topic](#go-version-notes-for-this-topic)
+- [1. How Go compiles](#1-how-go-compiles)
+  - [1.1 The big picture](#11-the-big-picture)
+  - [1.2 Watch the go command work](#12-watch-the-go-command-work)
+  - [1.3 Inside the compiler: seven phases](#13-inside-the-compiler-seven-phases)
+  - [1.4 Seeing the compiler's decisions: `-gcflags=-m`](#14-seeing-the-compilers-decisions--gcflags-m)
+  - [1.5 Seeing the machine code](#15-seeing-the-machine-code)
+  - [1.6 SSA: `GOSSAFUNC`](#16-ssa-gossafunc)
+  - [1.7 The linker](#17-the-linker)
+  - [1.8 Build info and version stamping](#18-build-info-and-version-stamping)
+  - [1.9 Cross-compilation](#19-cross-compilation)
+  - [1.10 Build constraints: one package, many platforms](#110-build-constraints-one-package-many-platforms)
+  - [1.11 What happens when the program starts](#111-what-happens-when-the-program-starts)
+  - [1.12 The runtime is part of your program](#112-the-runtime-is-part-of-your-program)
+  - [1.13 Edge cases and facts worth knowing](#113-edge-cases-and-facts-worth-knowing)
+  - [1.14 Common mistakes](#114-common-mistakes)
+  - [1.15 Practice](#115-practice)
+- [2. The Go 1 compatibility promise](#2-the-go-1-compatibility-promise)
+  - [2.1 What the promise says](#21-what-the-promise-says)
+  - [2.2 The exceptions written into the promise](#22-the-exceptions-written-into-the-promise)
+  - [2.3 How Go changes the language without breaking you: the `go` line](#23-how-go-changes-the-language-without-breaking-you-the-go-line)
+  - [2.4 The `go` line is a minimum, and toolchains switch themselves](#24-the-go-line-is-a-minimum-and-toolchains-switch-themselves)
+  - [2.5 Release cycle and support](#25-release-cycle-and-support)
+  - [2.6 How the standard library evolves without breaking you](#26-how-the-standard-library-evolves-without-breaking-you)
+  - [2.7 Your own modules: the same promise, by convention](#27-your-own-modules-the-same-promise-by-convention)
+  - [2.8 Edge cases](#28-edge-cases)
+  - [2.9 Common mistakes](#29-common-mistakes)
+  - [2.10 Practice](#210-practice)
+- [3. GODEBUG and GOEXPERIMENT](#3-godebug-and-goexperiment)
+  - [3.1 Two switches, two different jobs](#31-two-switches-two-different-jobs)
+  - [3.2 GODEBUG: the setting format](#32-godebug-the-setting-format)
+  - [3.3 Where the default value comes from](#33-where-the-default-value-comes-from)
+  - [3.4 Setting GODEBUG defaults in your program](#34-setting-godebug-defaults-in-your-program)
+  - [3.5 Compatibility settings you are likely to meet](#35-compatibility-settings-you-are-likely-to-meet)
+  - [3.6 Runtime debugging settings](#36-runtime-debugging-settings)
+  - [3.7 Related runtime environment variables](#37-related-runtime-environment-variables)
+  - [3.8 GOEXPERIMENT: choosing an implementation at build time](#38-goexperiment-choosing-an-implementation-at-build-time)
+  - [3.9 Experiments in Go 1.27](#39-experiments-in-go-127)
+  - [3.10 Writing code for an experiment: `goexperiment.*` build tags](#310-writing-code-for-an-experiment-goexperiment-build-tags)
+  - [3.11 GODEBUG vs GOEXPERIMENT vs build tags vs flags](#311-godebug-vs-goexperiment-vs-build-tags-vs-flags)
+  - [3.12 Common mistakes](#312-common-mistakes)
+  - [3.13 Practice](#313-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

@@ -8,14 +8,6 @@
 
 Maps, the comma-ok idiom and the maps package. After this topic you can create, read, update, delete and loop over maps, tell a missing key apart from a zero value, and use the standard `maps` package with confidence, without falling into any of the classic map traps.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.maps](01.maps/README.md) | Maps | 08.arrays-and-slices | done |
-| [02.comma-ok-delete-clear](02.comma-ok-delete-clear/README.md) | Comma-ok, delete and clear | 01.maps | done |
-| [03.maps-package](03.maps-package/README.md) | The maps package | 02.comma-ok-delete-clear | done |
-
 ## Contents
 
 - [1. Maps](#1-maps)
@@ -36,11 +28,18 @@ Maps, the comma-ok idiom and the maps package. After this topic you can create, 
   - [2.3 clear](#23-clear)
   - [2.4 Changing a map while looping over it](#24-changing-a-map-while-looping-over-it)
 - [3. The maps package](#3-the-maps-package)
+  - [Clone and Copy](#clone-and-copy)
+  - [Equal and EqualFunc](#equal-and-equalfunc)
+  - [DeleteFunc](#deletefunc)
+  - [Keys, Values, All (iterators)](#keys-values-all-iterators)
+  - [Collect and Insert](#collect-and-insert)
+  - [Writing your own generic map helper](#writing-your-own-generic-map-helper)
 - [Quick reference](#quick-reference)
 - [Common mistakes](#common-mistakes)
 - [Edge cases and gotchas](#edge-cases-and-gotchas)
 - [Summary](#summary)
 - [Practice questions](#practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 

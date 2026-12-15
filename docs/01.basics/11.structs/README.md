@@ -8,16 +8,6 @@
 
 Structs, anonymous structs, embedding, struct tags and comparison. After this topic you can model real data with structs, initialize them safely, compose types with embedding (and know why it is not inheritance), attach metadata with tags, and know exactly when two structs can be compared with `==`.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.structs](01.structs/README.md) | Structs | 10.pointers | done |
-| [02.anonymous-structs](02.anonymous-structs/README.md) | Anonymous structs | 01.structs | done |
-| [03.embedding](03.embedding/README.md) | Embedding | 01.structs | done |
-| [04.struct-tags](04.struct-tags/README.md) | Struct tags | 01.structs | done |
-| [05.comparison-and-equality](05.comparison-and-equality/README.md) | Comparison and equality | 01.structs | done |
-
 ## Contents
 
 - [1. Structs](#1-structs)
@@ -49,6 +39,7 @@ Structs, anonymous structs, embedding, struct tags and comparison. After this to
 - [Edge cases and gotchas](#edge-cases-and-gotchas)
 - [Summary](#summary)
 - [Practice questions](#practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 

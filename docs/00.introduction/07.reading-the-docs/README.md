@@ -8,12 +8,34 @@
 
 Stop depending on tutorials and search results. Learn to answer your own questions in a minute or two, from the places that are always correct for your Go version: `go doc` in the terminal, **pkg.go.dev** in the browser, the **language specification**, **Effective Go**, the **Go FAQ** and the **standard library source** itself.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.go-doc-and-pkg-go-dev](01.go-doc-and-pkg-go-dev/README.md) | go doc and pkg.go.dev | [1. go doc and pkg.go.dev](#1-go-doc-and-pkggodev) | ready |
-| [02.the-spec-and-effective-go](02.the-spec-and-effective-go/README.md) | The spec and Effective Go | [2. The spec and Effective Go](#2-the-spec-and-effective-go) | ready |
+- [Quick reference](#quick-reference)
+- [1. go doc and pkg.go.dev](#1-go-doc-and-pkggodev)
+  - [1.1 Where Go documentation comes from](#11-where-go-documentation-comes-from)
+  - [1.2 `go doc` in detail](#12-go-doc-in-detail)
+  - [1.3 All the ways to ask `go doc`](#13-all-the-ways-to-ask-go-doc)
+  - [1.4 Reading a generic signature](#14-reading-a-generic-signature)
+  - [1.5 pkg.go.dev: the web version](#15-pkggodev-the-web-version)
+  - [1.6 Examples are tested documentation](#16-examples-are-tested-documentation)
+  - [1.7 Judging a third-party package](#17-judging-a-third-party-package)
+  - [1.8 Documentation for the toolchain itself](#18-documentation-for-the-toolchain-itself)
+  - [1.9 Reading the standard library source](#19-reading-the-standard-library-source)
+  - [1.10 Searching effectively](#110-searching-effectively)
+  - [1.11 Common mistakes](#111-common-mistakes)
+  - [1.12 Practice](#112-practice)
+- [2. The spec and Effective Go](#2-the-spec-and-effective-go)
+  - [2.1 The reading list, and what each one is for](#21-the-reading-list-and-what-each-one-is-for)
+  - [2.2 The Go specification](#22-the-go-specification)
+  - [2.3 How to read the spec](#23-how-to-read-the-spec)
+  - [2.4 The spec is versioned](#24-the-spec-is-versioned)
+  - [2.5 Effective Go](#25-effective-go)
+  - [2.6 The Go FAQ](#26-the-go-faq)
+  - [2.7 A habit: when you have a question, climb this ladder](#27-a-habit-when-you-have-a-question-climb-this-ladder)
+  - [2.8 Common mistakes](#28-common-mistakes)
+  - [2.9 Practice](#29-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

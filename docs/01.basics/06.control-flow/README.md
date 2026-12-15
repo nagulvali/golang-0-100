@@ -10,29 +10,51 @@ Go keeps control flow small on purpose. There is **one** loop keyword (`for`), a
 
 > All examples target **Go 1.27** (the current stable release) and were run to confirm the output shown. Features that need a newer Go than 1.21 are marked with their version.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.if-else](01.if-else/README.md) | if and else |  | written |
-| [02.for-loops](02.for-loops/README.md) | For loops |  | written |
-| [03.range-and-range-over-int](03.range-and-range-over-int/README.md) | range and range over int |  | written |
-| [04.loop-variable-semantics](04.loop-variable-semantics/README.md) | Loop variable semantics |  | written |
-| [05.switch](05.switch/README.md) | switch |  | written |
-| [06.break-continue-labels-goto](06.break-continue-labels-goto/README.md) | break, continue, labels and goto |  | written |
-
 ## Contents
 
-1. [if and else](#1-if-and-else)
-2. [for loops](#2-for-loops)
-3. [range and range over int](#3-range-and-range-over-int)
-4. [Loop variable semantics](#4-loop-variable-semantics)
-5. [switch](#5-switch)
-6. [break, continue, labels and goto](#6-break-continue-labels-and-goto)
-7. [Quick reference](#7-quick-reference)
-8. [Common mistakes and gotchas](#8-common-mistakes-and-gotchas)
-9. [Summary](#9-summary)
-10. [Practice questions](#10-practice-questions)
+- [1. if and else](#1-if-and-else)
+  - [1.1 The basic form](#11-the-basic-form)
+  - [1.2 The if with a short statement](#12-the-if-with-a-short-statement)
+  - [1.3 Early return instead of else](#13-early-return-instead-of-else)
+  - [1.4 Combining conditions](#14-combining-conditions)
+  - [1.5 Shadowing inside if (a classic bug)](#15-shadowing-inside-if-a-classic-bug)
+- [2. for loops](#2-for-loops)
+  - [2.1 The three-part loop](#21-the-three-part-loop)
+  - [2.2 The while-style loop](#22-the-while-style-loop)
+  - [2.3 The infinite loop](#23-the-infinite-loop)
+  - [2.4 Edge cases with loop conditions](#24-edge-cases-with-loop-conditions)
+- [3. range and range over int](#3-range-and-range-over-int)
+  - [3.1 Slices and arrays](#31-slices-and-arrays)
+  - [3.2 The value is a copy](#32-the-value-is-a-copy)
+  - [3.3 The range expression is evaluated once](#33-the-range-expression-is-evaluated-once)
+  - [3.4 Strings: range gives runes, not bytes](#34-strings-range-gives-runes-not-bytes)
+  - [3.5 Maps: random order](#35-maps-random-order)
+  - [3.6 Range over an integer (Go 1.22+)](#36-range-over-an-integer-go-122)
+  - [3.7 Range over channels](#37-range-over-channels)
+  - [3.8 Range over functions (Go 1.23+)](#38-range-over-functions-go-123)
+- [4. Loop variable semantics](#4-loop-variable-semantics)
+  - [4.1 What changed in Go 1.22](#41-what-changed-in-go-122)
+  - [4.2 The old behaviour still exists: it depends on go.mod](#42-the-old-behaviour-still-exists-it-depends-on-gomod)
+  - [4.3 What per-iteration variables mean in a three-part loop](#43-what-per-iteration-variables-mean-in-a-three-part-loop)
+  - [4.4 What did not change](#44-what-did-not-change)
+- [5. switch](#5-switch)
+  - [5.1 The expression switch](#51-the-expression-switch)
+  - [5.2 switch with an init statement](#52-switch-with-an-init-statement)
+  - [5.3 The tagless switch: a cleaner if/else chain](#53-the-tagless-switch-a-cleaner-ifelse-chain)
+  - [5.4 Cases are evaluated lazily, top to bottom, left to right](#54-cases-are-evaluated-lazily-top-to-bottom-left-to-right)
+  - [5.5 fallthrough](#55-fallthrough)
+  - [5.6 Duplicate cases, types and empty cases](#56-duplicate-cases-types-and-empty-cases)
+  - [5.7 break inside a switch](#57-break-inside-a-switch)
+  - [5.8 Type switch (preview)](#58-type-switch-preview)
+- [6. break, continue, labels and goto](#6-break-continue-labels-and-goto)
+  - [6.1 break and continue](#61-break-and-continue)
+  - [6.2 Labels: breaking out of nested loops](#62-labels-breaking-out-of-nested-loops)
+  - [6.3 goto](#63-goto)
+- [7. Quick reference](#7-quick-reference)
+- [8. Common mistakes and gotchas](#8-common-mistakes-and-gotchas)
+- [9. Summary](#9-summary)
+- [10. Practice questions](#10-practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 

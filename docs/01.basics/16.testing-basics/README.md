@@ -8,14 +8,57 @@
 
 Writing tests, table-driven tests, subtests and coverage.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.first-test](01.first-test/README.md) | First test | [1. First test](#1-first-test) | ready |
-| [02.table-driven-tests](02.table-driven-tests/README.md) | Table-driven tests | [2. Table-driven tests](#2-table-driven-tests) | ready |
-| [03.subtests-and-helpers](03.subtests-and-helpers/README.md) | Subtests and helpers | [3. Subtests and helpers](#3-subtests-and-helpers) | ready |
-| [04.coverage](04.coverage/README.md) | Coverage | [4. Coverage](#4-coverage) | ready |
+- [Quick reference](#quick-reference)
+- [1. First test](#1-first-test)
+  - [1.1 Go's testing tools are built in](#11-gos-testing-tools-are-built-in)
+  - [1.2 The code under test](#12-the-code-under-test)
+  - [1.3 The first test](#13-the-first-test)
+  - [1.4 What a failure looks like](#14-what-a-failure-looks-like)
+  - [1.5 The `*testing.T` methods you need](#15-the-testingt-methods-you-need)
+  - [1.6 Writing good failure messages](#16-writing-good-failure-messages)
+  - [1.7 Test caching](#17-test-caching)
+  - [1.8 Black-box tests: `package mathx_test`](#18-black-box-tests-package-mathx_test)
+  - [1.9 Example functions: tests that are also documentation](#19-example-functions-tests-that-are-also-documentation)
+  - [1.10 Skipping tests and `-short`](#110-skipping-tests-and--short)
+  - [1.11 Test data files](#111-test-data-files)
+  - [1.12 Useful `go test` flags](#112-useful-go-test-flags)
+  - [1.13 Common mistakes](#113-common-mistakes)
+  - [1.14 Practice](#114-practice)
+- [2. Table-driven tests](#2-table-driven-tests)
+  - [2.1 The idea](#21-the-idea)
+  - [2.2 Why tables are so good](#22-why-tables-are-so-good)
+  - [2.3 Named cases with subtests](#23-named-cases-with-subtests)
+  - [2.4 Choosing cases: an edge-case checklist](#24-choosing-cases-an-edge-case-checklist)
+  - [2.5 Map-based tables](#25-map-based-tables)
+  - [2.6 Comparing values that `==` cannot compare](#26-comparing-values-that--cannot-compare)
+  - [2.7 Testing errors in a table](#27-testing-errors-in-a-table)
+  - [2.8 Common mistakes](#28-common-mistakes)
+  - [2.9 Practice](#29-practice)
+- [3. Subtests and helpers](#3-subtests-and-helpers)
+  - [3.1 `t.Run`](#31-trun)
+  - [3.2 Test helpers and `t.Helper()`](#32-test-helpers-and-thelper)
+  - [3.3 Setup and teardown with `t.Cleanup` and `t.TempDir`](#33-setup-and-teardown-with-tcleanup-and-ttempdir)
+  - [3.4 Parallel tests](#34-parallel-tests)
+  - [3.5 Never call `t.Fatal` from another goroutine](#35-never-call-tfatal-from-another-goroutine)
+  - [3.6 Testing output and `main`](#36-testing-output-and-main)
+  - [3.7 Fakes through interfaces](#37-fakes-through-interfaces)
+  - [3.8 Common mistakes](#38-common-mistakes)
+  - [3.9 Practice](#39-practice)
+- [4. Coverage](#4-coverage)
+  - [4.1 What coverage measures](#41-what-coverage-measures)
+  - [4.2 Coverage per function](#42-coverage-per-function)
+  - [4.3 The HTML report](#43-the-html-report)
+  - [4.4 Coverage modes](#44-coverage-modes)
+  - [4.5 Coverage across packages](#45-coverage-across-packages)
+  - [4.6 What coverage does **not** tell you](#46-what-coverage-does-not-tell-you)
+  - [4.7 How much coverage is enough?](#47-how-much-coverage-is-enough)
+  - [4.8 Beyond the basics](#48-beyond-the-basics)
+  - [4.9 Common mistakes](#49-common-mistakes)
+  - [4.10 Practice](#410-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

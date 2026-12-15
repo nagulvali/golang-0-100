@@ -8,14 +8,59 @@
 
 Understand how Go finds and frees unused memory, why it almost never stops your program, how the new Green Tea collector makes it faster, how to tune it with `GOGC` and `GOMEMLIMIT`, and how to attach cleanup code to objects safely with `runtime.AddCleanup` and weak pointers. After this topic you can read a `gctrace` line, size a service's memory for a container, and avoid the classic finalizer bugs.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.mark-and-sweep](01.mark-and-sweep/README.md) | Mark and sweep | [1. Mark and sweep](#1-mark-and-sweep) | ready |
-| [02.green-tea-gc](02.green-tea-gc/README.md) | The Green Tea GC | [2. The Green Tea GC](#2-the-green-tea-gc) | ready |
-| [03.gogc-and-gomemlimit](03.gogc-and-gomemlimit/README.md) | GOGC and GOMEMLIMIT | [3. GOGC and GOMEMLIMIT](#3-gogc-and-gomemlimit) | ready |
-| [04.finalizers-and-addcleanup](04.finalizers-and-addcleanup/README.md) | Finalizers and runtime.AddCleanup | [4. Finalizers and runtime.AddCleanup](#4-finalizers-and-runtimeaddcleanup) | ready |
+- [Quick reference](#quick-reference)
+  - [Go version notes for this topic](#go-version-notes-for-this-topic)
+- [1. Mark and sweep](#1-mark-and-sweep)
+  - [1.1 What "garbage" means](#11-what-garbage-means)
+  - [1.2 The algorithm: mark, then sweep](#12-the-algorithm-mark-then-sweep)
+  - [1.3 The tri-color abstraction](#13-the-tri-color-abstraction)
+  - [1.4 Concurrent marking and the write barrier](#14-concurrent-marking-and-the-write-barrier)
+  - [1.5 The phases of one GC cycle](#15-the-phases-of-one-gc-cycle)
+  - [1.6 What kind of GC Go has (and does not have)](#16-what-kind-of-gc-go-has-and-does-not-have)
+  - [1.7 Watching the GC: `gctrace`](#17-watching-the-gc-gctrace)
+  - [1.8 Reading GC numbers from code: `runtime/metrics`](#18-reading-gc-numbers-from-code-runtimemetrics)
+  - [1.9 `runtime.GC()` and friends](#19-runtimegc-and-friends)
+  - [1.10 Edge cases](#110-edge-cases)
+  - [1.11 Common mistakes](#111-common-mistakes)
+  - [1.12 Practice](#112-practice)
+- [2. The Green Tea GC](#2-the-green-tea-gc)
+  - [2.1 The problem: marking is pointer chasing](#21-the-problem-marking-is-pointer-chasing)
+  - [2.2 The idea: scan pages, not objects](#22-the-idea-scan-pages-not-objects)
+  - [2.3 Why it is faster](#23-why-it-is-faster)
+  - [2.4 What Green Tea applies to](#24-what-green-tea-applies-to)
+  - [2.5 Measuring it yourself](#25-measuring-it-yourself)
+  - [2.6 The opt-out, and its future](#26-the-opt-out-and-its-future)
+  - [2.7 Edge cases](#27-edge-cases)
+  - [2.8 Common mistakes](#28-common-mistakes)
+  - [2.9 Practice](#29-practice)
+- [3. GOGC and GOMEMLIMIT](#3-gogc-and-gomemlimit)
+  - [3.1 When does the GC run?](#31-when-does-the-gc-run)
+  - [3.2 GOGC: the time/space trade-off](#32-gogc-the-timespace-trade-off)
+  - [3.3 Setting GOGC](#33-setting-gogc)
+  - [3.4 GOMEMLIMIT: a soft memory limit (Go 1.19+)](#34-gomemlimit-a-soft-memory-limit-go-119)
+  - [3.5 Sizing for containers](#35-sizing-for-containers)
+  - [3.6 Why the limit is soft: the GC CPU limiter](#36-why-the-limit-is-soft-the-gc-cpu-limiter)
+  - [3.7 Recipes](#37-recipes)
+  - [3.8 Returning memory to the OS](#38-returning-memory-to-the-os)
+  - [3.9 Edge cases](#39-edge-cases)
+  - [3.10 Common mistakes](#310-common-mistakes)
+  - [3.11 Practice](#311-practice)
+- [4. Finalizers and runtime.AddCleanup](#4-finalizers-and-runtimeaddcleanup)
+  - [4.1 Why attach code to the GC at all?](#41-why-attach-code-to-the-gc-at-all)
+  - [4.2 `runtime.AddCleanup`](#42-runtimeaddcleanup)
+  - [4.3 A complete resource wrapper](#43-a-complete-resource-wrapper)
+  - [4.4 `runtime.SetFinalizer` and its traps](#44-runtimesetfinalizer-and-its-traps)
+  - [4.5 Unreachable earlier than you think: `runtime.KeepAlive`](#45-unreachable-earlier-than-you-think-runtimekeepalive)
+  - [4.6 Weak pointers (Go 1.24+)](#46-weak-pointers-go-124)
+  - [4.7 `unique`: interning built on weak pointers (Go 1.23+)](#47-unique-interning-built-on-weak-pointers-go-123)
+  - [4.8 Debugging: `GODEBUG=checkfinalizers=1` (Go 1.25+)](#48-debugging-godebugcheckfinalizers1-go-125)
+  - [4.9 Edge cases](#49-edge-cases)
+  - [4.10 Common mistakes](#410-common-mistakes)
+  - [4.11 Practice](#411-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

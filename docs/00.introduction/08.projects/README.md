@@ -8,6 +8,12 @@
 
 Put everything from the introduction into practice in one small, real program: create a module, write packages, use the standard library, build for several platforms, format and vet the code, and run a first test suite.
 
+## Contents
+
+- [Projects](#projects-1)
+- [How to work on a project](#how-to-work-on-a-project)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
+
 ## Projects
 
 | Folder | Project | You practise | Status |

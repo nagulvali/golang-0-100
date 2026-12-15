@@ -8,13 +8,50 @@
 
 Method sets, interface internals, the nil interface trap and interface design.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.method-sets-and-addressability](01.method-sets-and-addressability/README.md) | Method sets and addressability | | [1. Method sets and addressability](#1-method-sets-and-addressability) | ready |
-| [02.interface-internals-and-the-nil-trap](02.interface-internals-and-the-nil-trap/README.md) | Interface internals and the nil trap | | [2. Interface internals and the nil trap](#2-interface-internals-and-the-nil-trap) | ready |
-| [03.interface-design](03.interface-design/README.md) | Interface design | | [3. Interface design](#3-interface-design) | ready |
+- [Quick reference](#quick-reference)
+- [1. Method sets and addressability](#1-method-sets-and-addressability)
+  - [1.1 Method sets](#11-method-sets)
+  - [1.2 Calling methods vs satisfying interfaces](#12-calling-methods-vs-satisfying-interfaces)
+  - [1.3 Addressability](#13-addressability)
+  - [1.4 The map element problem and its fixes](#14-the-map-element-problem-and-its-fixes)
+  - [1.5 `range` copies](#15-range-copies)
+  - [1.6 Method sets and embedding](#16-method-sets-and-embedding)
+  - [1.7 Method values and method expressions](#17-method-values-and-method-expressions)
+  - [1.8 Choosing receivers: the rules](#18-choosing-receivers-the-rules)
+  - [1.9 Pointer methods in generic code](#19-pointer-methods-in-generic-code)
+  - [1.10 Common mistakes](#110-common-mistakes)
+  - [1.11 Practice](#111-practice)
+- [2. Interface internals and the nil trap](#2-interface-internals-and-the-nil-trap)
+  - [2.1 What an interface value looks like in memory](#21-what-an-interface-value-looks-like-in-memory)
+  - [2.2 Method calls: dynamic dispatch](#22-method-calls-dynamic-dispatch)
+  - [2.3 Boxing: when converting to an interface allocates](#23-boxing-when-converting-to-an-interface-allocates)
+  - [2.4 Comparing interface values](#24-comparing-interface-values)
+  - [2.5 The nil trap](#25-the-nil-trap)
+  - [2.6 Avoiding the trap](#26-avoiding-the-trap)
+  - [2.7 Methods on nil receivers can be useful](#27-methods-on-nil-receivers-can-be-useful)
+  - [2.8 Type assertions and type switches under the hood](#28-type-assertions-and-type-switches-under-the-hood)
+  - [2.9 Interfaces holding interfaces? No.](#29-interfaces-holding-interfaces-no)
+  - [2.10 Common mistakes](#210-common-mistakes)
+  - [2.11 Practice](#211-practice)
+- [3. Interface design](#3-interface-design)
+  - [3.1 Small interfaces](#31-small-interfaces)
+  - [3.2 Define interfaces where they are used (consumer side)](#32-define-interfaces-where-they-are-used-consumer-side)
+  - [3.3 Accept interfaces, return concrete types](#33-accept-interfaces-return-concrete-types)
+  - [3.4 Do not design interfaces before you need them](#34-do-not-design-interfaces-before-you-need-them)
+  - [3.5 Compile-time checks](#35-compile-time-checks)
+  - [3.6 Optional interfaces: upgrade with a type assertion](#36-optional-interfaces-upgrade-with-a-type-assertion)
+  - [3.7 Function types as interfaces: the adapter pattern](#37-function-types-as-interfaces-the-adapter-pattern)
+  - [3.8 Wrapping and decorating through embedding](#38-wrapping-and-decorating-through-embedding)
+  - [3.9 Sealed interfaces: an unexported method](#39-sealed-interfaces-an-unexported-method)
+  - [3.10 Evolving interfaces without breaking users](#310-evolving-interfaces-without-breaking-users)
+  - [3.11 Interfaces vs generics vs function values](#311-interfaces-vs-generics-vs-function-values)
+  - [3.12 Naming](#312-naming)
+  - [3.13 Common mistakes](#313-common-mistakes)
+  - [3.14 Practice](#314-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

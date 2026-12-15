@@ -10,14 +10,53 @@ The reflect package, the laws of reflection and when to use it.
 
 Reflection is the ability of a program to look at its own values and types **at run time**: "what type is this `any`?", "what fields does this struct have?", "what does the `json` tag on this field say?", "set field number 3 to 42". It is what makes `fmt.Println`, `encoding/json`, `text/template`, `database/sql` scanners, ORMs and validators work on types they have never seen.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.reflect-type-and-value](01.reflect-type-and-value/README.md) | reflect.Type and reflect.Value | | [1. reflect.Type and reflect.Value](#1-reflecttype-and-reflectvalue) | ready |
-| [02.laws-of-reflection](02.laws-of-reflection/README.md) | Laws of reflection | | [2. Laws of reflection](#2-laws-of-reflection) | ready |
-| [03.reflect-iterators](03.reflect-iterators/README.md) | Reflect iterators | Go 1.23+ (`Seq`), Go 1.26+ (`Fields`, `Methods`) | [3. Reflect iterators](#3-reflect-iterators) | ready |
-| [04.build-a-struct-validator](04.build-a-struct-validator/README.md) | Build a struct validator | | [4. Build a struct validator](#4-build-a-struct-validator) | ready |
+- [Quick reference](#quick-reference)
+- [1. reflect.Type and reflect.Value](#1-reflecttype-and-reflectvalue)
+  - [1.1 What reflection is and why Go has it](#11-what-reflection-is-and-why-go-has-it)
+  - [1.2 The entry points: `TypeOf`, `ValueOf`, `TypeFor`](#12-the-entry-points-typeof-valueof-typefor)
+  - [1.3 Kind versus Type](#13-kind-versus-type)
+  - [1.4 Inspecting a `Type`](#14-inspecting-a-type)
+  - [1.5 Reading values out of a `Value`](#15-reading-values-out-of-a-value)
+  - [1.6 Struct fields and struct tags](#16-struct-fields-and-struct-tags)
+  - [1.7 Methods](#17-methods)
+  - [1.8 Calling functions: `Call`, `CallSlice`, `MakeFunc`](#18-calling-functions-call-callslice-makefunc)
+  - [1.9 Creating values](#19-creating-values)
+  - [1.10 Comparing values: `DeepEqual`, `Value.Equal`, `Comparable`](#110-comparing-values-deepequal-valueequal-comparable)
+  - [1.11 The zero `Value` and `IsValid`](#111-the-zero-value-and-isvalid)
+  - [1.12 Common mistakes](#112-common-mistakes)
+  - [1.13 Practice](#113-practice)
+- [2. Laws of reflection](#2-laws-of-reflection)
+  - [2.1 First, the interface value](#21-first-the-interface-value)
+  - [2.2 Law 1: reflection goes from interface value to reflection object](#22-law-1-reflection-goes-from-interface-value-to-reflection-object)
+  - [2.3 Law 2: reflection goes from reflection object back to interface value](#23-law-2-reflection-goes-from-reflection-object-back-to-interface-value)
+  - [2.4 Law 3: to modify a reflection object, the value must be settable](#24-law-3-to-modify-a-reflection-object-the-value-must-be-settable)
+  - [2.5 Interfaces inside values](#25-interfaces-inside-values)
+  - [2.6 Nil handling, one table](#26-nil-handling-one-table)
+  - [2.7 Reflection and performance](#27-reflection-and-performance)
+  - [2.8 When to use reflection, and when not to](#28-when-to-use-reflection-and-when-not-to)
+  - [2.9 Common mistakes](#29-common-mistakes)
+  - [2.10 Practice](#210-practice)
+- [3. Reflect iterators](#3-reflect-iterators) (Go 1.23+ (`Seq`), Go 1.26+ (`Fields`, `Methods`))
+  - [3.1 The classic loops versus the iterator loops](#31-the-classic-loops-versus-the-iterator-loops)
+  - [3.2 `Type.Fields`, `Type.Methods`, `Type.Ins`, `Type.Outs` (Go 1.26+)](#32-typefields-typemethods-typeins-typeouts-go-126)
+  - [3.3 `Value.Fields` and `Value.Methods` (Go 1.26+)](#33-valuefields-and-valuemethods-go-126)
+  - [3.4 `Value.Seq` and `Value.Seq2` (Go 1.23+)](#34-valueseq-and-valueseq2-go-123)
+  - [3.5 Rewriting a reflective walker with iterators](#35-rewriting-a-reflective-walker-with-iterators)
+  - [3.6 Edge cases and mistakes](#36-edge-cases-and-mistakes)
+  - [3.7 Practice](#37-practice)
+- [4. Build a struct validator](#4-build-a-struct-validator)
+  - [4.1 Requirements](#41-requirements)
+  - [4.2 Design: parse once, check many times](#42-design-parse-once-check-many-times)
+  - [4.3 Rules are plain functions over `reflect.Value`](#43-rules-are-plain-functions-over-reflectvalue)
+  - [4.4 Walking the value](#44-walking-the-value)
+  - [4.5 The complete program](#45-the-complete-program)
+  - [4.6 Testing it](#46-testing-it)
+  - [4.7 Edge cases this validator handles, and the ones it leaves to you](#47-edge-cases-this-validator-handles-and-the-ones-it-leaves-to-you)
+  - [4.8 Practice](#48-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

@@ -10,25 +10,54 @@ Every program talks to the outside world. In Go that conversation goes through a
 
 > All examples target **Go 1.27** (the current stable release) and were run to confirm the output shown. Nothing in this topic needs a version newer than Go 1.21.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.printing-with-fmt](01.printing-with-fmt/README.md) | Printing with fmt |  | written |
-| [02.fmt-verbs](02.fmt-verbs/README.md) | fmt verbs |  | written |
-| [03.reading-input](03.reading-input/README.md) | Reading input |  | written |
-| [04.os-args](04.os-args/README.md) | os.Args |  | written |
-
 ## Contents
 
-1. [Printing with fmt](#1-printing-with-fmt)
-2. [fmt verbs](#2-fmt-verbs)
-3. [Reading input](#3-reading-input)
-4. [os.Args and command-line flags](#4-osargs-and-command-line-flags)
-5. [Quick reference](#5-quick-reference)
-6. [Common mistakes and gotchas](#6-common-mistakes-and-gotchas)
-7. [Summary](#7-summary)
-8. [Practice questions](#8-practice-questions)
+- [1. Printing with fmt](#1-printing-with-fmt)
+  - [1.1 The three families](#11-the-three-families)
+  - [1.2 Print, Println and Printf](#12-print-println-and-printf)
+  - [1.3 The spacing rules (an edge case worth knowing)](#13-the-spacing-rules-an-edge-case-worth-knowing)
+  - [1.4 Building strings with Sprint, Sprintln and Sprintf](#14-building-strings-with-sprint-sprintln-and-sprintf)
+  - [1.5 Writing anywhere with Fprint: stdout, stderr, files and buffers](#15-writing-anywhere-with-fprint-stdout-stderr-files-and-buffers)
+  - [1.6 Appending to a byte slice](#16-appending-to-a-byte-slice)
+  - [1.7 Return values: bytes written and errors](#17-return-values-bytes-written-and-errors)
+  - [1.8 Fast output with bufio.Writer](#18-fast-output-with-bufiowriter)
+  - [1.9 The built-in print and println](#19-the-built-in-print-and-println)
+  - [1.10 Printing special values](#110-printing-special-values)
+  - [1.11 Types that print themselves: String and Error methods](#111-types-that-print-themselves-string-and-error-methods)
+- [2. fmt verbs](#2-fmt-verbs)
+  - [2.1 General verbs (work with any value)](#21-general-verbs-work-with-any-value)
+  - [2.2 Booleans](#22-booleans)
+  - [2.3 Integers](#23-integers)
+  - [2.4 Floating-point and complex numbers](#24-floating-point-and-complex-numbers)
+  - [2.5 Strings and byte slices](#25-strings-and-byte-slices)
+  - [2.6 Pointers](#26-pointers)
+  - [2.7 Width, precision and flags](#27-width-precision-and-flags)
+  - [2.8 A tidy table with Printf](#28-a-tidy-table-with-printf)
+  - [2.9 Explicit argument indexes](#29-explicit-argument-indexes)
+  - [2.10 What happens when the format is wrong](#210-what-happens-when-the-format-is-wrong)
+  - [2.11 Printing errors](#211-printing-errors)
+- [3. Reading input](#3-reading-input)
+  - [3.1 fmt.Scan: read values separated by whitespace](#31-fmtscan-read-values-separated-by-whitespace)
+  - [3.2 Scan vs Scanln vs Scanf](#32-scan-vs-scanln-vs-scanf)
+  - [3.3 bufio.Scanner: the everyday way to read lines](#33-bufioscanner-the-everyday-way-to-read-lines)
+  - [3.4 Reading one answer from a user](#34-reading-one-answer-from-a-user)
+  - [3.5 Reading numbers: scan the line, then parse with strconv](#35-reading-numbers-scan-the-line-then-parse-with-strconv)
+  - [3.6 Splitting into words (or runes, or bytes)](#36-splitting-into-words-or-runes-or-bytes)
+  - [3.7 Edge case: lines longer than 64 KiB](#37-edge-case-lines-longer-than-64-kib)
+  - [3.8 bufio.Reader: ReadString and ReadLine](#38-bufioreader-readstring-and-readline)
+  - [3.9 Reading everything at once](#39-reading-everything-at-once)
+  - [3.10 Fast input for big data (competitive programming)](#310-fast-input-for-big-data-competitive-programming)
+- [4. os.Args and command-line flags](#4-osargs-and-command-line-flags)
+  - [4.1 os.Args](#41-osargs)
+  - [4.2 Checking the argument count](#42-checking-the-argument-count)
+  - [4.3 Exit codes and os.Exit](#43-exit-codes-and-osexit)
+  - [4.4 The flag package: named options](#44-the-flag-package-named-options)
+  - [4.5 Environment variables (bonus)](#45-environment-variables-bonus)
+- [5. Quick reference](#5-quick-reference)
+- [6. Common mistakes and gotchas](#6-common-mistakes-and-gotchas)
+- [7. Summary](#7-summary)
+- [8. Practice questions](#8-practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 
@@ -924,7 +953,7 @@ Your full name: Hello, Ana Lima! (8 characters)
 
 ### 3.5 Reading numbers: scan the line, then parse with strconv
 
-Read text with the scanner, then convert with `strconv.Atoi` or `strconv.ParseFloat` (see [strconv](../04.strings-runes-bytes/04.strconv/README.md)). This gives you clear error messages and lets you skip bad lines.
+Read text with the scanner, then convert with `strconv.Atoi` or `strconv.ParseFloat` (see [strconv](../04.strings-runes-bytes/README.md#4-strconv)). This gives you clear error messages and lets you skip bad lines.
 
 <!-- stdin: 10\n20\nabc\n  5 \n -->
 ```go

@@ -5,7 +5,7 @@ type SidebarItem = Awaited<ReturnType<SidebarItemsGenerator>>[number];
 
 /**
  * Labels every sidebar entry with its folder number and its README heading,
- * so `01.basics/06.control-flow/01.if-else` reads "1. if and else".
+ * so `01.basics/06.control-flow` reads "6. Control flow".
  */
 const sidebarItemsGenerator: SidebarItemsGenerator = async ({
   defaultSidebarItemsGenerator,

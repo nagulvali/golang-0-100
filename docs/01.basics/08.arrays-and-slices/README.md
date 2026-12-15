@@ -10,29 +10,58 @@ Slices are the collection you will use most in Go, and arrays are the storage un
 
 > All examples target **Go 1.27** (the current stable release) and were run to confirm the output shown. Features that need a newer Go than 1.21 are marked with their version. The `slices` package itself needs Go 1.21+.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.arrays](01.arrays/README.md) | Arrays |  | written |
-| [02.slices](02.slices/README.md) | Slices |  | written |
-| [03.append-and-growth](03.append-and-growth/README.md) | Append and growth |  | written |
-| [04.copy-and-clone](04.copy-and-clone/README.md) | Copy and clone |  | written |
-| [05.slices-package](05.slices-package/README.md) | The slices package |  | written |
-| [06.multidimensional](06.multidimensional/README.md) | Multidimensional |  | written |
-
 ## Contents
 
-1. [Arrays](#1-arrays)
-2. [Slices](#2-slices)
-3. [Append and growth](#3-append-and-growth)
-4. [Copy and clone](#4-copy-and-clone)
-5. [The slices package](#5-the-slices-package)
-6. [Multidimensional arrays and slices](#6-multidimensional-arrays-and-slices)
-7. [Quick reference](#7-quick-reference)
-8. [Common mistakes and gotchas](#8-common-mistakes-and-gotchas)
-9. [Summary](#9-summary)
-10. [Practice questions](#10-practice-questions)
+- [1. Arrays](#1-arrays)
+  - [1.1 Declaring arrays](#11-declaring-arrays)
+  - [1.2 Arrays are values](#12-arrays-are-values)
+  - [1.3 Comparing arrays and using them as map keys](#13-comparing-arrays-and-using-them-as-map-keys)
+  - [1.4 Iterating over arrays](#14-iterating-over-arrays)
+  - [1.5 When to use arrays](#15-when-to-use-arrays)
+- [2. Slices](#2-slices)
+  - [2.1 What a slice is](#21-what-a-slice-is)
+  - [2.2 Creating slices](#22-creating-slices)
+  - [2.3 nil slice vs empty slice](#23-nil-slice-vs-empty-slice)
+  - [2.4 Slicing: `s[low:high]`](#24-slicing-slowhigh)
+  - [2.5 Slices share memory](#25-slices-share-memory)
+  - [2.6 Re-slicing beyond the length (up to the capacity)](#26-re-slicing-beyond-the-length-up-to-the-capacity)
+  - [2.7 The full slice expression `s[low:high:max]`](#27-the-full-slice-expression-slowhighmax)
+  - [2.8 Slices are not comparable](#28-slices-are-not-comparable)
+  - [2.9 Converting between slices and arrays](#29-converting-between-slices-and-arrays)
+  - [2.10 Passing slices to functions](#210-passing-slices-to-functions)
+- [3. Append and growth](#3-append-and-growth)
+  - [3.1 append basics](#31-append-basics)
+  - [3.2 What happens inside append](#32-what-happens-inside-append)
+  - [3.3 How capacity grows](#33-how-capacity-grows)
+  - [3.4 Preallocating with make](#34-preallocating-with-make)
+  - [3.5 The shared backing array trap](#35-the-shared-backing-array-trap)
+  - [3.6 Removing and inserting by hand](#36-removing-and-inserting-by-hand)
+  - [3.7 Filtering in place](#37-filtering-in-place)
+  - [3.8 Memory: small slices can keep big arrays alive](#38-memory-small-slices-can-keep-big-arrays-alive)
+  - [3.9 clear (Go 1.21+)](#39-clear-go-121)
+- [4. Copy and clone](#4-copy-and-clone)
+  - [4.1 The copy built-in](#41-the-copy-built-in)
+  - [4.2 copy handles overlapping slices](#42-copy-handles-overlapping-slices)
+  - [4.3 Cloning a slice](#43-cloning-a-slice)
+  - [4.4 Shallow vs deep copies](#44-shallow-vs-deep-copies)
+- [5. The slices package](#5-the-slices-package)
+  - [5.1 Searching](#51-searching)
+  - [5.2 Sorting](#52-sorting)
+  - [5.3 Comparing](#53-comparing)
+  - [5.4 Inserting, deleting and replacing](#54-inserting-deleting-and-replacing)
+  - [5.5 Building slices](#55-building-slices)
+  - [5.6 Iterators (Go 1.23+)](#56-iterators-go-123)
+- [6. Multidimensional arrays and slices](#6-multidimensional-arrays-and-slices)
+  - [6.1 Arrays of arrays](#61-arrays-of-arrays)
+  - [6.2 Slices of slices](#62-slices-of-slices)
+  - [6.3 One allocation for the whole grid](#63-one-allocation-for-the-whole-grid)
+  - [6.4 Iterating a grid: neighbours and bounds checks](#64-iterating-a-grid-neighbours-and-bounds-checks)
+  - [6.5 Arrays vs slices for grids](#65-arrays-vs-slices-for-grids)
+- [7. Quick reference](#7-quick-reference)
+- [8. Common mistakes and gotchas](#8-common-mistakes-and-gotchas)
+- [9. Summary](#9-summary)
+- [10. Practice questions](#10-practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 

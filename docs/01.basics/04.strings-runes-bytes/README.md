@@ -10,59 +10,51 @@ How Go represents text: strings, UTF-8, runes and bytes.
 
 After this topic you know exactly what `len("héllo")` returns and why, can loop over text correctly, convert between `string`, `[]byte` and `[]rune`, use the `strings` and `strconv` packages fluently, and avoid the classic Unicode bugs.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.strings-and-utf8](01.strings-and-utf8/README.md) | Strings and UTF-8 |  | ready |
-| [02.runes-and-bytes](02.runes-and-bytes/README.md) | Runes and bytes |  | ready |
-| [03.strings-package](03.strings-package/README.md) | The strings package |  | ready |
-| [04.strconv](04.strconv/README.md) | strconv |  | ready |
-
 ## Contents
 
-1. [Strings and UTF-8](#1-strings-and-utf-8)
-   - [A string is a read-only slice of bytes](#11-a-string-is-a-read-only-slice-of-bytes)
-   - [String literals](#12-string-literals)
-   - [How UTF-8 works](#13-how-utf-8-works)
-   - [len, indexing and slicing work on bytes](#14-len-indexing-and-slicing-work-on-bytes)
-   - [Looping over a string](#15-looping-over-a-string)
-   - [Invalid UTF-8](#16-invalid-utf-8)
-   - [Comparing and concatenating](#17-comparing-and-concatenating)
-   - [Strings share memory](#18-strings-share-memory)
-   - [What a rune is not: characters and normalisation](#19-what-a-rune-is-not-characters-and-normalisation)
-2. [Runes and bytes](#2-runes-and-bytes)
-   - [byte and rune](#21-byte-and-rune)
-   - [Rune literals and escapes](#22-rune-literals-and-escapes)
-   - [Converting between string, []byte and []rune](#23-converting-between-string-byte-and-rune)
-   - [The unicode/utf8 package](#24-the-unicodeutf8-package)
-   - [The unicode package](#25-the-unicode-package)
-   - [Modifying text](#26-modifying-text)
-   - [Printing bytes and runes](#27-printing-bytes-and-runes)
-   - [The bytes package](#28-the-bytes-package)
-3. [The strings package](#3-the-strings-package)
-   - [Searching](#31-searching)
-   - [Splitting and joining](#32-splitting-and-joining)
-   - [Cutting](#33-cutting)
-   - [Trimming](#34-trimming)
-   - [Changing case and comparing](#35-changing-case-and-comparing)
-   - [Replacing and mapping](#36-replacing-and-mapping)
-   - [Building strings efficiently](#37-building-strings-efficiently)
-   - [Iterators](#38-iterators)
-   - [strings.Reader](#39-stringsreader)
-   - [strings package cheat sheet](#310-strings-package-cheat-sheet)
-4. [strconv](#4-strconv)
-   - [Itoa and Atoi](#41-itoa-and-atoi)
-   - [ParseInt and ParseUint](#42-parseint-and-parseuint)
-   - [ParseFloat and ParseBool](#43-parsefloat-and-parsebool)
-   - [Handling errors](#44-handling-errors)
-   - [Formatting numbers](#45-formatting-numbers)
-   - [Quoting](#46-quoting)
-   - [Append functions](#47-append-functions)
-   - [strconv or fmt?](#48-strconv-or-fmt)
-5. [Common mistakes](#5-common-mistakes)
-6. [Summary](#6-summary)
-7. [Practice](#7-practice)
+- [1. Strings and UTF-8](#1-strings-and-utf-8)
+  - [1.1 A string is a read-only slice of bytes](#11-a-string-is-a-read-only-slice-of-bytes)
+  - [1.2 String literals](#12-string-literals)
+  - [1.3 How UTF-8 works](#13-how-utf-8-works)
+  - [1.4 len, indexing and slicing work on bytes](#14-len-indexing-and-slicing-work-on-bytes)
+  - [1.5 Looping over a string](#15-looping-over-a-string)
+  - [1.6 Invalid UTF-8](#16-invalid-utf-8)
+  - [1.7 Comparing and concatenating](#17-comparing-and-concatenating)
+  - [1.8 Strings share memory](#18-strings-share-memory)
+  - [1.9 What a rune is not: characters and normalisation](#19-what-a-rune-is-not-characters-and-normalisation)
+- [2. Runes and bytes](#2-runes-and-bytes)
+  - [2.1 byte and rune](#21-byte-and-rune)
+  - [2.2 Rune literals and escapes](#22-rune-literals-and-escapes)
+  - [2.3 Converting between string, \[\]byte and \[\]rune](#23-converting-between-string-byte-and-rune)
+  - [2.4 The unicode/utf8 package](#24-the-unicodeutf8-package)
+  - [2.5 The unicode package](#25-the-unicode-package)
+  - [2.6 Modifying text](#26-modifying-text)
+  - [2.7 Printing bytes and runes](#27-printing-bytes-and-runes)
+  - [2.8 The bytes package](#28-the-bytes-package)
+- [3. The strings package](#3-the-strings-package)
+  - [3.1 Searching](#31-searching)
+  - [3.2 Splitting and joining](#32-splitting-and-joining)
+  - [3.3 Cutting](#33-cutting)
+  - [3.4 Trimming](#34-trimming)
+  - [3.5 Changing case and comparing](#35-changing-case-and-comparing)
+  - [3.6 Replacing and mapping](#36-replacing-and-mapping)
+  - [3.7 Building strings efficiently](#37-building-strings-efficiently)
+  - [3.8 Iterators](#38-iterators)
+  - [3.9 strings.Reader](#39-stringsreader)
+  - [3.10 strings package cheat sheet](#310-strings-package-cheat-sheet)
+- [4. strconv](#4-strconv)
+  - [4.1 Itoa and Atoi](#41-itoa-and-atoi)
+  - [4.2 ParseInt and ParseUint](#42-parseint-and-parseuint)
+  - [4.3 ParseFloat and ParseBool](#43-parsefloat-and-parsebool)
+  - [4.4 Handling errors](#44-handling-errors)
+  - [4.5 Formatting numbers](#45-formatting-numbers)
+  - [4.6 Quoting](#46-quoting)
+  - [4.7 Append functions](#47-append-functions)
+  - [4.8 strconv or fmt?](#48-strconv-or-fmt)
+- [5. Common mistakes](#5-common-mistakes)
+- [6. Summary](#6-summary)
+- [7. Practice](#7-practice)
+- [Further reading](#further-reading)
 
 > Every complete program in this file was compiled and run with Go 1.27. Where you see **Output**, that is exactly what the program prints.
 
@@ -1584,6 +1576,16 @@ string(rune(n))               // NOT digits: a character
 7. Build a CSV line from `[]int{1, 2, 3, 4}` three ways: `+=`, `strings.Builder`, and `strconv.AppendInt`. Which one allocates least?
 8. Count how many words in a text start with an upper-case letter in any script, using `strings.FieldsSeq` and `unicode.IsUpper`.
 9. Why is `"é" == "e\u0301"` false? What would you use to make them compare equal?
+
+## Further reading
+
+- [Strings, bytes, runes and characters in Go](https://go.dev/blog/strings)
+- [Go spec: String literals](https://go.dev/ref/spec#String_literals)
+- [package unicode/utf8](https://pkg.go.dev/unicode/utf8)
+- [package unicode](https://pkg.go.dev/unicode)
+- [package bytes](https://pkg.go.dev/bytes)
+- [package strings](https://pkg.go.dev/strings)
+- [package strconv](https://pkg.go.dev/strconv)
 
 ---
 

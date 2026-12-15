@@ -8,19 +8,94 @@
 
 Type parameters, constraints, inference, generic types and generic methods.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Requires | Section in this README | Status |
-| --- | --- | --- | --- | --- |
-| [01.why-generics](01.why-generics/README.md) | Why generics | Go 1.18+ | [1. Why generics](#1-why-generics) | ready |
-| [02.type-parameters](02.type-parameters/README.md) | Type parameters | Go 1.18+ | [2. Type parameters](#2-type-parameters) | ready |
-| [03.constraints-and-tilde](03.constraints-and-tilde/README.md) | Constraints and tilde | Go 1.18+ | [3. Constraints and tilde](#3-constraints-and-tilde) | ready |
-| [04.type-inference](04.type-inference/README.md) | Type inference | Go 1.18+ (better in 1.21) | [4. Type inference](#4-type-inference) | ready |
-| [05.generic-types](05.generic-types/README.md) | Generic types | Go 1.18+ | [5. Generic types](#5-generic-types) | ready |
-| [06.generic-methods](06.generic-methods/README.md) | Generic methods | Go 1.27+ | [6. Generic methods](#6-generic-methods) | ready |
-| [07.self-referential-constraints](07.self-referential-constraints/README.md) | Self-referential constraints | Go 1.26+ | [7. Self-referential constraints](#7-self-referential-constraints) | ready |
-| [08.generic-type-aliases](08.generic-type-aliases/README.md) | Generic type aliases | Go 1.24+ | [8. Generic type aliases](#8-generic-type-aliases) | ready |
-| [09.when-not-to-use-generics](09.when-not-to-use-generics/README.md) | When not to use generics | | [9. When not to use generics](#9-when-not-to-use-generics) | ready |
+- [Quick reference](#quick-reference)
+- [1. Why generics](#1-why-generics) (Go 1.18+)
+  - [1.1 The problem: the same code for every type](#11-the-problem-the-same-code-for-every-type)
+  - [1.2 The solution: type parameters](#12-the-solution-type-parameters)
+  - [1.3 What generics are good for](#13-what-generics-are-good-for)
+  - [1.4 What generics are not](#14-what-generics-are-not)
+  - [1.5 A short history](#15-a-short-history)
+  - [1.6 Practice](#16-practice)
+- [2. Type parameters](#2-type-parameters) (Go 1.18+)
+  - [2.1 Syntax](#21-syntax)
+  - [2.2 Instantiation](#22-instantiation)
+  - [2.3 You can only do what the constraint allows](#23-you-can-only-do-what-the-constraint-allows)
+  - [2.4 The zero value of `T`](#24-the-zero-value-of-t)
+  - [2.5 Type switches and assertions on `T`](#25-type-switches-and-assertions-on-t)
+  - [2.6 Where type parameters are allowed, and where they are not](#26-where-type-parameters-are-allowed-and-where-they-are-not)
+  - [2.7 Naming type parameters](#27-naming-type-parameters)
+  - [2.8 Edge cases](#28-edge-cases)
+  - [2.9 Common mistakes](#29-common-mistakes)
+  - [2.10 Practice](#210-practice)
+- [3. Constraints and tilde](#3-constraints-and-tilde) (Go 1.18+)
+  - [3.1 A constraint is an interface](#31-a-constraint-is-an-interface)
+  - [3.2 Unions](#32-unions)
+  - [3.3 Tilde: `~T` means "underlying type T"](#33-tilde-t-means-underlying-type-t)
+  - [3.4 Methods and types together](#34-methods-and-types-together)
+  - [3.5 Ready-made constraints](#35-ready-made-constraints)
+  - [3.6 `comparable` in depth](#36-comparable-in-depth)
+  - [3.7 Inline constraints and slice constraints](#37-inline-constraints-and-slice-constraints)
+  - [3.8 Rules and restrictions for union terms](#38-rules-and-restrictions-for-union-terms)
+  - [3.9 Which operations are allowed?](#39-which-operations-are-allowed)
+  - [3.10 The pointer-method constraint pattern](#310-the-pointer-method-constraint-pattern)
+  - [3.11 Common mistakes](#311-common-mistakes)
+  - [3.12 Practice](#312-practice)
+- [4. Type inference](#4-type-inference) (Go 1.18+, better in 1.21)
+  - [4.1 What it is](#41-what-it-is)
+  - [4.2 Inference from function arguments](#42-inference-from-function-arguments)
+  - [4.3 Constraint type inference](#43-constraint-type-inference)
+  - [4.4 Untyped constants](#44-untyped-constants)
+  - [4.5 Inference from assignment (Go 1.21+)](#45-inference-from-assignment-go-121)
+  - [4.6 Partial explicit type arguments](#46-partial-explicit-type-arguments)
+  - [4.7 When inference fails](#47-when-inference-fails)
+  - [4.8 Common mistakes](#48-common-mistakes)
+  - [4.9 Practice](#49-practice)
+- [5. Generic types](#5-generic-types) (Go 1.18+)
+  - [5.1 Declaring a generic type](#51-declaring-a-generic-type)
+  - [5.2 Methods on generic types](#52-methods-on-generic-types)
+  - [5.3 Instantiating a generic type](#53-instantiating-a-generic-type)
+  - [5.4 A generic set with methods](#54-a-generic-set-with-methods)
+  - [5.5 Recursive generic types](#55-recursive-generic-types)
+  - [5.6 Generic interfaces](#56-generic-interfaces)
+  - [5.7 Restrictions on generic types](#57-restrictions-on-generic-types)
+  - [5.8 Practice](#58-practice)
+- [6. Generic methods](#6-generic-methods) (Go 1.27+)
+  - [6.1 The problem before Go 1.27](#61-the-problem-before-go-127)
+  - [6.2 Syntax](#62-syntax)
+  - [6.3 On non-generic types, pointer receivers and explicit instantiation](#63-on-non-generic-types-pointer-receivers-and-explicit-instantiation)
+  - [6.4 Method values and method expressions](#64-method-values-and-method-expressions)
+  - [6.5 The big rule: generic methods do not take part in interfaces](#65-the-big-rule-generic-methods-do-not-take-part-in-interfaces)
+  - [6.6 Combining with embedding](#66-combining-with-embedding)
+  - [6.7 When to use generic methods](#67-when-to-use-generic-methods)
+  - [6.8 Common mistakes](#68-common-mistakes)
+  - [6.9 Practice](#69-practice)
+- [7. Self-referential constraints](#7-self-referential-constraints) (Go 1.26+)
+  - [7.1 The problem: "a T that can be compared with another T"](#71-the-problem-a-t-that-can-be-compared-with-another-t)
+  - [7.2 The pattern: pass `T` to its own constraint](#72-the-pattern-pass-t-to-its-own-constraint)
+  - [7.3 What Go 1.26 adds](#73-what-go-126-adds)
+  - [7.4 A richer example: graph nodes](#74-a-richer-example-graph-nodes)
+  - [7.5 Edge cases](#75-edge-cases)
+  - [7.6 Practice](#76-practice)
+- [8. Generic type aliases](#8-generic-type-aliases) (Go 1.24+)
+  - [8.1 Aliases recap](#81-aliases-recap)
+  - [8.2 Aliases with type parameters](#82-aliases-with-type-parameters)
+  - [8.3 Why: moving types between packages](#83-why-moving-types-between-packages)
+  - [8.4 Rules and edge cases](#84-rules-and-edge-cases)
+  - [8.5 Alias vs definition](#85-alias-vs-definition)
+  - [8.6 Practice](#86-practice)
+- [9. When not to use generics](#9-when-not-to-use-generics)
+  - [9.1 When an interface is enough](#91-when-an-interface-is-enough)
+  - [9.2 When the implementation differs per type](#92-when-the-implementation-differs-per-type)
+  - [9.3 When there is only one type](#93-when-there-is-only-one-type)
+  - [9.4 When reflection-style behaviour is needed](#94-when-reflection-style-behaviour-is-needed)
+  - [9.5 Performance: it depends](#95-performance-it-depends)
+  - [9.6 Readability checklist](#96-readability-checklist)
+  - [9.7 Good and bad examples side by side](#97-good-and-bad-examples-side-by-side)
+  - [9.8 Practice](#98-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

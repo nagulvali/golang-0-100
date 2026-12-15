@@ -8,14 +8,6 @@
 
 Methods, value vs pointer receivers, method values and expressions. After this topic you can attach behaviour to your own types, pick the right receiver kind every time, explain method sets, and pass methods around as ordinary function values.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.methods](01.methods/README.md) | Methods | 11.structs | done |
-| [02.value-vs-pointer-receivers](02.value-vs-pointer-receivers/README.md) | Value vs pointer receivers | 01.methods | done |
-| [03.method-values-and-expressions](03.method-values-and-expressions/README.md) | Method values and expressions | 02.value-vs-pointer-receivers | done |
-
 ## Contents
 
 - [1. Methods](#1-methods)
@@ -45,6 +37,7 @@ Methods, value vs pointer receivers, method values and expressions. After this t
 - [Edge cases and gotchas](#edge-cases-and-gotchas)
 - [Summary](#summary)
 - [Practice questions](#practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 

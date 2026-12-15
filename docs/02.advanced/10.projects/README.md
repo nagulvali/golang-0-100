@@ -8,13 +8,49 @@
 
 Projects that combine concurrency, generics and the standard library.
 
-## Lessons
+## Contents
 
-| Folder | Project | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.concurrent-web-crawler](01.concurrent-web-crawler/README.md) | Concurrent web crawler | [Project 1: Concurrent web crawler](#project-1-concurrent-web-crawler) | ready |
-| [02.file-sync-tool](02.file-sync-tool/README.md) | File sync tool | [Project 2: File sync tool](#project-2-file-sync-tool) | ready |
-| [03.generic-collections-library](03.generic-collections-library/README.md) | Generic collections library | [Project 3: Generic collections library](#project-3-generic-collections-library) | ready |
+- [How to work through a project](#how-to-work-through-a-project)
+- [Project 1: Concurrent web crawler](#project-1-concurrent-web-crawler)
+  - [Spec](#spec)
+  - [What you will practise](#what-you-will-practise)
+  - [Milestone 1: set up the module](#milestone-1-set-up-the-module)
+  - [Milestone 2: finding links in a page](#milestone-2-finding-links-in-a-page)
+  - [Milestone 3: fetching a page behind an interface](#milestone-3-fetching-a-page-behind-an-interface)
+  - [Milestone 4: a rate limiter](#milestone-4-a-rate-limiter)
+  - [Milestone 5: the concurrent crawl](#milestone-5-the-concurrent-crawl)
+  - [Milestone 6: testing the concurrent part](#milestone-6-testing-the-concurrent-part)
+  - [Milestone 7: the command](#milestone-7-the-command)
+  - [Milestone 8: try it on a safe site](#milestone-8-try-it-on-a-safe-site)
+  - [Edge cases handled](#edge-cases-handled)
+  - [Stretch goals](#stretch-goals)
+- [Project 2: File sync tool](#project-2-file-sync-tool)
+  - [Spec](#spec-1)
+  - [What you will practise](#what-you-will-practise-1)
+  - [Milestone 1: set up the module](#milestone-1-set-up-the-module-1)
+  - [Milestone 2: scanning a folder](#milestone-2-scanning-a-folder)
+  - [Milestone 3: planning, a pure function](#milestone-3-planning-a-pure-function)
+  - [Milestone 4: applying the plan](#milestone-4-applying-the-plan)
+  - [Milestone 5: once and forever](#milestone-5-once-and-forever)
+  - [Milestone 6: tests with real folders](#milestone-6-tests-with-real-folders)
+  - [Milestone 7: the command](#milestone-7-the-command-1)
+  - [Milestone 8: try it](#milestone-8-try-it)
+  - [Edge cases handled](#edge-cases-handled-1)
+  - [Stretch goals](#stretch-goals-1)
+- [Project 3: Generic collections library](#project-3-generic-collections-library)
+  - [Spec](#spec-2)
+  - [What you will practise](#what-you-will-practise-2)
+  - [Milestone 1: set up the module](#milestone-1-set-up-the-module-2)
+  - [Milestone 2: `Set`](#milestone-2-set)
+  - [Milestone 3: generic methods, old and new](#milestone-3-generic-methods-old-and-new)
+  - [Milestone 4: `omap.Map`, an insertion-ordered map](#milestone-4-omapmap-an-insertion-ordered-map)
+  - [Milestone 5: `queue.Queue`, a ring buffer](#milestone-5-queuequeue-a-ring-buffer)
+  - [Milestone 6: run every kind of test](#milestone-6-run-every-kind-of-test)
+  - [Milestone 7: publish and use it](#milestone-7-publish-and-use-it)
+  - [Edge cases handled](#edge-cases-handled-2)
+  - [Stretch goals](#stretch-goals-2)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## How to work through a project
 
@@ -91,12 +127,12 @@ crawl [flags] URL
 | Skill | Where | Topic |
 | --- | --- | --- |
 | goroutines, unbuffered channels, `select` | coordinator and workers in `Crawl` | [05.concurrency](../05.concurrency/README.md) |
-| the **nil channel** trick to switch a `select` case off | `var send chan<- job` | [05.concurrency › nil channels](../05.concurrency/08.nil-channels/README.md) |
-| `sync.WaitGroup.Go` (Go 1.25) | starting workers | [05.concurrency › WaitGroup](../05.concurrency/03.waitgroup-and-wg-go/README.md) |
-| `context` for timeouts and cancellation | `Crawl`, `Fetch`, `Limiter.Wait`, `signal.NotifyContext` | [05.concurrency › context](../05.concurrency/13.context/README.md) |
-| worker pool | `worker` | [06.concurrency-patterns › worker pools](../06.concurrency-patterns/03.worker-pools/README.md) |
-| rate limiting | `Limiter` | [06.concurrency-patterns › rate limiting](../06.concurrency-patterns/05.rate-limiting/README.md) |
-| interfaces for testability | `Fetcher`, `fakeFetcher` | [04.interfaces-in-depth › interface design](../04.interfaces-in-depth/03.interface-design/README.md) |
+| the **nil channel** trick to switch a `select` case off | `var send chan<- job` | [05.concurrency › nil channels](../05.concurrency/README.md#8-nil-channels) |
+| `sync.WaitGroup.Go` (Go 1.25) | starting workers | [05.concurrency › WaitGroup](../05.concurrency/README.md#3-waitgroup-and-wggo) |
+| `context` for timeouts and cancellation | `Crawl`, `Fetch`, `Limiter.Wait`, `signal.NotifyContext` | [05.concurrency › context](../05.concurrency/README.md#13-context) |
+| worker pool | `worker` | [06.concurrency-patterns › worker pools](../06.concurrency-patterns/README.md#3-worker-pools) |
+| rate limiting | `Limiter` | [06.concurrency-patterns › rate limiting](../06.concurrency-patterns/README.md#5-rate-limiting) |
+| interfaces for testability | `Fetcher`, `fakeFetcher` | [04.interfaces-in-depth › interface design](../04.interfaces-in-depth/README.md#3-interface-design) |
 | range-over-func iterators | `doc.Descendants()` from `golang.org/x/net/html` | [02.iterators](../02.iterators/README.md) |
 | `net/http`, `net/url`, `mime` | `HTTPFetcher`, `Normalize` | [09.standard-library](../09.standard-library/README.md) |
 | a third-party module | `golang.org/x/net/html` | [08.modules-in-depth](../08.modules-in-depth/README.md) |
@@ -1404,15 +1440,15 @@ filesync [flags] SRC DST
 
 | Skill | Where | Topic |
 | --- | --- | --- |
-| `io/fs`, `fs.WalkDir`, `fstest.MapFS` | `Scan`, `scan_test.go` | [09.standard-library › paths and io/fs](../09.standard-library/07.paths-and-io-fs/README.md) |
-| `os.Root`: file access that cannot escape a folder | `Apply`, `SyncOnce` | [09.standard-library › files, os and os.Root](../09.standard-library/06.files-os-and-os-root/README.md) |
+| `io/fs`, `fs.WalkDir`, `fstest.MapFS` | `Scan`, `scan_test.go` | [09.standard-library › paths and io/fs](../09.standard-library/README.md#7-paths-and-iofs) |
+| `os.Root`: file access that cannot escape a folder | `Apply`, `SyncOnce` | [09.standard-library › files, os and os.Root](../09.standard-library/README.md#6-files-os-and-osroot) |
 | pure functions for the decisions, I/O at the edges | `Plan` vs `Apply` | |
-| bounded concurrency with a semaphore channel and `wg.Go` | `Apply` | [06.concurrency-patterns › semaphores](../06.concurrency-patterns/04.semaphores/README.md) |
-| collecting many errors with `errors.Join` | `Apply` | [03.advanced-errors › errors.Join](../03.advanced-errors/02.errors-join/README.md) |
-| atomic file replacement (temp file + rename) | `copyFile` | [09.standard-library › files](../09.standard-library/06.files-os-and-os-root/README.md) |
-| a cancellable `io.Reader` wrapper | `ctxReader` | [09.standard-library › io fundamentals](../09.standard-library/05.io-fundamentals/README.md) |
-| `time.Ticker`, `context`, graceful shutdown | `Watch` | [06.concurrency-patterns › graceful shutdown](../06.concurrency-patterns/07.graceful-shutdown/README.md) |
-| `sync/atomic` counters | `Apply` | [05.concurrency › atomics](../05.concurrency/12.atomics/README.md) |
+| bounded concurrency with a semaphore channel and `wg.Go` | `Apply` | [06.concurrency-patterns › semaphores](../06.concurrency-patterns/README.md#4-semaphores) |
+| collecting many errors with `errors.Join` | `Apply` | [03.advanced-errors › errors.Join](../03.advanced-errors/README.md#2-errorsjoin) |
+| atomic file replacement (temp file + rename) | `copyFile` | [09.standard-library › files](../09.standard-library/README.md#6-files-os-and-osroot) |
+| a cancellable `io.Reader` wrapper | `ctxReader` | [09.standard-library › io fundamentals](../09.standard-library/README.md#5-io-fundamentals) |
+| `time.Ticker`, `context`, graceful shutdown | `Watch` | [06.concurrency-patterns › graceful shutdown](../06.concurrency-patterns/README.md#7-graceful-shutdown) |
+| `sync/atomic` counters | `Apply` | [05.concurrency › atomics](../05.concurrency/README.md#12-atomics) |
 | table tests, `t.TempDir`, polling for an async result | `*_test.go` | [07.advanced-testing](../07.advanced-testing/README.md) |
 
 ### Milestone 1: set up the module
@@ -2694,11 +2730,11 @@ A small **library** module with three generic data structures, documented, teste
 | Skill | Where | Topic |
 | --- | --- | --- |
 | type parameters, `comparable`, `any`, `cmp.Ordered` | all three packages | [01.generics](../01.generics/README.md) |
-| generic types with methods; making zero values useful | `Set`, `Map`, `Queue` | [01.generics › generic types](../01.generics/05.generic-types/README.md) |
-| **generic methods** (Go 1.27) vs generic functions | `Set.Map` vs `MapOf` | [01.generics › generic methods](../01.generics/06.generic-methods/README.md) |
+| generic types with methods; making zero values useful | `Set`, `Map`, `Queue` | [01.generics › generic types](../01.generics/README.md#5-generic-types) |
+| **generic methods** (Go 1.27) vs generic functions | `Set.Map` vs `MapOf` | [01.generics › generic methods](../01.generics/README.md#6-generic-methods) |
 | `iter.Seq`, `iter.Seq2`, early `break`, mutation during iteration | `All`, `Keys`, `Backward`, `Drain` | [02.iterators](../02.iterators/README.md) |
-| `slices`, `maps`, `cmp` | `Sorted`, `Clone`, `String` | [09.standard-library › sorting and cmp](../09.standard-library/10.sorting-and-cmp/README.md) |
-| linked lists and ring buffers | `omap`, `queue` | [09.standard-library › container/list and ring](../09.standard-library/21.container-heap-list-ring/README.md) |
+| `slices`, `maps`, `cmp` | `Sorted`, `Clone`, `String` | [09.standard-library › sorting and cmp](../09.standard-library/README.md#10-sorting-and-cmp) |
+| linked lists and ring buffers | `omap`, `queue` | [09.standard-library › container/list and ring](../09.standard-library/README.md#21-containerheap-list-and-ring) |
 | examples as tests, fuzzing, benchmarks with `b.Loop` | `*_test.go` | [07.advanced-testing](../07.advanced-testing/README.md) |
 | build constraints that raise the language version of one file | `map_go127.go` | [08.modules-in-depth › build constraints](../08.modules-in-depth/README.md#86-go1n-constraints-change-the-language-version-of-a-file) |
 | publishing and consuming a module | Milestone 7 | [08.modules-in-depth › publishing](../08.modules-in-depth/README.md#11-publishing-a-module) |

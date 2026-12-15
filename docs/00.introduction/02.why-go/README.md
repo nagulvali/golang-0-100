@@ -8,13 +8,45 @@
 
 Know where Go came from, which problems it was designed to solve, what it deliberately left out, where it is used today, and how it compares with the languages you may already know. By the end you can explain in two minutes why a team would choose Go, and when it would not.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.history-and-design-goals](01.history-and-design-goals/README.md) | History and design goals | [1. History and design goals](#1-history-and-design-goals) | ready |
-| [02.where-go-is-used](02.where-go-is-used/README.md) | Where Go is used | [2. Where Go is used](#2-where-go-is-used) | ready |
-| [03.go-vs-other-languages](03.go-vs-other-languages/README.md) | Go vs other languages | [3. Go vs other languages](#3-go-vs-other-languages) | ready |
+- [Quick reference](#quick-reference)
+- [1. History and design goals](#1-history-and-design-goals)
+  - [1.1 The problem Go was created to solve](#11-the-problem-go-was-created-to-solve)
+  - [1.2 The people](#12-the-people)
+  - [1.3 Where Go's ideas came from](#13-where-gos-ideas-came-from)
+  - [1.4 Timeline](#14-timeline)
+  - [1.5 The design goals, one by one](#15-the-design-goals-one-by-one)
+  - [1.6 What Go deliberately left out](#16-what-go-deliberately-left-out)
+  - [1.7 The Go 1 compatibility promise](#17-the-go-1-compatibility-promise)
+  - [1.8 Go's philosophy in a few proverbs](#18-gos-philosophy-in-a-few-proverbs)
+  - [1.9 Common mistakes and myths](#19-common-mistakes-and-myths)
+  - [1.10 Practice](#110-practice)
+- [2. Where Go is used](#2-where-go-is-used)
+  - [2.1 The short answer](#21-the-short-answer)
+  - [2.2 Cloud and infrastructure: Go's home](#22-cloud-and-infrastructure-gos-home)
+  - [2.3 Databases and storage](#23-databases-and-storage)
+  - [2.4 Back-end services and APIs](#24-back-end-services-and-apis)
+  - [2.5 Command-line tools](#25-command-line-tools)
+  - [2.6 Networking and security](#26-networking-and-security)
+  - [2.7 Other places you will find Go](#27-other-places-you-will-find-go)
+  - [2.8 Where Go is not the best choice](#28-where-go-is-not-the-best-choice)
+  - [2.9 Go in the job market](#29-go-in-the-job-market)
+  - [2.10 Common mistakes](#210-common-mistakes)
+  - [2.11 Practice](#211-practice)
+- [3. Go vs other languages](#3-go-vs-other-languages)
+  - [3.1 How to read this comparison](#31-how-to-read-this-comparison)
+  - [3.2 The big table](#32-the-big-table)
+  - [3.3 Go vs Python](#33-go-vs-python)
+  - [3.4 Go vs JavaScript / TypeScript (Node.js)](#34-go-vs-javascript--typescript-nodejs)
+  - [3.5 Go vs Java and C#](#35-go-vs-java-and-c)
+  - [3.6 Go vs C and C++](#36-go-vs-c-and-c)
+  - [3.7 Go vs Rust](#37-go-vs-rust)
+  - [3.8 What Go costs you (honest trade-offs)](#38-what-go-costs-you-honest-trade-offs)
+  - [3.9 Common mistakes when coming from another language](#39-common-mistakes-when-coming-from-another-language)
+  - [3.10 Practice](#310-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

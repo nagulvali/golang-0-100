@@ -8,14 +8,59 @@
 
 Creating packages, internal packages, go.mod and third-party modules.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.creating-packages](01.creating-packages/README.md) | Creating packages | [1. Creating packages](#1-creating-packages) | ready |
-| [02.internal-packages](02.internal-packages/README.md) | Internal packages | [2. Internal packages](#2-internal-packages) | ready |
-| [03.go-mod-and-go-sum](03.go-mod-and-go-sum/README.md) | go.mod and go.sum | [3. go.mod and go.sum](#3-gomod-and-gosum) | ready |
-| [04.using-third-party-modules](04.using-third-party-modules/README.md) | Using third-party modules | [4. Using third-party modules](#4-using-third-party-modules) | ready |
+- [The big picture in one table](#the-big-picture-in-one-table)
+- [1. Creating packages](#1-creating-packages)
+  - [1.1 Rules of a package](#11-rules-of-a-package)
+  - [1.2 Exported vs unexported](#12-exported-vs-unexported)
+  - [1.3 A complete multi-package project](#13-a-complete-multi-package-project)
+  - [1.4 Using something unexported from outside](#14-using-something-unexported-from-outside)
+  - [1.5 Documentation comments](#15-documentation-comments)
+  - [1.6 Import forms](#16-import-forms)
+  - [1.7 Import cycles are forbidden](#17-import-cycles-are-forbidden)
+  - [1.8 Package initialisation order](#18-package-initialisation-order)
+  - [1.9 Naming packages well](#19-naming-packages-well)
+  - [1.10 Where code goes: a common layout](#110-where-code-goes-a-common-layout)
+  - [1.11 Build constraints (file-level conditions)](#111-build-constraints-file-level-conditions)
+  - [1.12 Common mistakes](#112-common-mistakes)
+  - [1.13 Practice](#113-practice)
+- [2. Internal packages](#2-internal-packages)
+  - [2.1 The rule](#21-the-rule)
+  - [2.2 What happens when you break it](#22-what-happens-when-you-break-it)
+  - [2.3 Why use `internal`](#23-why-use-internal)
+  - [2.4 Typical layouts](#24-typical-layouts)
+  - [2.5 Edge cases](#25-edge-cases)
+  - [2.6 Practice](#26-practice)
+- [3. go.mod and go.sum](#3-gomod-and-gosum)
+  - [3.1 Creating a module](#31-creating-a-module)
+  - [3.2 Anatomy of `go.mod`](#32-anatomy-of-gomod)
+  - [3.3 `go mod tidy`](#33-go-mod-tidy)
+  - [3.4 `go.sum`](#34-gosum)
+  - [3.5 Where modules come from](#35-where-modules-come-from)
+  - [3.6 How versions are chosen: Minimal Version Selection](#36-how-versions-are-chosen-minimal-version-selection)
+  - [3.7 Inspecting the module graph](#37-inspecting-the-module-graph)
+  - [3.8 Semantic versions and pseudo-versions](#38-semantic-versions-and-pseudo-versions)
+  - [3.9 `replace`: using a local copy or a fork](#39-replace-using-a-local-copy-or-a-fork)
+  - [3.10 Workspaces: `go.work` (Go 1.18+)](#310-workspaces-gowork-go-118)
+  - [3.11 Tool dependencies (Go 1.24+)](#311-tool-dependencies-go-124)
+  - [3.12 Vendoring](#312-vendoring)
+  - [3.13 Common mistakes](#313-common-mistakes)
+  - [3.14 Practice](#314-practice)
+- [4. Using third-party modules](#4-using-third-party-modules)
+  - [4.1 Finding a package](#41-finding-a-package)
+  - [4.2 Adding a dependency](#42-adding-a-dependency)
+  - [4.3 Choosing versions with `go get`](#43-choosing-versions-with-go-get)
+  - [4.4 Checking for updates](#44-checking-for-updates)
+  - [4.5 Installing command-line tools: `go install`](#45-installing-command-line-tools-go-install)
+  - [4.6 Major versions v2 and above](#46-major-versions-v2-and-above)
+  - [4.7 Private modules](#47-private-modules)
+  - [4.8 Keeping dependencies safe](#48-keeping-dependencies-safe)
+  - [4.9 Removing a dependency](#49-removing-a-dependency)
+  - [4.10 Common mistakes](#410-common-mistakes)
+  - [4.11 Practice](#411-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## The big picture in one table
 

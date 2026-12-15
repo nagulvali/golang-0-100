@@ -6,6 +6,11 @@
 
 Redis, caching strategies and MongoDB.
 
+## Contents
+
+- [Lessons](#lessons)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
+
 ## Lessons
 
 | Folder | Lesson | Requires | Status |

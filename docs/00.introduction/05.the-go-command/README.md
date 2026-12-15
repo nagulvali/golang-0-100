@@ -8,13 +8,38 @@
 
 Know the `go` command well enough to use it without thinking: build, run and install programs from your own code or straight from the internet, keep code formatted, catch bugs with `go vet`, modernise old code with `go fix`, read documentation with `go doc`, inspect and change settings with `go env`, and understand the build and test caches that make Go builds fast.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.build-run-install](01.build-run-install/README.md) | go build, go run and go install | [1. go build, go run and go install](#1-go-build-go-run-and-go-install) | ready |
-| [02.fmt-vet-doc](02.fmt-vet-doc/README.md) | go fmt, go vet and go doc | [2. go fmt, go vet and go doc](#2-go-fmt-go-vet-and-go-doc) | ready |
-| [03.go-env-and-build-cache](03.go-env-and-build-cache/README.md) | go env and the build cache | [3. go env and the build cache](#3-go-env-and-the-build-cache) | ready |
+- [Quick reference](#quick-reference)
+  - [All the `go` sub-commands](#all-the-go-sub-commands)
+- [1. go build, go run and go install](#1-go-build-go-run-and-go-install)
+  - [1.1 Three commands, one job each](#11-three-commands-one-job-each)
+  - [1.2 Packages and patterns: what the commands act on](#12-packages-and-patterns-what-the-commands-act-on)
+  - [1.3 `go install` inside your module](#13-go-install-inside-your-module)
+  - [1.4 `go install` a program from the internet](#14-go-install-a-program-from-the-internet)
+  - [1.5 `go run pkg@version`: run a tool without installing it](#15-go-run-pkgversion-run-a-tool-without-installing-it)
+  - [1.6 Build flags shared by all commands](#16-build-flags-shared-by-all-commands)
+  - [1.7 `go clean`](#17-go-clean)
+  - [1.8 `go tool` and tools as dependencies (Go 1.24+)](#18-go-tool-and-tools-as-dependencies-go-124)
+  - [1.9 Common mistakes](#19-common-mistakes)
+  - [1.10 Practice](#110-practice)
+- [2. go fmt, go vet and go doc](#2-go-fmt-go-vet-and-go-doc)
+  - [2.1 Three tools, three questions](#21-three-tools-three-questions)
+  - [2.2 `gofmt`: one style for all Go code](#22-gofmt-one-style-for-all-go-code)
+  - [2.3 `go vet`: bugs the compiler cannot see](#23-go-vet-bugs-the-compiler-cannot-see)
+  - [2.4 `go fix`: bring old code up to date (Go 1.26+)](#24-go-fix-bring-old-code-up-to-date-go-126)
+  - [2.5 `go doc`: documentation in the terminal](#25-go-doc-documentation-in-the-terminal)
+  - [2.6 Common mistakes](#26-common-mistakes)
+  - [2.7 Practice](#27-practice)
+- [3. go env and the build cache](#3-go-env-and-the-build-cache)
+  - [3.1 `go env`](#31-go-env)
+  - [3.2 The build cache: why the second build is instant](#32-the-build-cache-why-the-second-build-is-instant)
+  - [3.3 The test cache](#33-the-test-cache)
+  - [3.4 Disk usage and cleaning](#34-disk-usage-and-cleaning)
+  - [3.5 Common mistakes](#35-common-mistakes)
+  - [3.6 Practice](#36-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

@@ -6,6 +6,11 @@
 
 How to approach system design, estimates, CAP and consistency models.
 
+## Contents
+
+- [Lessons](#lessons)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
+
 ## Lessons
 
 | Folder | Lesson | Requires | Status |

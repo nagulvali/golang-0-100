@@ -23,7 +23,7 @@ Understand what Go is, install it, write and run your first program, and learn t
 
 ## How to study this part
 
-1. Work through the topics in order. **Read in the topic README**: it holds the full text of every lesson, with runnable examples and their real output. A lesson folder's own README is a short card with a link to its section.
+1. Work through the topics in order. **Read in the topic README**: it holds the full text of every lesson, with runnable examples and their real output. Use the **Contents** list near the top to jump to a lesson.
 2. Type every example yourself, predict its output before running it, and answer the **Practice** questions at the end of each section.
 3. Keep a practice module outside this repository ([How to use this repo](01.welcome/README.md#16-make-a-practice-module-do-this-now)).
 4. Finish with the project in the last topic. Start from its `starter/` folder and compare with `reference/` only when you are done.

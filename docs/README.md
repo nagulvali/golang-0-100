@@ -1,6 +1,6 @@
 # Course overview
 
-`golang-0-100` is a road map for learning Go, from your first program to designing, building and running services in production. Read the parts in order, or start with [Learning paths](00.introduction/01.welcome/02.learning-paths/README.md) to choose a route that fits you.
+`golang-0-100` is a road map for learning Go, from your first program to designing, building and running services in production. Read the parts in order, or start with [Learning paths](00.introduction/01.welcome/README.md#2-learning-paths) to choose a route that fits you.
 
 | Part | What you learn |
 | --- | --- |
@@ -13,4 +13,4 @@
 | [06.design-patterns](06.design-patterns/README.md) | Go idioms, classic patterns the Go way, architecture, anti-patterns |
 | [07.system-design](07.system-design/README.md) | Building blocks, distributed systems, reliability, microservices, case studies |
 
-Each topic page holds the full lesson text. Each lesson page is a short card that links to its section.
+Each topic page holds the full text of its lessons, with a contents list near the top that links to every section. In the planned parts (04 to 07), each lesson has a page with its outline until the text is written.

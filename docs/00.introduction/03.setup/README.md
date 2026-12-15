@@ -8,14 +8,60 @@
 
 Install Go on any operating system and check it works, run several Go versions side by side, set up an editor with `gopls` so it formats, completes and checks your code as you type, and understand the environment variables (`GOROOT`, `GOPATH`, `GOBIN`, `GOCACHE`, `GOMODCACHE` and friends) that decide where Go keeps things.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.install-go](01.install-go/README.md) | Install Go | [1. Install Go](#1-install-go) | ready |
-| [02.multiple-versions-and-toolchains](02.multiple-versions-and-toolchains/README.md) | Multiple versions and toolchains | [2. Multiple versions and toolchains](#2-multiple-versions-and-toolchains) | ready |
-| [03.editor-and-gopls](03.editor-and-gopls/README.md) | Editor and gopls | [3. Editor and gopls](#3-editor-and-gopls) | ready |
-| [04.goroot-gopath-gobin-gocache](04.goroot-gopath-gobin-gocache/README.md) | GOROOT, GOPATH, GOBIN and GOCACHE | [4. GOROOT, GOPATH, GOBIN and GOCACHE](#4-goroot-gopath-gobin-and-gocache) | ready |
+- [Quick reference](#quick-reference)
+- [1. Install Go](#1-install-go)
+  - [1.1 What you are installing](#11-what-you-are-installing)
+  - [1.2 Check whether Go is already installed](#12-check-whether-go-is-already-installed)
+  - [1.3 Pick the right download](#13-pick-the-right-download)
+  - [1.4 Verify the download (optional, recommended)](#14-verify-the-download-optional-recommended)
+  - [1.5 Install on macOS](#15-install-on-macos)
+  - [1.6 Install on Windows](#16-install-on-windows)
+  - [1.7 Install on Linux](#17-install-on-linux)
+  - [1.8 Go in Docker](#18-go-in-docker)
+  - [1.9 Check the installation properly](#19-check-the-installation-properly)
+  - [1.10 Troubleshooting](#110-troubleshooting)
+  - [1.11 Updating and uninstalling](#111-updating-and-uninstalling)
+  - [1.12 Telemetry (what it is and how to control it)](#112-telemetry-what-it-is-and-how-to-control-it)
+  - [1.13 Common mistakes](#113-common-mistakes)
+  - [1.14 Practice](#114-practice)
+- [2. Multiple versions and toolchains](#2-multiple-versions-and-toolchains)
+  - [2.1 Why you would need more than one Go version](#21-why-you-would-need-more-than-one-go-version)
+  - [2.2 Version names](#22-version-names)
+  - [2.3 The `go` and `toolchain` lines in `go.mod`](#23-the-go-and-toolchain-lines-in-gomod)
+  - [2.4 `GOTOOLCHAIN`: who decides which Go runs](#24-gotoolchain-who-decides-which-go-runs)
+  - [2.5 Where downloaded toolchains go](#25-where-downloaded-toolchains-go)
+  - [2.6 Changing a module's Go version](#26-changing-a-modules-go-version)
+  - [2.7 Installing a specific version by name (the classic way)](#27-installing-a-specific-version-by-name-the-classic-way)
+  - [2.8 Checking which version built a binary](#28-checking-which-version-built-a-binary)
+  - [2.9 Common mistakes](#29-common-mistakes)
+  - [2.10 Practice](#210-practice)
+- [3. Editor and gopls](#3-editor-and-gopls)
+  - [3.1 What gopls is](#31-what-gopls-is)
+  - [3.2 Install and update gopls](#32-install-and-update-gopls)
+  - [3.3 VS Code](#33-vs-code)
+  - [3.4 GoLand (JetBrains)](#34-goland-jetbrains)
+  - [3.5 Neovim, Vim, Emacs, Zed, Helix, Sublime](#35-neovim-vim-emacs-zed-helix-sublime)
+  - [3.6 Using gopls from the command line](#36-using-gopls-from-the-command-line)
+  - [3.7 How gopls finds your code (and why it sometimes doesn't)](#37-how-gopls-finds-your-code-and-why-it-sometimes-doesnt)
+  - [3.8 Other tools worth installing now](#38-other-tools-worth-installing-now)
+  - [3.9 Common mistakes](#39-common-mistakes)
+  - [3.10 Practice](#310-practice)
+- [4. GOROOT, GOPATH, GOBIN and GOCACHE](#4-goroot-gopath-gobin-and-gocache)
+  - [4.1 The big picture](#41-the-big-picture)
+  - [4.2 GOROOT: where Go itself lives](#42-goroot-where-go-itself-lives)
+  - [4.3 GOPATH: from "workspace" to "Go's home folder"](#43-gopath-from-workspace-to-gos-home-folder)
+  - [4.4 GOBIN: where `go install` puts programs](#44-gobin-where-go-install-puts-programs)
+  - [4.5 GOMODCACHE: the module cache](#45-gomodcache-the-module-cache)
+  - [4.6 GOCACHE: the build cache](#46-gocache-the-build-cache)
+  - [4.7 The other variables you will meet](#47-the-other-variables-you-will-meet)
+  - [4.8 Setting variables: three levels](#48-setting-variables-three-levels)
+  - [4.9 Reading the settings from a program](#49-reading-the-settings-from-a-program)
+  - [4.10 Common mistakes](#410-common-mistakes)
+  - [4.11 Practice](#411-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

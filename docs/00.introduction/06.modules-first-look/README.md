@@ -8,12 +8,35 @@
 
 Know what a module is and create one with `go mod init`, choosing a good module path. Split your code into packages inside the module. Add, upgrade, downgrade and remove a third-party dependency, read `go.mod` and `go.sum`, and understand where the code comes from and how Go makes sure nobody tampered with it. Modules in depth (versioning, publishing, workspaces, vendoring, private modules) come later in `02.advanced/08.modules-in-depth`.
 
-## Lessons
+## Contents
 
-| Folder | Lesson | Section in this README | Status |
-| --- | --- | --- | --- |
-| [01.go-mod-init](01.go-mod-init/README.md) | go mod init | [1. go mod init](#1-go-mod-init) | ready |
-| [02.adding-a-dependency](02.adding-a-dependency/README.md) | Adding a dependency | [2. Adding a dependency](#2-adding-a-dependency) | ready |
+- [Quick reference](#quick-reference)
+- [1. go mod init](#1-go-mod-init)
+  - [1.1 Packages and modules](#11-packages-and-modules)
+  - [1.2 `go mod init`](#12-go-mod-init)
+  - [1.3 Choosing a module path](#13-choosing-a-module-path)
+  - [1.4 Several packages in one module](#14-several-packages-in-one-module)
+  - [1.5 `internal`: packages only your module may use](#15-internal-packages-only-your-module-may-use)
+  - [1.6 Where `go.mod` is looked for](#16-where-gomod-is-looked-for)
+  - [1.7 Commit `go.mod` (and `go.sum`)](#17-commit-gomod-and-gosum)
+  - [1.8 Common mistakes](#18-common-mistakes)
+  - [1.9 Practice](#19-practice)
+- [2. Adding a dependency](#2-adding-a-dependency)
+  - [2.1 Finding a package](#21-finding-a-package)
+  - [2.2 Import it, then `go mod tidy`](#22-import-it-then-go-mod-tidy)
+  - [2.3 Reading `go.mod`](#23-reading-gomod)
+  - [2.4 Reading `go.sum`](#24-reading-gosum)
+  - [2.5 Where the code comes from](#25-where-the-code-comes-from)
+  - [2.6 `go get`: choose versions](#26-go-get-choose-versions)
+  - [2.7 How Go picks versions: Minimal Version Selection](#27-how-go-picks-versions-minimal-version-selection)
+  - [2.8 Major versions are different modules](#28-major-versions-are-different-modules)
+  - [2.9 Inspecting dependencies](#29-inspecting-dependencies)
+  - [2.10 Removing a dependency](#210-removing-a-dependency)
+  - [2.11 Using a local copy: `replace`](#211-using-a-local-copy-replace)
+  - [2.12 Common mistakes](#212-common-mistakes)
+  - [2.13 Practice](#213-practice)
+- [Summary](#summary)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ## Quick reference
 

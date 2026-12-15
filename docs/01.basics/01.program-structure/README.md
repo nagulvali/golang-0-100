@@ -10,45 +10,38 @@ How a Go program is organised into packages, files and scopes.
 
 After this topic you can read any Go file and say what every line at the top means, where each name is visible, which names other packages can use, and in what order the program starts up.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.packages-and-imports](01.packages-and-imports/README.md) | Packages and imports |  | ready |
-| [02.comments-and-godoc](02.comments-and-godoc/README.md) | Comments and godoc |  | ready |
-| [03.scope-and-visibility](03.scope-and-visibility/README.md) | Scope and visibility |  | ready |
-
 ## Contents
 
-1. [Packages and imports](#1-packages-and-imports)
-   - [The smallest Go program](#11-the-smallest-go-program)
-   - [What a package is](#12-what-a-package-is)
-   - [Modules and import paths](#13-modules-and-import-paths)
-   - [The five ways to import](#14-the-five-ways-to-import)
-   - [Unused imports are errors](#15-unused-imports-are-errors)
-   - [Order of declarations in a file](#16-order-of-declarations-in-a-file)
-   - [Program start-up: variables, init and main](#17-program-start-up-variables-init-and-main)
-   - [How a program ends](#18-how-a-program-ends)
-   - [Semicolons and gofmt](#19-semicolons-and-gofmt)
-   - [Which files belong to a package](#110-which-files-belong-to-a-package)
-2. [Comments and godoc](#2-comments-and-godoc)
-   - [Two kinds of comments](#21-two-kinds-of-comments)
-   - [Doc comments](#22-doc-comments)
-   - [Doc comment syntax](#23-doc-comment-syntax)
-   - [Reading docs with go doc](#24-reading-docs-with-go-doc)
-   - [Directives: comments the toolchain reads](#25-directives-comments-the-toolchain-reads)
-   - [Testable examples](#26-testable-examples)
-3. [Scope and visibility](#3-scope-and-visibility)
-   - [Blocks and scope](#31-blocks-and-scope)
-   - [Exported and unexported names](#32-exported-and-unexported-names)
-   - [Package scope versus file scope](#33-package-scope-versus-file-scope)
-   - [Predeclared names can be shadowed](#34-predeclared-names-can-be-shadowed)
-   - [Scope is not lifetime](#35-scope-is-not-lifetime)
-   - [Labels have their own scope](#36-labels-have-their-own-scope)
-   - [Internal packages](#37-internal-packages)
-4. [Common mistakes](#4-common-mistakes)
-5. [Summary](#5-summary)
-6. [Practice](#6-practice)
+- [1. Packages and imports](#1-packages-and-imports)
+  - [1.1 The smallest Go program](#11-the-smallest-go-program)
+  - [1.2 What a package is](#12-what-a-package-is)
+  - [1.3 Modules and import paths](#13-modules-and-import-paths)
+  - [1.4 The five ways to import](#14-the-five-ways-to-import)
+  - [1.5 Unused imports are errors](#15-unused-imports-are-errors)
+  - [1.6 Order of declarations in a file](#16-order-of-declarations-in-a-file)
+  - [1.7 Program start-up: variables, init and main](#17-program-start-up-variables-init-and-main)
+  - [1.8 How a program ends](#18-how-a-program-ends)
+  - [1.9 Semicolons and gofmt](#19-semicolons-and-gofmt)
+  - [1.10 Which files belong to a package](#110-which-files-belong-to-a-package)
+- [2. Comments and godoc](#2-comments-and-godoc)
+  - [2.1 Two kinds of comments](#21-two-kinds-of-comments)
+  - [2.2 Doc comments](#22-doc-comments)
+  - [2.3 Doc comment syntax](#23-doc-comment-syntax)
+  - [2.4 Reading docs with go doc](#24-reading-docs-with-go-doc)
+  - [2.5 Directives: comments the toolchain reads](#25-directives-comments-the-toolchain-reads)
+  - [2.6 Testable examples](#26-testable-examples)
+- [3. Scope and visibility](#3-scope-and-visibility)
+  - [3.1 Blocks and scope](#31-blocks-and-scope)
+  - [3.2 Exported and unexported names](#32-exported-and-unexported-names)
+  - [3.3 Package scope versus file scope](#33-package-scope-versus-file-scope)
+  - [3.4 Predeclared names can be shadowed](#34-predeclared-names-can-be-shadowed)
+  - [3.5 Scope is not lifetime](#35-scope-is-not-lifetime)
+  - [3.6 Labels have their own scope](#36-labels-have-their-own-scope)
+  - [3.7 Internal packages](#37-internal-packages)
+- [4. Common mistakes](#4-common-mistakes)
+- [5. Summary](#5-summary)
+- [6. Practice](#6-practice)
+- [Further reading](#further-reading)
 
 > Every complete program in this file was compiled and run with Go 1.27. Where you see **Output**, that is exactly what the program prints.
 
@@ -1112,6 +1105,16 @@ This lets you share code between your own packages without making it a public AP
 6. Write a doc comment for a function `Clamp(v, lo, hi int) int` that includes a code example block and a link to `[math.Max]`. Check it with `go doc`.
 7. Write an `ExampleClamp` test with an `// Output:` comment and make `go test` pass, then change the expected output and watch it fail.
 8. In one function, declare `x := 1`, then shadow it in an `if` block, then print both. Draw the scopes as nested boxes.
+
+## Further reading
+
+- [Go spec: Packages](https://go.dev/ref/spec#Packages)
+- [Go spec: Program initialization and execution](https://go.dev/ref/spec#Program_initialization_and_execution)
+- [How to write Go code](https://go.dev/doc/code)
+- [Go Doc Comments](https://go.dev/doc/comment)
+- [Testable examples](https://go.dev/blog/examples)
+- [Go spec: Declarations and scope](https://go.dev/ref/spec#Declarations_and_scope)
+- [Go spec: Exported identifiers](https://go.dev/ref/spec#Exported_identifiers)
 
 ---
 

@@ -32,7 +32,7 @@ export default function Home(): ReactNode {
             </Link>
             <Link
               className="button button--outline button--primary button--lg"
-              to="/docs/introduction/welcome/learning-paths">
+              to="/docs/introduction/welcome#2-learning-paths">
               Pick a learning path
             </Link>
           </div>

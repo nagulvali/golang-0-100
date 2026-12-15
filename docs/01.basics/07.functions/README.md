@@ -10,37 +10,80 @@ Functions are the main building block of a Go program. Go's functions are simple
 
 > All examples target **Go 1.27** (the current stable release) and were run to confirm the output shown. Features that need a newer Go than 1.21 are marked with their version.
 
-## Lessons
-
-| Folder | Lesson | Requires | Status |
-| --- | --- | --- | --- |
-| [01.declaring-functions](01.declaring-functions/README.md) | Declaring functions |  | written |
-| [02.multiple-returns](02.multiple-returns/README.md) | Multiple returns |  | written |
-| [03.named-results](03.named-results/README.md) | Named results |  | written |
-| [04.variadic](04.variadic/README.md) | Variadic |  | written |
-| [05.functions-as-values](05.functions-as-values/README.md) | Functions as values |  | written |
-| [06.closures](06.closures/README.md) | Closures |  | written |
-| [07.recursion](07.recursion/README.md) | Recursion |  | written |
-| [08.defer](08.defer/README.md) | defer |  | written |
-| [09.panic-and-recover](09.panic-and-recover/README.md) | Panic and recover |  | written |
-| [10.init-functions](10.init-functions/README.md) | Init functions |  | written |
-
 ## Contents
 
-1. [Declaring functions](#1-declaring-functions)
-2. [Multiple returns](#2-multiple-returns)
-3. [Named results](#3-named-results)
-4. [Variadic functions](#4-variadic-functions)
-5. [Functions as values](#5-functions-as-values)
-6. [Closures](#6-closures)
-7. [Recursion](#7-recursion)
-8. [defer](#8-defer)
-9. [Panic and recover](#9-panic-and-recover)
-10. [Init functions](#10-init-functions)
-11. [Quick reference](#11-quick-reference)
-12. [Common mistakes and gotchas](#12-common-mistakes-and-gotchas)
-13. [Summary](#13-summary)
-14. [Practice questions](#14-practice-questions)
+- [1. Declaring functions](#1-declaring-functions)
+  - [1.1 Anatomy of a function](#11-anatomy-of-a-function)
+  - [1.2 What Go does not have](#12-what-go-does-not-have)
+  - [1.3 Arguments are passed by value](#13-arguments-are-passed-by-value)
+  - [1.4 Unused and blank parameters](#14-unused-and-blank-parameters)
+  - [1.5 Function signatures and types](#15-function-signatures-and-types)
+  - [1.6 A function body can be empty](#16-a-function-body-can-be-empty)
+- [2. Multiple returns](#2-multiple-returns)
+  - [2.1 Returning more than one value](#21-returning-more-than-one-value)
+  - [2.2 The (value, error) convention](#22-the-value-error-convention)
+  - [2.3 Ignoring results with the blank identifier](#23-ignoring-results-with-the-blank-identifier)
+  - [2.4 Passing multiple results straight into another function](#24-passing-multiple-results-straight-into-another-function)
+  - [2.5 Swapping and returning in one line](#25-swapping-and-returning-in-one-line)
+- [3. Named results](#3-named-results)
+  - [3.1 Giving results names](#31-giving-results-names)
+  - [3.2 When to use them](#32-when-to-use-them)
+  - [3.3 Gotcha: shadowed named results](#33-gotcha-shadowed-named-results)
+  - [3.4 Gotcha: all or nothing](#34-gotcha-all-or-nothing)
+- [4. Variadic functions](#4-variadic-functions)
+  - [4.1 Accepting any number of arguments](#41-accepting-any-number-of-arguments)
+  - [4.2 Rules](#42-rules)
+  - [4.3 Passing a slice with `...`](#43-passing-a-slice-with-)
+  - [4.4 Gotcha: a spread slice is shared, not copied](#44-gotcha-a-spread-slice-is-shared-not-copied)
+  - [4.5 Gotcha: `...any` with a `[]string`](#45-gotcha-any-with-a-string)
+- [5. Functions as values](#5-functions-as-values)
+  - [5.1 Functions are first-class values](#51-functions-are-first-class-values)
+  - [5.2 Anonymous functions (function literals)](#52-anonymous-functions-function-literals)
+  - [5.3 Passing functions as arguments (callbacks)](#53-passing-functions-as-arguments-callbacks)
+  - [5.4 Functions in maps: a dispatch table](#54-functions-in-maps-a-dispatch-table)
+  - [5.5 Returning functions](#55-returning-functions)
+  - [5.6 Edge cases: nil functions and comparison](#56-edge-cases-nil-functions-and-comparison)
+- [6. Closures](#6-closures)
+  - [6.1 What a closure is](#61-what-a-closure-is)
+  - [6.2 Closures share the variable, not a snapshot](#62-closures-share-the-variable-not-a-snapshot)
+  - [6.3 Practical closures](#63-practical-closures)
+  - [6.4 Closures and loops](#64-closures-and-loops)
+  - [6.5 A recursive anonymous function](#65-a-recursive-anonymous-function)
+  - [6.6 Under the hood](#66-under-the-hood)
+- [7. Recursion](#7-recursion)
+  - [7.1 A function that calls itself](#71-a-function-that-calls-itself)
+  - [7.2 Recursion on data structures](#72-recursion-on-data-structures)
+  - [7.3 Exponential blow-up and memoization](#73-exponential-blow-up-and-memoization)
+  - [7.4 Stack depth: Go's growable stacks](#74-stack-depth-gos-growable-stacks)
+  - [7.5 Recursion vs iteration](#75-recursion-vs-iteration)
+  - [7.6 Mutual recursion](#76-mutual-recursion)
+- [8. defer](#8-defer)
+  - [8.1 What defer does](#81-what-defer-does)
+  - [8.2 Several defers run in reverse order (LIFO)](#82-several-defers-run-in-reverse-order-lifo)
+  - [8.3 Arguments are evaluated immediately](#83-arguments-are-evaluated-immediately)
+  - [8.4 defer runs at function exit, not block exit](#84-defer-runs-at-function-exit-not-block-exit)
+  - [8.5 defer can change named results](#85-defer-can-change-named-results)
+  - [8.6 Do not ignore Close errors when writing](#86-do-not-ignore-close-errors-when-writing)
+  - [8.7 Edge cases](#87-edge-cases)
+- [9. Panic and recover](#9-panic-and-recover)
+  - [9.1 What a panic is](#91-what-a-panic-is)
+  - [9.2 When to panic yourself](#92-when-to-panic-yourself)
+  - [9.3 recover: catching a panic](#93-recover-catching-a-panic)
+  - [9.4 Where recover does not work](#94-where-recover-does-not-work)
+  - [9.5 Re-panicking and panic values](#95-re-panicking-and-panic-values)
+  - [9.6 Edge case: panic(nil)](#96-edge-case-panicnil)
+  - [9.7 A panic during a panic](#97-a-panic-during-a-panic)
+  - [9.8 Typical places to recover](#98-typical-places-to-recover)
+- [10. Init functions](#10-init-functions)
+  - [10.1 What init is](#101-what-init-is)
+  - [10.2 The full initialization order](#102-the-full-initialization-order)
+  - [10.3 Rules and edge cases](#103-rules-and-edge-cases)
+  - [10.4 Use init sparingly](#104-use-init-sparingly)
+- [11. Quick reference](#11-quick-reference)
+- [12. Common mistakes and gotchas](#12-common-mistakes-and-gotchas)
+- [13. Summary](#13-summary)
+- [14. Practice questions](#14-practice-questions)
+- [You are ready to move on when](#you-are-ready-to-move-on-when)
 
 ---
 
