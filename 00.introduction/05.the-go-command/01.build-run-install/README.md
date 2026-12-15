@@ -1,46 +1,36 @@
 # go build, go run and go install
 
-> **Level:** Beginner · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Beginner · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [00.introduction](../../../README.md) › [05.the-go-command](../README.md)
+> Part of [00.introduction](../../README.md) › [05.the-go-command](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **go build, go run and go install** in your own words and use it confidently in Go code.
 
-This lesson belongs to **The Go command**: the go command: build, run, install, fmt, vet, doc and env.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[1. go build, go run and go install](../README.md#1-go-build-go-run-and-go-install)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Three commands, one job each
+- Packages and patterns: what the commands act on
+- `go install` inside your module
+- `go install` a program from the internet
+- `go run pkg@version`: run a tool without installing it
+- Build flags shared by all commands
+- `go clean`
+- `go tool` and tools as dependencies (Go 1.24+)
+- Common mistakes
 
 ## Prerequisites
 
 - [Go Playground](../../04.first-program/03.go-playground/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./00.introduction/05.the-go-command/01.build-run-install/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [1.10 Practice](../README.md#110-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

@@ -1,46 +1,36 @@
 # Go vs other languages
 
-> **Level:** Beginner · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Beginner · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [00.introduction](../../../README.md) › [02.why-go](../README.md)
+> Part of [00.introduction](../../README.md) › [02.why-go](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **Go vs other languages** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Why Go**: where Go came from, what problems it solves and where it is used today.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[3. Go vs other languages](../README.md#3-go-vs-other-languages)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- How to read this comparison
+- The big table
+- Go vs Python
+- Go vs JavaScript / TypeScript (Node.js)
+- Go vs Java and C#
+- Go vs C and C++
+- Go vs Rust
+- What Go costs you (honest trade-offs)
+- Common mistakes
 
 ## Prerequisites
 
 - [Where Go is used](../02.where-go-is-used/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./00.introduction/02.why-go/03.go-vs-other-languages/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [3.10 Practice](../README.md#310-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

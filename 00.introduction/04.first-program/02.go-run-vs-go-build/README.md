@@ -1,46 +1,36 @@
 # go run vs go build
 
-> **Level:** Beginner · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Beginner · **Reading time:** ~20 min · **Status:** ready
 >
-> Part of [00.introduction](../../../README.md) › [04.first-program](../README.md)
+> Part of [00.introduction](../../README.md) › [04.first-program](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **go run vs go build** in your own words and use it confidently in Go code.
 
-This lesson belongs to **First program**: write, run and build your first Go program.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[2. go run vs go build](../README.md#2-go-run-vs-go-build)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- Go is compiled
+- The difference
+- What you can pass to `go run` and `go build`
+- Build for any operating system (cross-compiling)
+- Static binaries and `CGO_ENABLED`
+- Binary size and other build flags
+- Stamping a version into the binary
+- When to use which
+- Common mistakes
 
 ## Prerequisites
 
 - [Hello world](../01.hello-world/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./00.introduction/04.first-program/02.go-run-vs-go-build/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [2.10 Practice](../README.md#210-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 

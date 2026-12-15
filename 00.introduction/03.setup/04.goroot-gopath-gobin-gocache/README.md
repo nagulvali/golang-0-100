@@ -1,46 +1,37 @@
 # GOROOT, GOPATH, GOBIN and GOCACHE
 
-> **Level:** Beginner · **Reading time:** ~15 min · **Status:** planned
+> **Level:** Beginner · **Reading time:** ~30 min · **Status:** ready
 >
-> Part of [00.introduction](../../../README.md) › [03.setup](../README.md)
+> Part of [00.introduction](../../README.md) › [03.setup](../README.md)
 
 ## Goal
 
 By the end of this lesson you can explain **GOROOT, GOPATH, GOBIN and GOCACHE** in your own words and use it confidently in Go code.
 
-This lesson belongs to **Setup**: install Go, manage versions and set up an editor with gopls.
+## Read the lesson
 
-## What you will learn
+This lesson is written in full, with runnable examples and their output, in the topic README: **[4. GOROOT, GOPATH, GOBIN and GOCACHE](../README.md#4-goroot-gopath-gobin-and-gocache)**.
 
-- What it is and why Go has it
-- How to use it, with runnable examples
-- How it works under the hood
-- The common mistakes and how to avoid them
+## What it covers
+
+- The big picture
+- GOROOT: where Go itself lives
+- GOPATH: from "workspace" to "Go's home folder"
+- GOBIN: where `go install` puts programs
+- GOMODCACHE: the module cache
+- GOCACHE: the build cache
+- The other variables you will meet
+- Setting variables: three levels
+- Reading the settings from a program
+- Common mistakes
 
 ## Prerequisites
 
 - [Editor and gopls](../03.editor-and-gopls/README.md)
 
-## Lesson outline
-
-1. **Concept**: to be written.
-2. **Syntax and examples**: to be written.
-3. **Under the hood**: to be written.
-4. **Common mistakes**: to be written.
-5. **Summary**: to be written.
-
 ## Practice
 
-- `examples/`: runnable programs, `go run ./00.introduction/03.setup/04.goroot-gopath-gobin-gocache/examples/<name>` (to be added)
-- `exercises/`: tasks with failing tests, solved with `go test` (to be added)
-- `solutions/`: worked solutions (to be added)
-- `quiz.md`: self-check questions (to be added)
-
-## Further reading
-
-- [The Go Programming Language Specification](https://go.dev/ref/spec)
-- [Effective Go](https://go.dev/doc/effective_go)
-- [Standard library documentation](https://pkg.go.dev/std)
+Solve the questions in [4.11 Practice](../README.md#411-practice), then check yourself against the topic's [summary](../README.md#summary).
 
 ---
 
